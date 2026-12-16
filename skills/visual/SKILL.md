@@ -1,6 +1,6 @@
 ---
 name: visual
-description: Visual and UI checks with Playwright - screenshots, layout, console errors, basic accessibility. Use when a change touches anything a user sees.
+description: Screenshot and check UI changes with Playwright: layout, console errors, phone and desktop.
 ---
 
 # Visual check

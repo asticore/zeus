@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security pass on a diff or project - secrets, dependencies, injection, auth, unsafe config. Use before merge, before deploy, and when a change touches input, auth, secrets, network or files.
+description: Security pass on a diff: secrets, dependencies, injection, auth, unsafe config. Use before merge or deploy.
 ---
 
 # Security pass

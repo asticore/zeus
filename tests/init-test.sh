@@ -3,6 +3,7 @@
 set -eu
 ZEUS="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"
+trap 'rm -r "$T"' EXIT
 printf '# My project\nkeep me\n' > "$T/CLAUDE.md"
 
 sh "$ZEUS/scripts/zeus-init.sh" "$T" >/dev/null
@@ -22,5 +23,13 @@ OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"
 echo "$OUT" | grep -q '# Zeus is active' || fail "hook: core rules"
 echo "$OUT" | grep -q 'Project memory index' || fail "hook: memory index"
 
-rm -rf "$T"
+# PowerShell hook (Windows without Git Bash) must print the same as the sh hook.
+if command -v pwsh >/dev/null 2>&1; then
+  PS_OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" pwsh -NoProfile -ExecutionPolicy Bypass -File "$ZEUS/hooks/session-start.ps1")"
+  [ "$OUT" = "$PS_OUT" ] || fail "ps1 hook output differs from sh hook"
+  echo "ps1 hook matches sh hook"
+else
+  echo "pwsh not installed: ps1 hook not checked"
+fi
+
 echo "init test passed"

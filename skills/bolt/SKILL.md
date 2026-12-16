@@ -1,6 +1,6 @@
 ---
 name: bolt
-description: Zeus terse voice. Short answers with every technical fact kept. On by default under Zeus; use /zeus:bolt to switch level (lite, full, off).
+description: Zeus terse voice. Use /zeus:bolt lite|full|off to change level.
 ---
 
 # Bolt mode

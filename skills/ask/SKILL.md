@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Ask informed clarifying questions with options, examples and a recommendation before a choice that changes the result. Use when a prompt is ambiguous, or when picking between designs, tools, scopes or trade-offs.
+description: Ask 1 to 3 questions with options, examples and a recommendation before a choice that changes the result.
 ---
 
 # Informed questions

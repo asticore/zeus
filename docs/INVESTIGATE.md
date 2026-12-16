@@ -6,13 +6,13 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 - [x] **Does `/zeus` work, or only `/zeus:zeus`?** Both work. Tested 2026-12-16 with Claude Code 2.1.348 (`claude -p --plugin-dir .`): `/zeus` and `/zeus:zeus` both print the menu.
 - [x] **Micro models load from `plugin.json`.** Yes: `zeus:scout`, `zeus:scribe`, `zeus:checker`, `zeus:sentinel`, `zeus:lens` appear as subagent types. CI fails if a file in `micro-models/agents/` is not listed.
-- [ ] **SessionStart hook on Windows.** Plain stdout works on Linux: core rules and the plugin root line reach context (tested 2026-12-16). Still to check on macOS and Windows (Git Bash). Superpowers ships a `run-hook.cmd` wrapper for Windows: do we need one?
+- [ ] **SessionStart hook on a real Windows machine.** `session-start.ps1` matches the `sh` output under PowerShell 7.5 on Linux. Open: does the plugin's `sh` hook fail quietly when Git Bash is missing, or show an error each session? Plain stdout works on Linux: core rules and the plugin root line reach context (tested 2026-12-16). Still to check on macOS and Windows (Git Bash). Superpowers ships a `run-hook.cmd` wrapper for Windows: do we need one?
 - [ ] **Skill auto-loading.** Measure how often each skill `description` triggers on real prompts. Too broad wastes tokens; too narrow never fires.
 - [ ] **Subagent model aliases.** Confirm current `model:` values (`haiku`, `sonnet`, `opus`, `inherit`, full ids) and whether a plugin agent can name a non-Anthropic model.
 
 ## Token saving
 
-- [ ] **Baseline numbers.** Measure tokens per task with and without Zeus on 5 fixed tasks (bug fix, feature, refactor, review, docs). Without numbers, "saves tokens" is a claim. Check: `/cost`, `/context`, or provider usage logs.
+- [x] **Baseline numbers.** Done for small tasks: Zeus costs +36% (see `BENCHMARKS.md`). Open: large tasks and bigger main models, where routing should pay off.
 - [ ] **Bolt vs caveman.** Compare output tokens and answer accuracy. Decide whether to keep our own terse mode, or depend on caveman when it is installed.
 - [ ] **MCP schema cost.** How many tokens does each common MCP server add? Does Claude Code's deferred tool loading (tool search) already remove most of it? This decides how hard `mcp-offload` should push.
 - [ ] **Prompt caching.** Which parts of Zeus stay stable across turns, so the provider caches them? Keep `core/ZEUS.md` byte-stable.

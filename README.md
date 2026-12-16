@@ -47,7 +47,7 @@ Type `/zeus:zeus` (or `/zeus` where your client allows it) for a menu of command
 ## Layout
 
 ```
-core/ZEUS.md          always-on rules (loaded once per session, ~25 lines)
+core/ZEUS.md          always-on rules (loaded once per session, 22 lines)
 skills/               zeus (orchestrator), bolt, ask, memory, verify, security, visual, mcp-offload, loop, init
 commands/             thin slash commands (plan, build, check, remember) that call skills
 models/router.md      the general model's routing table: task to tier
@@ -56,8 +56,13 @@ micro-models/agents/  hosted micro models (scout, scribe, checker, sentinel, len
 micro-models/local/   zero-paid-token local micro models (Ollama)
 templates/project/    what /zeus:init adds to a project
 scripts/              zeus-init.sh, visual-check.mjs
-docs/                 ARCHITECTURE, INVESTIGATE (open questions), TASKS (roadmap)
+bench/                token benchmark: with vs without Zeus
+docs/                 ARCHITECTURE, BENCHMARKS, INVESTIGATE (open questions), TASKS (roadmap)
 ```
+
+## Does it save tokens?
+
+Not yet on small tasks: Zeus adds about 2,100 tokens per request and costs 36% more on five small benchmark tasks. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Status
 

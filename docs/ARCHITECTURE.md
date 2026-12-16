@@ -29,7 +29,7 @@ verify (build, lint, tests) + security + visual  ->  report + next prompt sugges
 
 | Piece | Loaded when | Cost |
 |-------|-------------|------|
-| `core/ZEUS.md` | every session start | ~400 tokens |
+| `core/ZEUS.md` + skill and micro model listings | every request | ~1,600 tokens (measured) |
 | Memory index | every session start, if present | capped at 60 lines |
 | Skill bodies | only when invoked or matched | 300 to 700 tokens each |
 | Micro model prompts | only inside their own subagent context | 0 in main thread |

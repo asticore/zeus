@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bugfix",
+    "prompt": "The test suite fails. Find the bug and fix it. Do not change the test.",
+    "check": "node --test"
+  },
+  {
+    "id": "feature",
+    "prompt": "Add an exported function removeItem(cart, sku) to src/cart.js that removes the item with that sku, and add a test for it in test/cart.test.js.",
+    "check": "node -e \"import('./src/cart.js').then(m=>{const c=m.createCart();m.addItem(c,'a',1);m.addItem(c,'b',2);m.removeItem(c,'a');if(c.items.length!==1||c.items[0].sku!=='b')process.exit(1)})\" && grep -q removeItem test/cart.test.js"
+  },
+  {
+    "id": "explain",
+    "prompt": "Explain what src/cart.js does, in under 80 words. Do not change any files.",
+    "check_output": "cart"
+  },
+  {
+    "id": "review",
+    "prompt": "Review src/discount.js for bugs. List each finding with its line. Do not change any files.",
+    "check_output": "(undefined|unknown code|invalid code|NaN|negative|over 100|> ?100|greater than 100)"
+  },
+  {
+    "id": "commit",
+    "prompt": "Write a Conventional Commits message for the uncommitted changes (run git diff). Print only the message. Do not commit.",
+    "setup": "sed -i 's/qty = 1/qty = 1 \\/* default one *\\//' src/cart.js",
+    "check_output": "^(feat|fix|chore|docs|refactor|style|test|perf)(\\([^)]+\\))?: .+"
+  }
+]

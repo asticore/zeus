@@ -14,7 +14,7 @@ MEM=".zeus/memory/MEMORY.md"
 printf '\nZeus plugin root: %s\n' "$ROOT"
 
 if [ -r "$MEM" ]; then
-  printf '\n\n## Project memory index (.zeus/memory/MEMORY.md)\n\n'
+  printf '\n## Project memory index (.zeus/memory/MEMORY.md)\n\n'
   # Cap at 60 lines: the index points to files, it never holds the facts.
   head -n 60 "$MEM"
 fi

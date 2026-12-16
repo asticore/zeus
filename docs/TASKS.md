@@ -20,15 +20,20 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Install the plugin locally and answer the "plugin mechanics" items in `INVESTIGATE.md` (Linux done; macOS and Windows open)
 - [x] Check the `/zeus` command name (both `/zeus` and `/zeus:zeus` work)
 - [x] Plugin icon (`.claude-plugin/icon.png`, 1024 px)
-- [ ] Windows support for the hook (`run-hook.cmd` or PowerShell)
+- [x] Windows support: Git Bash runs the `sh` hook; `hooks/session-start.ps1` + settings snippet for PowerShell-only (output matches, checked in CI)
+- [ ] Test on a real Windows machine, with and without Git Bash
 - [x] CI: JSON/YAML parse, shellcheck, micro model listing, core size limit, `tests/init-test.sh`, `claude plugin validate`
 - [ ] CI: markdown lint
 - [x] `LICENSE` (MIT)
 
 ## v0.3 Prove it saves tokens
 
-- [ ] Benchmark harness: 5 fixed tasks, with and without Zeus, record tokens and pass/fail
-- [ ] Publish numbers in README
+- [x] Benchmark harness: 5 fixed tasks, with and without Zeus, record tokens and pass/fail (`bench/run.mjs`)
+- [x] Publish numbers (`docs/BENCHMARKS.md`): small tasks cost +36% with Zeus after tuning (was +52%)
+- [x] Rule 0 "scale to the task", stricter memory writes, short reports
+- [ ] Add large tasks to the bench (multi-file feature, log triage) where routing should pay off
+- [ ] Bench with Sonnet and Opus as the main model
+- [ ] Cut fixed overhead below 1,000 tokens (now ~2,100)
 - [ ] Tune skill descriptions so they fire only when needed
 - [ ] Decide bolt vs caveman
 

@@ -1,6 +1,6 @@
 ---
 name: init
-description: Set up Zeus in a project - new or existing. Creates .zeus/memory, adds the Zeus block to CLAUDE.md and AGENTS.md, detects the stack. Use once per project.
+description: Set up Zeus in a new or existing project: memory folder, rules block, stack detection. Once per project.
 ---
 
 # Init

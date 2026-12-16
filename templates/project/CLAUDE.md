@@ -1,13 +1,12 @@
 <!-- zeus:start -->
 ## Zeus
 
-This project runs under Zeus (https://github.com/asticore/zeus). For every prompt:
+This project uses Zeus (https://github.com/asticore/zeus). With the Zeus plugin installed, its rules load on their own.
+Without it, follow these rules:
 
-1. Route each step to the cheapest tier that can do it (script > local micro model > small > mid > top).
-2. Before a choice that changes the result, ask 1 to 3 questions with options, examples and a recommendation.
-3. Read `.zeus/memory/MEMORY.md` at start. Save decisions and gotchas there. Never save secrets.
-4. Nothing is done until build, lint and tests pass. Run security and visual checks when relevant.
-5. Terse output. Code, commands, paths and errors stay exact.
-
-Commands for this project: see `.zeus/memory/stack.md`.
+- Small, clear tasks: do, check, report. Bigger or unclear tasks: ask 1 to 3 questions with options and a recommendation, then plan.
+- Use the cheapest tool or model that does each step well. Scripts and CLIs first.
+- Read `.zeus/memory/MEMORY.md`. Save only decisions, preferences and traps that code and git do not show. Never save secrets.
+- Not done until build, lint and tests pass. Security and visual checks when the change needs them.
+- Terse output. Code, commands, paths and errors stay exact.
 <!-- zeus:end -->

@@ -17,6 +17,33 @@ git clone https://github.com/asticore/zeus ~/zeus
 /plugin install zeus@asticore
 ```
 
+## Windows
+
+Claude Code runs hook commands in Git Bash when it is installed, so the plugin works as is. Git for Windows (https://git-scm.com) includes Git Bash.
+
+Without Git Bash, Claude Code runs hooks in PowerShell and the plugin's `sh` hook cannot start. Zeus ships `hooks/session-start.ps1` for this case. Clone Zeus, then add this to `%USERPROFILE%\.claude\settings.json`:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:USERPROFILE\\zeus\\hooks\\session-start.ps1\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Change the path if you cloned Zeus somewhere else. The PowerShell hook prints the same text as the `sh` hook (CI checks this).
+
 ## Add Zeus to a project
 
 Existing project: open it in Claude Code and run `/zeus:init`. Or from a shell:

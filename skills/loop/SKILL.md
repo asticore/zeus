@@ -1,6 +1,6 @@
 ---
 name: loop
-description: Run a task in a bounded loop - do, verify, fix, repeat until a stop condition. Use for "keep going until tests pass", batch work over many files, or recurring checks.
+description: Repeat do-check-fix until a goal check passes or the round budget runs out.
 ---
 
 # Loop

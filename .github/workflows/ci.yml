@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: JSON parses
-        run: for f in .claude-plugin/*.json hooks/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+        run: for f in .claude-plugin/*.json hooks/*.json bench/tasks.json bench/fixture/package.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
       - name: YAML parses
         run: python3 -c "import yaml,sys; yaml.safe_load(open('models/registry.yaml'))"
       - name: Shellcheck
@@ -32,3 +32,5 @@ jobs:
         run: sh tests/init-test.sh
       - name: Plugin validates
         run: npx -y @anthropic-ai/claude-code plugin validate .
+      - name: Bench script parses
+        run: node --check bench/run.mjs && node --check scripts/visual-check.mjs

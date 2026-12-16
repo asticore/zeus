@@ -1,6 +1,6 @@
 ---
 name: mcp-offload
-description: Cut MCP token cost - replace MCP servers with CLIs or API scripts, move heavy MCP servers behind micro models, and add an API as a lean MCP. Use when setting up tools for a project or when context fills fast.
+description: Cut MCP token cost: swap MCP servers for CLIs or scripts, or move them behind micro models. Use when setting up tools or context fills fast.
 ---
 
 # MCP offload

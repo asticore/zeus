@@ -1,6 +1,6 @@
 ---
 name: zeus
-description: Central orchestrator. Use at the start of any non-trivial task to plan it, split it into steps, and route each step to the cheapest capable model or micro model. Invoked with no task, shows the Zeus menu of suggested prompts.
+description: Plan and route a bigger or unclear task: split into steps, send each to the cheapest capable model or micro model. With no task, shows the Zeus menu.
 argument-hint: "[task]"
 ---
 
