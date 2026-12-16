@@ -4,9 +4,9 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 ## Claude Code plugin mechanics
 
-- [ ] **Does `/zeus` work, or only `/zeus:zeus`?** The menu lives in skill `zeus`, so its full name is `zeus:zeus`. Check whether Claude Code accepts the short `/zeus` when nothing else is named `zeus`. Check: install locally, type `/z`.
-- [ ] **Micro models load from `plugin.json`.** `agents` lists each file in `micro-models/agents/` (the validator needs `.md` paths, not a folder). Confirm they show in `/agents` after install, and decide whether a new micro model should be auto-listed by a script.
-- [ ] **SessionStart hook output.** `hooks/session-start.sh` prints plain text. Confirm plain stdout is added as context for SessionStart, or switch to the JSON `hookSpecificOutput.additionalContext` form. Check on macOS, Linux and Windows (Git Bash). Superpowers ships a `run-hook.cmd` wrapper for Windows: do we need one?
+- [x] **Does `/zeus` work, or only `/zeus:zeus`?** Both work. Tested 2026-12-16 with Claude Code 2.1.348 (`claude -p --plugin-dir .`): `/zeus` and `/zeus:zeus` both print the menu.
+- [x] **Micro models load from `plugin.json`.** Yes: `zeus:scout`, `zeus:scribe`, `zeus:checker`, `zeus:sentinel`, `zeus:lens` appear as subagent types. CI fails if a file in `micro-models/agents/` is not listed.
+- [ ] **SessionStart hook on Windows.** Plain stdout works on Linux: core rules and the plugin root line reach context (tested 2026-12-16). Still to check on macOS and Windows (Git Bash). Superpowers ships a `run-hook.cmd` wrapper for Windows: do we need one?
 - [ ] **Skill auto-loading.** Measure how often each skill `description` triggers on real prompts. Too broad wastes tokens; too narrow never fires.
 - [ ] **Subagent model aliases.** Confirm current `model:` values (`haiku`, `sonnet`, `opus`, `inherit`, full ids) and whether a plugin agent can name a non-Anthropic model.
 
@@ -40,4 +40,4 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 - [ ] **Anyone can use it.** Test install and `/zeus:init` with someone who has never used Claude Code plugins. Note every question they ask.
 - [ ] **Non-code work.** Does the flow hold for docs, research or design tasks? Which skills need a non-code path?
-- [ ] **Licence.** Pick one (MIT, Apache-2.0) and add `LICENSE`.
+- [x] **Licence.** MIT (Matt, 2026-12-16).

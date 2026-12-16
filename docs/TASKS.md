@@ -17,12 +17,13 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 
 ## v0.2 Make it real
 
-- [ ] Install the plugin locally and answer the "plugin mechanics" items in `INVESTIGATE.md`
-- [ ] Fix the `/zeus` command name if needed
-- [ ] Add a plugin icon (`.claude-plugin/icon.png`, 512 px+) before directory submission
+- [x] Install the plugin locally and answer the "plugin mechanics" items in `INVESTIGATE.md` (Linux done; macOS and Windows open)
+- [x] Check the `/zeus` command name (both `/zeus` and `/zeus:zeus` work)
+- [x] Plugin icon (`.claude-plugin/icon.png`, 1024 px)
 - [ ] Windows support for the hook (`run-hook.cmd` or PowerShell)
-- [ ] CI: lint markdown, check JSON/YAML, shellcheck scripts, run `zeus-init.sh` on a temp project
-- [ ] Add `LICENSE` (`claude plugin validate --profile directory` refuses a plugin without one)
+- [x] CI: JSON/YAML parse, shellcheck, micro model listing, core size limit, `tests/init-test.sh`, `claude plugin validate`
+- [ ] CI: markdown lint
+- [x] `LICENSE` (MIT)
 
 ## v0.3 Prove it saves tokens
 

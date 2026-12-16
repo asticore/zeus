@@ -8,6 +8,7 @@
   },
   "homepage": "https://github.com/asticore/zeus",
   "repository": "https://github.com/asticore/zeus",
+  "license": "MIT",
   "keywords": [
     "routing",
     "tokens",
@@ -23,5 +24,6 @@
     "./micro-models/agents/checker.md",
     "./micro-models/agents/sentinel.md",
     "./micro-models/agents/lens.md"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }
