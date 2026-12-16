@@ -1,0 +1,29 @@
+{
+  "name": "zeus",
+  "version": "0.1.0",
+  "description": "Asticore's central AI skill: routes work to the cheapest capable model, keeps long-term memory, asks informed questions, and runs error, security and visual checks. Lightweight, markdown-first.",
+  "author": {
+    "name": "Asticore",
+    "url": "https://github.com/asticore"
+  },
+  "homepage": "https://github.com/asticore/zeus",
+  "repository": "https://github.com/asticore/zeus",
+  "license": "MIT",
+  "keywords": [
+    "routing",
+    "tokens",
+    "memory",
+    "security",
+    "testing",
+    "micro-models",
+    "terse"
+  ],
+  "agents": [
+    "./micro-models/agents/scout.md",
+    "./micro-models/agents/scribe.md",
+    "./micro-models/agents/checker.md",
+    "./micro-models/agents/sentinel.md",
+    "./micro-models/agents/lens.md"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
