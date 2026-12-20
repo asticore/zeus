@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.5.0 (2026-12-20)
+
+- **No slop.** Rules for code (C1 to C15), UI (U1 to U11) and prose (P1 to P9) in `skills/slop/`. `scripts/slop-scan.mjs` checks added lines or whole paths and fails on the detectable ones. Zeus runs it on its own docs in CI.
+- **Google web guidance.** `skills/web/` covers Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile), Search Essentials, spam policies, AI content guidance and WCAG 2.2 AA. `scripts/web-check.mjs` measures lab LCP and CLS, long tasks, SEO basics, tap targets, console errors, and runs axe-core when installed.
+- **Think high, type low.** New micro models `architect` (opus, writes the spec), `coder` (haiku, builds one step with tests, stops when unclear) and `critic` (sonnet, reviews bugs, spec, slop and web rules). `checker` is folded into `critic`.
+- **Overhead cut from ~1,600 to 989 tokens per request.** Only 4 skills are listed for the model; the rest start from a command or a rule. Shorter core rules and descriptions. `zeus-init.sh` writes `AGENTS.md` and leaves `CLAUDE.md` alone unless `--claude-md` is given.
+- **Evals.** 5 cases per micro model in `micro-models/evals/`, with a runner. 30 of 30 pass.
+- **Local micro models.** `ask.sh -t triage|commit|summarise` with tested prompts, and stdin input.
+- **Memory.** `scripts/memory-check.sh` finds big, unlisted, dangling and duplicate entries. Compaction steps in `skills/memory`.
+- **Audit.** `/zeus:audit` and `scripts/zeus-audit.mjs` estimate where a project's context tokens go.
+- **Lean API example.** `examples/api-mcp/server.mjs`: three calls, no dependencies, runs as a CLI or an MCP server.
+- **Other agents.** `gemini-extension.json` and `.codex-plugin/plugin.json` (untested on those tools).
+- **CI.** Markdown lint, slop scan, slop, web check, API bridge and memory tests.
+
+## 0.1.0 (2026-12-16)
+
+- Scaffold: plugin manifest, core rules and SessionStart hook (sh and PowerShell), orchestrator and router, skills, commands, micro models, local model script, project templates, visual check, benchmark harness, CI.

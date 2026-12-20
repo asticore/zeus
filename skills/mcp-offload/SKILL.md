@@ -1,6 +1,7 @@
 ---
 name: mcp-offload
 description: Cut MCP token cost: swap MCP servers for CLIs or scripts, or move them behind micro models. Use when setting up tools or context fills fast.
+disable-model-invocation: true
 ---
 
 # MCP offload
@@ -21,12 +22,14 @@ Every connected MCP server puts its tool schemas into context. Many servers mean
 2. Wrap them as one small MCP server (or use the API's official one, with unused tools disabled).
 3. Register it per project in `.mcp.json`, not globally:
 
-```json
-{ "mcpServers": { "billing": { "command": "node", "args": ["tools/billing-mcp.js"], "env": { "BILLING_KEY": "${BILLING_KEY}" } } } }
-```
+   ```json
+   { "mcpServers": { "billing": { "command": "node", "args": ["tools/billing-mcp.js"], "env": { "BILLING_KEY": "${BILLING_KEY}" } } } }
+   ```
 
 4. Keys come from environment variables. Never from the file.
 5. Record it in `.zeus/memory/stack.md` with the micro model that owns it.
+
+A worked example that runs as both a CLI and an MCP server: `examples/api-mcp/`.
 
 ## Audit
 

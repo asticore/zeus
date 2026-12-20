@@ -1,6 +1,7 @@
 ---
 name: security
 description: Security pass on a diff: secrets, dependencies, injection, auth, unsafe config. Use before merge or deploy.
+disable-model-invocation: true
 ---
 
 # Security pass

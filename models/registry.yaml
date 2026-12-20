@@ -21,5 +21,18 @@ tiers:
     kind: hosted
     claude_code_alias: opus
 
+# Roles: which tier each Zeus micro model runs on. "Think high, type low": strong models plan and judge, cheap ones type.
+# The orchestrator may override per call (Agent tool `model`), e.g. critic on haiku for small diffs.
+roles:
+  architect: T4
+  coder: T2
+  critic: T3
+  scout: T2
+  scribe: T2
+  sentinel: T3
+  lens: T2
+  triage: T1
+  summarise: T1
+
 # Optional other providers. Leave empty unless a project uses them.
 providers: {}

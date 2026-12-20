@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check work before calling it done: build, type check, lint, tests, diff review.
+description: Check work before calling it done: build, lint, tests, slop scan, diff review.
 ---
 
 # Verify
@@ -13,9 +13,10 @@ Nothing is done until it is checked. Show the evidence.
 2. **Build / type check.**
 3. **Lint / format.**
 4. **Tests.** Run the failing ones only while fixing. Run the full suite once at the end.
-5. **Error review.** For diffs over about 20 lines, or risky code, hand the diff to micro model `checker` for a one-line-per-finding review. Skip it for small, test-covered fixes.
-6. **Security** (`zeus:security`) if the diff touches auth, input, secrets, deps, network or files.
-7. **Visual** (`zeus:visual`) if the diff touches UI.
+5. **Slop** (T0): `node <plugin-root>/scripts/slop-scan.mjs`. Fix `fail` lines. Rules: `skills/slop/`.
+6. **Review.** For diffs over about 20 lines, or risky code, hand the diff and the slop scan output to micro model `critic` (`model: haiku` under about 100 lines). Skip it for small, test-covered fixes.
+7. **Security** if the diff touches auth, input, secrets, deps, network or files: follow `skills/security/SKILL.md`.
+8. **UI and web** if the diff touches UI: follow `skills/visual/SKILL.md`; for pages, also `skills/web/SKILL.md` (`scripts/web-check.mjs`).
 
 ## Report
 
@@ -23,6 +24,7 @@ Nothing is done until it is checked. Show the evidence.
 build  ok
 lint   ok (2 warnings, unchanged)
 tests  148 passed, 0 failed
+slop   0 fail
 review 1 finding fixed (null check in api/user.ts:31)
 ```
 

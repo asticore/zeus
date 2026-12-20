@@ -1,7 +1,7 @@
 {
   "name": "zeus",
-  "version": "0.1.0",
-  "description": "Asticore's central AI skill: routes work to the cheapest capable model, keeps long-term memory, asks informed questions, and runs error, security and visual checks. Lightweight, markdown-first.",
+  "version": "0.5.0",
+  "description": "Asticore's central AI skill: routes work to the cheapest capable model, keeps long-term memory, asks informed questions, runs error, security, visual and web checks, and blocks AI slop. Lightweight, markdown-first.",
   "author": {
     "name": "Asticore",
     "url": "https://github.com/asticore"
@@ -21,9 +21,11 @@
   "agents": [
     "./micro-models/agents/scout.md",
     "./micro-models/agents/scribe.md",
-    "./micro-models/agents/checker.md",
     "./micro-models/agents/sentinel.md",
-    "./micro-models/agents/lens.md"
+    "./micro-models/agents/lens.md",
+    "./micro-models/agents/architect.md",
+    "./micro-models/agents/coder.md",
+    "./micro-models/agents/critic.md"
   ],
   "icon": "./.claude-plugin/icon.png"
 }

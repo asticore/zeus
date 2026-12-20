@@ -1,0 +1,12 @@
+{
+  // Long lines are fine: prose wraps in editors and diffs stay readable per sentence.
+  "MD013": false,
+  // Fenced blocks of command output and plans have no language.
+  "MD040": false,
+  // Skill files start with front matter, then an ignore marker, then the title.
+  "MD041": false,
+  // Prompts and templates use <placeholder> tokens.
+  "MD033": false,
+  // Tables use compact pipes.
+  "MD060": false
+}

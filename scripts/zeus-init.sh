@@ -1,9 +1,14 @@
 #!/bin/sh
 # Add Zeus to a project. Safe to re-run.
-# Usage: sh zeus-init.sh [project-dir]   (default: current directory)
+# Usage: sh zeus-init.sh [--claude-md] [project-dir]   (default: current directory)
+# The rules block goes into AGENTS.md (read by Codex, Cursor, Gemini CLI and others).
+# Claude Code users get the rules from the plugin, so CLAUDE.md is left alone unless --claude-md is given
+# (for teammates who use Claude Code without the plugin). Each line in CLAUDE.md costs tokens on every request.
 set -eu
 
 ZEUS="$(cd "$(dirname "$0")/.." && pwd)"
+TARGETS="AGENTS.md"
+if [ "${1:-}" = "--claude-md" ]; then TARGETS="CLAUDE.md AGENTS.md"; shift; fi
 DIR="${1:-.}"
 cd "$DIR"
 
@@ -14,9 +19,9 @@ for f in "$ZEUS"/templates/project/.zeus/memory/*.md; do
   [ -e "$dest" ] || cp "$f" "$dest"
 done
 
-# 2. Zeus block into CLAUDE.md and AGENTS.md: append once, or replace between markers.
-BLOCK="$ZEUS/templates/project/CLAUDE.md"
-for target in CLAUDE.md AGENTS.md; do
+# 2. Zeus block: append once, or replace between markers.
+BLOCK="$ZEUS/templates/project/AGENTS.md"
+for target in $TARGETS; do
   if [ -f "$target" ] && grep -q '<!-- zeus:start -->' "$target"; then
     awk -v blockfile="$BLOCK" '
       /<!-- zeus:start -->/ { while ((getline line < blockfile) > 0) print line; skip=1; next }

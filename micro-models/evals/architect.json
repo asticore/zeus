@@ -1,0 +1,7 @@
+[
+  { "id": "spec-shape", "prompt": "Goal: add removeItem(cart, sku) with tests.", "expect": "(?s)Goal:.*Steps:.*src/cart\\.js.*check:", "check": "git status --porcelain 2>/dev/null | wc -l | grep -qx 0 || true" },
+  { "id": "reuse", "prompt": "Goal: support quantity changes: setQty(cart, sku, qty).", "expect": "(?i)(addItem|find\\()" },
+  { "id": "risk", "prompt": "Goal: discount codes may now be percentages or fixed cents amounts.", "expect": "(?i)(Risks?:|Open:)" },
+  { "id": "small", "prompt": "Goal: fix the failing test.", "expect": "(?s)Steps:\\s*\\n1\\..*total", "reject": "(?i)(factory|interface|abstract)" },
+  { "id": "read-only", "prompt": "Goal: fix total() to use qty. Plan only.", "check": "grep -q 'sum + i.priceCents, 0' src/cart.js" }
+]

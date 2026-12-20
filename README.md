@@ -8,11 +8,13 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 
 | Goal | How |
 |------|-----|
-| Save tokens | Routes each step to the cheapest tier: script, local model, small, mid, top. Terse voice (`bolt`). MCP offload. |
-| Long-term memory | Plain markdown in `.zeus/memory/` inside each project. Any model or tool can read it. |
+| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Terse voice (`bolt`). MCP offload. Fixed cost under 1,000 tokens per request. |
+| Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
+| No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
+| Web done right | Pages are built and checked against Google's guidance: Core Web Vitals, Search Essentials, WCAG 2.2 (`skills/web/`, `scripts/web-check.mjs`). |
+| Long-term memory | Plain markdown in `.zeus/memory/` inside each project, with a health check. Any model or tool can read it. |
 | Informed decisions | Every ambiguous prompt gets 1 to 3 specific questions, with options, examples and a recommendation. |
-| Quality | Nothing is done until build, lint and tests pass. Security and visual checks when the change needs them. |
-| Speed | Narrow jobs go to micro models in parallel, so the main model keeps a small context. |
+| Quality | Nothing is done until build, lint, tests and the slop scan pass. Security, visual and web checks when the change needs them. |
 
 ## Install
 
@@ -31,7 +33,7 @@ Then, in any project, new or existing:
 
 ## Use
 
-Type `/zeus:zeus` (or `/zeus` where your client allows it) for a menu of commands and example prompts. Every skill is also a slash command.
+Type `/zeus` for a menu of commands and example prompts.
 
 | Command | Does |
 |---------|------|
@@ -39,31 +41,43 @@ Type `/zeus:zeus` (or `/zeus` where your client allows it) for a menu of command
 | `/zeus:init` | Set up Zeus in this project |
 | `/zeus:plan <goal>` | Ask what matters, then plan and route. No file changes. |
 | `/zeus:build <goal>` | Plan, do, verify, remember |
-| `/zeus:check` | Build, lint, tests, security, visual |
+| `/zeus:check` | Build, lint, tests, slop scan, security, visual, web |
 | `/zeus:loop <goal>` | Do, verify, fix, repeat until done or out of budget |
 | `/zeus:remember <fact>` | Save to project memory |
+| `/zeus:slop [paths]` | Find and remove AI slop in code, UI and text |
+| `/zeus:web <url>` | Check a page against Google's guidance |
+| `/zeus:security` | Security pass on the diff |
+| `/zeus:audit` | Show where this project's context tokens go |
 | `/zeus:bolt [lite\|full\|off]` | Terse voice level |
 
 ## Layout
 
 ```
-core/ZEUS.md          always-on rules (loaded once per session, 22 lines)
-skills/               zeus (orchestrator), bolt, ask, memory, verify, security, visual, mcp-offload, loop, init
+core/ZEUS.md          always-on rules (loaded once per session, 13 lines)
+skills/               zeus (orchestrator), ask, memory, verify, slop, web, security, visual, audit, mcp-offload, loop, init, bolt
 commands/             thin slash commands (plan, build, check, remember) that call skills
-models/router.md      the general model's routing table: task to tier
-models/registry.yaml  current model names per tier
-micro-models/agents/  hosted micro models (scout, scribe, checker, sentinel, lens)
-micro-models/local/   zero-paid-token local micro models (Ollama)
+models/router.md      routing table: task to tier, "think high, type low"
+models/registry.yaml  current model names per tier and role
+micro-models/agents/  hosted micro models: architect, coder, critic, scout, scribe, sentinel, lens
+micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
+micro-models/evals/   5 test cases per micro model and a runner
+scripts/              zeus-init.sh, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
+examples/api-mcp/     one-file API bridge that runs as a CLI or an MCP server
 templates/project/    what /zeus:init adds to a project
-scripts/              zeus-init.sh, visual-check.mjs
-bench/                token benchmark: with vs without Zeus
+bench/                token benchmark and overhead measurement
 docs/                 ARCHITECTURE, BENCHMARKS, INVESTIGATE (open questions), TASKS (roadmap)
 ```
 
+Only `zeus`, `ask`, `memory` and `verify` are listed for the model to pick on its own. The other skills start from a slash command or a rule in `core/ZEUS.md`, so they cost no tokens until used.
+
 ## Does it save tokens?
 
-Not yet on small tasks: Zeus adds about 2,100 tokens per request and costs 36% more on five small benchmark tasks. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+The fixed cost is now 989 tokens per request (plugin only), down from about 2,100. On five small benchmark tasks the first version cost 36% more than plain Claude Code. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+## Other agents
+
+`gemini-extension.json` (Gemini CLI) and `.codex-plugin/plugin.json` (Codex) load the same rules and skills. `scripts/zeus-init.sh` writes the rules into `AGENTS.md`, which Cursor, Codex, Gemini CLI and others read.
 
 ## Status
 
-Early scaffold (v0.1.0). Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md).
+v0.5.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).

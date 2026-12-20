@@ -1,6 +1,7 @@
 ---
 name: bolt
 description: Zeus terse voice. Use /zeus:bolt lite|full|off to change level.
+disable-model-invocation: true
 ---
 
 # Bolt mode

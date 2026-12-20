@@ -1,6 +1,7 @@
 ---
 name: visual
 description: Screenshot and check UI changes with Playwright: layout, console errors, phone and desktop.
+disable-model-invocation: true
 ---
 
 # Visual check

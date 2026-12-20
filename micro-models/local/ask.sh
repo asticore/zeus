@@ -1,11 +1,22 @@
 #!/bin/sh
-# Ask a local micro model (T1). Usage: ask.sh "<prompt>" [model]
+# Ask a local micro model (T1). Usage: ask.sh [-t task] "<prompt>" [model]
+#   -t task   prepend prompts/<task>.md (triage, commit, summarise). "-" as prompt reads stdin.
+#   Example:  git diff --staged | sh ask.sh -t commit -
 # Needs Ollama on localhost:11434. Exits 2 if it is not reachable, so callers can fall back to T2.
-PROMPT="$1"
+HERE=$(cd "$(dirname "$0")" && pwd)
+TASK=""
+if [ "${1:-}" = "-t" ]; then TASK="$2"; shift 2; fi
+PROMPT="${1:-}"
+[ "$PROMPT" = "-" ] && PROMPT=$(cat)
 MODEL="${2:-${ZEUS_LOCAL_MODEL:-qwen2.5-coder:1.5b}}"
 URL="${ZEUS_LOCAL_URL:-http://localhost:11434}"
 
-[ -z "$PROMPT" ] && { echo "usage: ask.sh \"<prompt>\" [model]" >&2; exit 1; }
+[ -z "$PROMPT" ] && { echo "usage: ask.sh [-t task] \"<prompt>\" [model]" >&2; exit 1; }
+if [ -n "$TASK" ]; then
+  [ -r "$HERE/prompts/$TASK.md" ] || { echo "no prompt: $HERE/prompts/$TASK.md" >&2; exit 1; }
+  PROMPT="$(cat "$HERE/prompts/$TASK.md")
+$PROMPT"
+fi
 curl -sf "$URL/api/tags" >/dev/null 2>&1 || { echo "local model not reachable at $URL" >&2; exit 2; }
 
 # Build JSON safely with python3 if present, else jq.

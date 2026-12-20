@@ -17,10 +17,9 @@ Write-Output "Zeus plugin root: $root"
 $mem = '.zeus/memory/MEMORY.md'
 if (Test-Path $mem) {
   Write-Output ''
-  Write-Output '## Project memory index (.zeus/memory/MEMORY.md)'
-  Write-Output ''
-  # Cap at 60 lines: the index points to files, it never holds the facts.
-  Get-Content $mem -TotalCount 60 | Write-Output
+  Write-Output 'Project memory index (.zeus/memory/):'
+  # Cap at 60 lines: the index points to files, it never holds the facts. Drop its own title and blank lines.
+  Get-Content $mem -TotalCount 60 | Where-Object { $_ -notmatch '^# ' -and $_.Trim() -ne '' } | Write-Output
 }
 
 exit 0
