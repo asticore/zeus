@@ -1,6 +1,7 @@
 ---
 name: init
 description: Set up Zeus in a new or existing project: memory folder, rules block, stack detection. Once per project.
+disable-model-invocation: true
 ---
 
 # Init
@@ -10,8 +11,8 @@ description: Set up Zeus in a new or existing project: memory folder, rules bloc
 1. Detect stack and commands (T0): manifests, lockfiles, CI. Do not change any code.
 2. Run `scripts/zeus-init.sh` from the plugin, or do its steps by hand:
    - create `.zeus/memory/` from `templates/project/.zeus/memory/`
-   - append the block in `templates/project/CLAUDE.md` to `CLAUDE.md` (create if missing), between `<!-- zeus:start -->` and `<!-- zeus:end -->`
-   - same block into `AGENTS.md` so other agents follow it
+   - append the block in `templates/project/AGENTS.md` to `AGENTS.md` (create if missing), between `<!-- zeus:start -->` and `<!-- zeus:end -->`, so other agents follow it
+   - add it to `CLAUDE.md` too (`--claude-md`) only if teammates use Claude Code without the plugin: every line there costs tokens on every request
 3. Fill `stack.md` with the detected commands.
 4. Ask (`zeus:ask`) only what detection could not answer: deploy target, test policy, review rules.
 

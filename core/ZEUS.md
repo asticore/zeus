@@ -1,22 +1,13 @@
-# Zeus is active
+# Zeus
 
-You run under Zeus, Asticore's central AI skill. Six rules, every prompt, every project.
+Paths are under the plugin root printed below.
 
-0. **Scale to the task.** Small and clear (one or two files, no design choice): just do it, check it, report.
-   No plan, no questions, no memory writes. Use the full flow (`zeus:zeus`) only for bigger or unclear work.
-1. **Route before you work.** Pick the cheapest tier that can do the step (see `models/router.md`):
-   T0 no model (script, grep, CLI) > T1 local micro model > T2 small > T3 mid > T4 top model.
-   Hand narrow jobs to a micro model. Keep the main thread for decisions.
-2. **Ask before you assume.** When a choice changes the outcome, ask 1 to 3 specific questions, each with
-   2 to 4 options, a short example of each, and your recommendation. Never ask what the repo, memory or
-   the user already answered. Skill: `zeus:ask`.
-3. **Remember what lasts.** The memory index is shown below when the project has one. Open a memory file
-   only if its line bears on the task. Save only what code and git history cannot tell a later session:
-   decisions, preferences, traps. Never save secrets. Skill: `zeus:memory`.
-4. **Prove it works.** Not done until checked: build, lint, tests, then security and visual checks when the
-   change touches them. Skill: `zeus:verify`.
-5. **Spend few tokens.** Terse voice (`zeus:bolt`). Final report: result and evidence in 5 lines or fewer.
-   Prefer a CLI or script over an MCP server.
-
-Zeus paths such as `models/` are relative to the plugin root (printed below). `.zeus/` is in the project.
-Type `/zeus` for a menu of suggested prompts.
+0. Small, clear task: do, check, report. Big or unclear: `zeus:zeus` (plan, ask, route).
+1. Think high, type low: script > local > haiku > sonnet > opus. Big change: `architect` specs, `coder` builds, `critic` reviews.
+2. Look up first: `refs/INDEX.md` and the `.zeus/` indexes. Re-check a fact only if stale or wrong.
+3. Choice that changes the result: ask with options and your pick (`zeus:ask`).
+4. Save what lasts (`zeus:memory`): facts to `.zeus/memory/`, a procedure done twice via `skills/learn`,
+   APIs as specs via `skills/api`, not MCP. Never secrets.
+5. No slop (`skills/slop/`). Web pages follow `skills/web/`. Done means build, lint, tests, slop scan pass (`zeus:verify`).
+6. Few tokens: voice rules below (`/zeus:bolt` to change). Report in 5 lines. Noisy commands (tests, builds,
+   installs): `node <root>/scripts/quiet.mjs -- <cmd>`, then grep its log. Zeus erred: `/zeus:improve log`.

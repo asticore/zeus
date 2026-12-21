@@ -33,8 +33,44 @@ All 30 runs passed their checks in both rounds. Cost is the mean per task.
 - Zeus should save tokens where routing matters: long tasks, many files, log reading and review done by micro models instead of the main model. The harness has no such task yet (see `TASKS.md`, v0.3).
 - Haiku runs both arms here. On a top-tier main model, moving work to Haiku-class micro models is where savings should show. That still needs measuring.
 
+## 2026-12-20, fixed overhead, Claude Code 2.1.353, Haiku
+
+`sh bench/overhead.sh` counts input tokens for the prompt "hi" in an empty folder.
+
+| setup | tokens | vs base |
+|-------|--------|---------|
+| plain Claude Code | 21,767 | |
+| Zeus v0.1 plugin | 23,388 | +1,621 |
+| Zeus v0.5 plugin | 22,756 | +989 |
+| Zeus v0.6 plugin (saved APIs, learn, improve, refs) | 22,740 | +974 |
+| Zeus v0.6 plugin with always-on `bolt` voice | 22,931 | **+1,165** |
+| Zeus v0.5 plugin, project with its own `CLAUDE.md`, after `zeus-init.sh` | 22,957 (base with that `CLAUDE.md`: 21,895) | +1,062 |
+| Zeus v0.5 plugin, project with no `CLAUDE.md`, after `zeus-init.sh` | 23,070 | +1,304 |
+
+Where the v0.5 tokens go (measured by removing one part at a time): SessionStart hook with `core/ZEUS.md` about 400, 7 micro model listings about 500, all 17 skills and commands about 90. With no `CLAUDE.md`, Claude Code reads `AGENTS.md` instead, which adds about 240.
+
+What cut it: 9 of 13 skills and all 4 commands carry `disable-model-invocation: true`, so their descriptions stay out of context until a person runs them. Shorter core rules and micro model descriptions. `checker` and `tester` folded into `critic` and `coder` (each listed agent costs about 70 tokens). `zeus-init.sh` no longer writes to `CLAUDE.md` by default.
+
+The v0.5 plugin adds the slop rules, web guidance and the architect, coder and critic roles, and still costs 39% less per request than v0.1.
+
+## 2026-12-20, micro model evals
+
+`node micro-models/evals/run.mjs <name>`: 5 cases each, run headless in a copy of `bench/fixture/` as the plugin agent.
+
+| micro model | model | passed | cost for 5 |
+|-------------|-------|--------|------------|
+| architect | opus | 5/5 | $0.311 |
+| coder | haiku | 5/5 | $0.009 |
+| critic | sonnet | 5/5 | $0.114 |
+| scout | haiku | 5/5 | $0.005 |
+| scribe | haiku | 5/5 | $0.004 |
+| sentinel | sonnet | 5/5 | $0.080 |
+| lens | haiku | not run | needs screenshot fixtures |
+
+Coder on Haiku passed every spec'd step, including the case where it must stop and say `blocked` instead of inventing a missing helper. That is the basis for "think high, type low": an Opus spec costs about $0.06, and Haiku builds each step for about $0.002.
+
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
 2. Run with `--model sonnet` and `--model opus` as the main model.
-3. Cut the fixed overhead: fewer always-listed skills, shorter rules.
+3. A run where architect, coder and critic split a large feature, against the main model doing it alone.

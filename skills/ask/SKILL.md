@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Ask 1 to 3 questions with options, examples and a recommendation before a choice that changes the result.
+description: Before a choice that changes the result, ask 1 to 3 questions with options, examples and a pick.
 ---
 
 # Informed questions

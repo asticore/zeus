@@ -1,0 +1,6 @@
+{
+  "name": "zeus",
+  "version": "0.6.0",
+  "description": "Routes work to the cheapest capable model, keeps project memory, asks informed questions, runs error, security, visual and web checks, and blocks AI slop.",
+  "contextFileName": "core/ZEUS.md"
+}

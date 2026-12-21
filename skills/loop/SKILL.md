@@ -1,6 +1,7 @@
 ---
 name: loop
 description: Repeat do-check-fix until a goal check passes or the round budget runs out.
+disable-model-invocation: true
 ---
 
 # Loop

@@ -16,21 +16,49 @@ jobs:
         with:
           node-version: 22
       - name: JSON parses
-        run: for f in .claude-plugin/*.json hooks/*.json bench/tasks.json bench/fixture/package.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+        run: for f in .claude-plugin/*.json .codex-plugin/*.json gemini-extension.json hooks/*.json bench/tasks.json bench/fixture/package.json micro-models/evals/*.json templates/apis/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
       - name: YAML parses
         run: python3 -c "import yaml,sys; yaml.safe_load(open('models/registry.yaml'))"
       - name: Shellcheck
-        run: shellcheck hooks/*.sh scripts/*.sh micro-models/local/*.sh tests/*.sh
+        run: shellcheck hooks/*.sh scripts/*.sh micro-models/local/*.sh tests/*.sh bench/*.sh
       - name: Every micro model is listed in plugin.json
         run: |
           for f in micro-models/agents/*.md; do
             grep -q "\"./$f\"" .claude-plugin/plugin.json || { echo "not listed: $f"; exit 1; }
           done
+      - name: Every micro model has an eval set
+        run: |
+          for f in micro-models/agents/*.md; do
+            n=$(basename "$f" .md)
+            [ -f "micro-models/evals/$n.json" ] || { echo "no eval set: $n"; exit 1; }
+          done
       - name: Core rules stay small
-        run: test "$(wc -l < core/ZEUS.md)" -le 30
+        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 1500 && test "$(wc -c < core/BOLT.md)" -le 800
+      - name: Versions match
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          python3 -c "import json,sys; sys.exit(json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['version'] != '$v')" || { echo "version mismatch: marketplace.json"; exit 1; }
+          for f in gemini-extension.json .codex-plugin/plugin.json; do
+            python3 -c "import json,sys; sys.exit(json.load(open('$f'))['version'] != '$v')" || { echo "version mismatch: $f"; exit 1; }
+          done
+      - name: Markdown lint
+        run: npx -y markdownlint-cli2 "**/*.md" "#node_modules" "#bench/results"
+      - name: No slop in Zeus's own files
+        run: node scripts/slop-scan.mjs README.md INSTALL.md CHANGELOG.md docs core skills micro-models models commands hooks scripts templates refs
+      - name: Slop scanner test
+        run: sh tests/slop-scan-test.sh
+      - name: API runner test
+        run: sh tests/api-test.sh
+      - name: Quiet runner test
+        run: sh tests/quiet-test.sh
       - name: Init script test
         run: sh tests/init-test.sh
       - name: Plugin validates
         run: npx -y @anthropic-ai/claude-code plugin validate .
-      - name: Bench script parses
-        run: node --check bench/run.mjs && node --check scripts/visual-check.mjs
+      - name: Scripts parse
+        run: for f in bench/run.mjs scripts/*.mjs micro-models/evals/run.mjs; do node --check "$f" || exit 1; done
+      - name: Web check test
+        run: |
+          npm i --no-save --no-package-lock playwright axe-core
+          npx playwright install --with-deps chromium
+          sh tests/web-check-test.sh

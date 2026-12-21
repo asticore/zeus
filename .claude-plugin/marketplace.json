@@ -6,7 +6,7 @@
     {
       "name": "zeus",
       "description": "Central AI skill: model routing, micro models, memory, checks, terse mode",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "source": "./"
     }
   ]

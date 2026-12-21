@@ -7,7 +7,9 @@ trap 'rm -r "$T"' EXIT
 printf '# My project\nkeep me\n' > "$T/CLAUDE.md"
 
 sh "$ZEUS/scripts/zeus-init.sh" "$T" >/dev/null
-sh "$ZEUS/scripts/zeus-init.sh" "$T" >/dev/null
+grep -q 'zeus:start' "$T/CLAUDE.md" && { echo "FAIL: CLAUDE.md changed without --claude-md" >&2; exit 1; }
+sh "$ZEUS/scripts/zeus-init.sh" --claude-md "$T" >/dev/null
+sh "$ZEUS/scripts/zeus-init.sh" --claude-md "$T" >/dev/null
 
 fail() { echo "FAIL: $1" >&2; exit 1; }
 grep -q 'keep me' "$T/CLAUDE.md" || fail "user text lost"
@@ -17,11 +19,16 @@ for f in MEMORY decisions preferences stack gotchas; do
   [ -f "$T/.zeus/memory/$f.md" ] || fail "missing $f.md"
 done
 [ "$(grep -cx '.zeus/visual/out/' "$T/.gitignore")" -eq 1 ] || fail ".gitignore entry"
+[ -f "$T/.zeus/scripts/INDEX.md" ] || fail "missing scripts index"
 
 # Hook prints core rules and the memory index from inside the project.
 OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"
-echo "$OUT" | grep -q '# Zeus is active' || fail "hook: core rules"
+echo "$OUT" | grep -q '^# Zeus$' || fail "hook: core rules"
 echo "$OUT" | grep -q 'Project memory index' || fail "hook: memory index"
+echo "$OUT" | grep -q '^- Level full: ' || fail "hook: default bolt level"
+[ "$(cd "$T" && ZEUS_BOLT=off CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -c 'Voice: bolt')" -eq 0 ] || fail "hook: bolt off"
+(cd "$T" && printf 'ultra\n' > .zeus/bolt && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -q '^- Level ultra: ') || fail "hook: project bolt level"
+rm -f "$T/.zeus/bolt"
 
 # PowerShell hook (Windows without Git Bash) must print the same as the sh hook.
 if command -v pwsh >/dev/null 2>&1; then
@@ -31,5 +38,10 @@ if command -v pwsh >/dev/null 2>&1; then
 else
   echo "pwsh not installed: ps1 hook not checked"
 fi
+
+# memory-check: fresh memory passes, a dangling index line fails.
+sh "$ZEUS/scripts/memory-check.sh" "$T" >/dev/null || fail "memory-check on fresh memory"
+echo "- ghost.md: gone" >> "$T/.zeus/memory/MEMORY.md"
+sh "$ZEUS/scripts/memory-check.sh" "$T" >/dev/null && fail "memory-check missed a dangling index line"
 
 echo "init test passed"

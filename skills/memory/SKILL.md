@@ -1,6 +1,6 @@
 ---
 name: memory
-description: Save or recall project memory in .zeus/memory/: decisions, preferences, traps that code and git do not show.
+description: Save, recall or compact project memory in .zeus/memory/ (decisions, preferences, traps).
 ---
 
 # Long-term memory
@@ -29,6 +29,21 @@ Memory lives in the project, in plain markdown, so any model and any tool can re
 - When a fact is wrong, fix the line. Do not append a contradiction.
 - Add a pointer line to `MEMORY.md` for every new file.
 
+## Reference tables
+
+Memory files are reference tables: a later session looks a fact up instead of re-deriving it.
+Give time-sensitive facts a date, and re-check them only when stale. Zeus-wide tables are in `<plugin-root>/refs/`.
+
 ## Cheap recall
 
 Use `grep -ril <term> .zeus/memory` (T0) before loading files into context.
+
+## Compact
+
+Run `sh <plugin-root>/scripts/memory-check.sh` (T0) after big tasks, or when it reports a problem.
+It lists files over 4 KB, files missing from `MEMORY.md`, index lines that point nowhere, and
+duplicate entries. For each file over 4 KB:
+
+1. Compress it with T1 `micro-models/local/ask.sh -t summarise - < <file>`, or T2 if no local model.
+2. Diff old and new. Keep any fact the summary dropped. Never add facts.
+3. If it is still over 4 KB, split it by subject and add the new file to `MEMORY.md`.

@@ -2,7 +2,7 @@
 
 Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for one PR.
 
-## v0.1 Scaffold (this PR)
+## v0.1 Scaffold
 
 - [x] Plugin manifest and marketplace file (`.claude-plugin/`)
 - [x] Always-on rules (`core/ZEUS.md`) and SessionStart hook
@@ -23,7 +23,7 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Windows support: Git Bash runs the `sh` hook; `hooks/session-start.ps1` + settings snippet for PowerShell-only (output matches, checked in CI)
 - [ ] Test on a real Windows machine, with and without Git Bash
 - [x] CI: JSON/YAML parse, shellcheck, micro model listing, core size limit, `tests/init-test.sh`, `claude plugin validate`
-- [ ] CI: markdown lint
+- [x] CI: markdown lint (`markdownlint-cli2`, config in `.markdownlint.jsonc`)
 - [x] `LICENSE` (MIT)
 
 ## v0.3 Prove it saves tokens
@@ -33,26 +33,48 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Rule 0 "scale to the task", stricter memory writes, short reports
 - [ ] Add large tasks to the bench (multi-file feature, log triage) where routing should pay off
 - [ ] Bench with Sonnet and Opus as the main model
-- [ ] Cut fixed overhead below 1,000 tokens (now ~2,100)
-- [ ] Tune skill descriptions so they fire only when needed
-- [ ] Decide bolt vs caveman
+- [x] Cut fixed overhead below 1,000 tokens: 989 plugin only, ~1,060 in a project with `CLAUDE.md` (was ~2,100)
+- [x] Tune skill descriptions so they fire only when needed: 4 listed skills, the rest `disable-model-invocation`
+- [x] Decide bolt vs caveman: Zeus keeps its own voice, always on (Matt, 2026-12-21)
 
 ## v0.4 Micro models
 
 - [ ] Pick and document 1 to 2 local models; add them to `registry.yaml`
-- [ ] Eval set of 5 examples per micro model in `micro-models/evals/`
-- [ ] Add micro models: `tester` (write unit tests for one function), `triage` (classify a prompt to a tier, T1), `summariser` (compress long files for memory)
-- [ ] Let the router call `triage` first, so routing itself costs near zero
+- [x] Eval set of 5 examples per micro model in `micro-models/evals/` (30/30 pass)
+- [x] Micro models: `architect`, `coder` (builds and tests, replaces the planned `tester`), `critic` (replaces `checker`); local prompts `triage`, `commit`, `summarise`
+- [x] Router can call T1 `triage` first (`ask.sh -t triage`)
 
 ## v0.5 Memory and MCP
 
-- [ ] Memory compaction skill (merge old entries, keep files under 4 KB)
-- [ ] Example lean API MCP in `examples/api-mcp/` (3 calls, env keys, owned by a micro model)
-- [ ] `/zeus:audit` command: report MCP schema cost, unused servers, skill load counts
+- [x] Memory compaction: steps in `skills/memory`, `scripts/memory-check.sh`
+- [x] Example lean API bridge in `examples/api-mcp/` (3 calls, env keys, CLI or MCP, owner micro model)
+- [x] `/zeus:audit`: estimates rules, memory, MCP, skill and agent cost (`scripts/zeus-audit.mjs`)
 
-## v0.6 Beyond Claude Code
+## v0.5.0 Quality rules (done)
 
-- [ ] Cursor, Codex and Gemini CLI manifests (see how caveman ships `.cursor-plugin`, `.codex-plugin`, `gemini-extension.json`)
+- [x] Anti-slop rules for code, UI and prose, and `scripts/slop-scan.mjs` (CI dogfoods it on Zeus's docs)
+- [x] Google web guidance skill and `scripts/web-check.mjs` (Core Web Vitals, Search Essentials, WCAG 2.2, axe-core)
+- [x] "Think high, type low" routing: architect (opus) specs, coder (haiku) builds, critic (sonnet) reviews
+- [x] `lens` folded into `critic` (saves ~70 tokens per request)
+- [ ] Critic screenshot evals with fixtures
+- [ ] Bench a large feature with the architect/coder/critic split vs the main model alone
+
+## v0.6.0 Save and look up (done)
+
+- [x] Saved API specs and `scripts/api.mjs` (CLI, `--pick`, write guards, index, `--mcp`), skill `api`
+- [x] `skills/learn`: save repeated procedures as skills, scripts in `.zeus/scripts/` with an index
+- [x] Reference tables in `refs/` with checked dates; core rule "look up first"
+- [x] Caveman and other plugins: `refs/integrations.md`, overlap check in `/zeus:audit`
+- [x] Research best repos and people: `refs/repos.md`
+- [x] Zeus's own memory in `.zeus/memory/`; `/zeus:improve log|apply`
+- [ ] Evals for `api` add flow: give docs, check the spec has only the needed calls and no key
+- [x] Own versions of caveman's features: always-on `bolt` with levels, `quiet.mjs` output trimming
+- [ ] Measure bolt: output tokens and pass rate vs plain Claude Code on the bench tasks (it costs ~190 input tokens; it must save more output)
+
+## v0.7 Beyond Claude Code
+
+- [x] Codex and Gemini CLI manifests; Cursor reads `AGENTS.md`
+- [ ] Test the Codex and Gemini manifests on those tools
 - [ ] Non-code flows: docs, research, design
 
 ## 1.0

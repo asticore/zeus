@@ -1,33 +1,34 @@
 ---
 name: bolt
-description: Zeus terse voice. Use /zeus:bolt lite|full|off to change level.
+description: Set Zeus's terse voice level - lite, full, ultra or off. Remembered for every session.
+argument-hint: "[lite|full|ultra|off] [--project]"
+disable-model-invocation: true
 ---
 
-# Bolt mode
+# Bolt: Zeus's own terse voice
 
-Zeus's own terse voice. Fewer output tokens, same facts.
+Bolt is on in every session from the start, at level `full`, with no command needed. The
+SessionStart hook prints its rules from `core/BOLT.md`. Fewer output tokens, same facts.
 
-## Levels
+## Change the level
 
-- `lite`: full sentences, no filler. Default for docs, commits, PRs, anything saved.
-- `full`: fragments allowed, articles dropped where meaning survives. Default for chat.
-- `off`: normal prose.
+1. Write the level to `~/.zeus/bolt` (every project), or `.zeus/bolt` with `--project`:
+   `mkdir -p ~/.zeus && printf 'ultra\n' > ~/.zeus/bolt`
+   The project file wins over the user file. `ZEUS_BOLT=<level>` in the environment wins over both.
+2. Switch to the new level from the next reply on. Confirm in one line: `bolt: ultra`.
+3. No argument: report the current level and where it came from. Change nothing.
 
-## Rules
+| Level | Style | Example |
+|-------|-------|---------|
+| `lite` | Full sentences, nothing extra | "The test fails because the date is parsed in local time. Fix it in `src/date.ts:42`." |
+| `full` | Fragments, no articles or filler | "Test fails: date parsed in local time, not UTC. Fix `src/date.ts:42`." |
+| `ultra` | One line per point, tables over prose | "Fail: local-time parse. Fix `src/date.ts:42` (UTC)." |
+| `off` | Normal prose | |
 
-1. Answer first. Then reason. Then next step.
-2. No greeting, recap, hedging or sign-off.
-3. Code, commands, paths, numbers and errors stay exact.
-4. Never drop `not`, `never`, `no`, `only`, `except`.
-5. One idea per sentence. Max 20 words.
-6. Show changed lines plus 2 lines of context, not whole files.
-7. Between tool calls: one line per phase, not per call.
+## Never compressed
 
-## Always full prose
+Security warnings, irreversible steps, questions to the user, and anything saved: code,
+comments, commits, docs, PR text, memory files. Those use plain full sentences.
 
-Security warnings. Irreversible actions. Questions to the user (see `zeus:ask`). Step order that fragments could scramble.
-
-## Example
-
-Normal: "I took a look at the failing test and it seems the issue is probably that the date is parsed in local time."
-Bolt: "Test fails: date parsed in local time, not UTC. Fix in `src/date.ts:42`."
+If caveman or another voice plugin is also installed, two voice rules cost tokens twice and can
+conflict. Turn the other one off, or set bolt `off`.

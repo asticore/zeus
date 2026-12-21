@@ -1,6 +1,6 @@
 ---
 name: zeus
-description: Plan and route a bigger or unclear task: split into steps, send each to the cheapest capable model or micro model. With no task, shows the Zeus menu.
+description: Plan a big or unclear task and route each step to the cheapest capable model. No task given: show the Zeus menu.
 argument-hint: "[task]"
 ---
 
@@ -21,24 +21,33 @@ Zeus - pick a command or type a prompt
 /zeus:check              build, lint, tests, security, visual
 /zeus:loop <goal>        repeat do-verify-fix until done or budget spent
 /zeus:remember <fact>    save a decision or preference
-/zeus:bolt [lite|full|off] terse voice level
+/zeus:slop [paths]       find and remove AI slop (code, UI, text)
+/zeus:web <url>          check a page against Google guidance (CWV, SEO, a11y)
+/zeus:security           security pass on the diff
+/zeus:audit              where this project's tokens go
+/zeus:api [add|list]     save or call an API as a spec, not an MCP
+/zeus:learn [what]       save a repeated procedure as a skill or script
+/zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
+/zeus:bolt [lite|full|ultra|off] terse voice (on by default)
 
 Try:
   /zeus:plan add password reset by email
   /zeus:build fix the failing checkout test
   /zeus:loop make npm test pass, max 5 rounds
   /zeus:check before I open the PR
+  /zeus:web http://localhost:3000
 ```
 
 ## Flow for every task
 
-1. **Frame.** Restate the goal in one sentence. Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it.
+1. **Frame.** Restate the goal in one sentence. Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it. Check the reference tables (`refs/INDEX.md`) before searching.
 2. **Ask.** If a choice would change the result, run `zeus:ask` first. Otherwise state the reading you chose and go.
 3. **Plan.** Break the task into steps. For each step write: what, who (tier or micro model), and how it is checked.
 4. **Route.** Use `models/router.md`. Default to the lowest tier that can do the step well.
-5. **Do.** Run the steps. Independent steps run in parallel.
-6. **Verify.** Run `zeus:verify`. Add `zeus:security` and `zeus:visual` when the change touches them.
-7. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`).
+5. **Do.** Run the steps. Independent steps run in parallel. Big change: `architect` writes the spec,
+   `coder` builds it step by step with tests (see "Think high, type low" in `models/router.md`).
+6. **Verify.** Run `zeus:verify`. It includes the slop scan, and security, UI and web checks when touched.
+7. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
 8. **Report.** Result first, then evidence, then one suggested next prompt.
 
 ## Plan format
@@ -46,8 +55,9 @@ Try:
 ```
 Goal: <one sentence>
 1. <step> | T0 script        | check: <command>
-2. <step> | micro: scout     | check: <file:line list>
-3. <step> | T3 mid model     | check: tests pass
+2. <step> | architect (T4)   | check: spec names real files
+3. <step> | coder (T2)       | check: tests pass
+4. <step> | critic (T3)      | check: verdict ship
 ```
 
 ## Rules
