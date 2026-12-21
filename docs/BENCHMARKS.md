@@ -75,6 +75,20 @@ Sonnet and Opus, 1 run per task (`2026-12-21-sonnet-v3.jsonl`, `2026-12-21-opus-
 
 On both bigger models Zeus wrote 28 to 29% less review output. The Sonnet saving comes mostly from bugfix, where the base run spent $0.11 against Zeus's $0.05 (one turn more and a larger cache write). On Opus, Zeus's feature run read 34,000 more input tokens. One run per task cannot separate these from noise; the next step is 3 runs per model.
 
+## 2026-12-21, Zeus v0.7.0, Sonnet, 3 runs per task
+
+All 30 runs passed (`2026-12-21-sonnet-v4.jsonl`). Total cost: base $0.1812, Zeus $0.2098 (+15.8%; v0.6.1 was +18.3%).
+
+| task | base cost | Zeus cost | base turns | Zeus turns | base output | Zeus output |
+|------|-----------|-----------|------------|------------|-------------|-------------|
+| bugfix | $0.0477 | $0.0478 | 6.7 | 4.3 | 774 | 554 |
+| feature | $0.0487 | $0.0563 | 7.3 | 6.3 | 1,228 | 1,256 |
+| explain | $0.0273 | $0.0349 | 2.0 | 2.0 | 250 | 251 |
+| review | $0.0317 | $0.0366 | 2.0 | 2.0 | 720 | 456 |
+| commit | $0.0257 | $0.0342 | 2.0 | 2.3 | 103 | 112 |
+
+Why a 2-turn task still costs about $0.007 more: Zeus's text lands in the part of the prompt that is written to the cache fresh each session. On `explain`, Zeus writes about 1,880 more cache tokens per run and reads only about 735 more. A cache write costs 1.25 times the input price and a cache read 0.1 times, so the fixed text costs most in the first turn of a session and little after. Zeus pays back on longer sessions and on tasks where it saves turns (bugfix: 4.3 turns against 6.7, same cost).
+
 ## 2026-12-21, Zeus v0.7.0, fixed overhead
 
 Measured by removing one part at a time from v0.6.1 (+1,203): SessionStart hook text 668, 6 listed micro models 326 (about 55 each), listed skills 121, the rest about 90.
@@ -135,5 +149,5 @@ Coder on Haiku passed every spec'd step, including the case where it must stop a
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
-2. Re-run Sonnet with 3 runs per task on v0.7.0.
+2. A long session (20 or more turns) where the cache write is amortised.
 3. A run where architect, coder and critic split a large feature, against the main model doing it alone.
