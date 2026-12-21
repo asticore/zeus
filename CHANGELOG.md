@@ -5,10 +5,12 @@
 - **Saved APIs instead of MCP servers.** One JSON spec per API in `.zeus/apis/` or `~/.zeus/apis/`, run by `scripts/api.mjs`: `list`, `--help`, calls with `--pick` to keep only needed fields, `--yes`/`--force` guards on writes, `index` for the reference table, and `--mcp` to serve the same spec when a host needs MCP. Replaces `examples/api-mcp/`. Skill `/zeus:api`.
 - **Saved skills and scripts.** `/zeus:learn` saves a procedure done twice as a skill (`.claude/skills/` or `~/.claude/skills/`) and scripts in `.zeus/scripts/` with an index.
 - **Reference tables.** `refs/` holds looked-up facts with checked dates and refresh periods: other plugins (`integrations.md`), best repos and people (`repos.md`), measured token costs (`costs.md`). Core rule 2: look up first, re-check only stale rows.
-- **Works with caveman.** Caveman owns the voice and output trimming when installed; `bolt` is the fallback. `/zeus:audit` reports overlapping plugins.
+- **Own terse mode, always on.** `bolt` loads from the SessionStart hook at level `full` (`core/BOLT.md`); `/zeus:bolt lite|full|ultra|off` changes it and is remembered in `~/.zeus/bolt` or `.zeus/bolt`.
+- **Read less.** `scripts/quiet.mjs` runs noisy commands, shows failure lines and the tail, keeps the full log in `.zeus/logs/`.
+- **Other plugins.** `refs/integrations.md` maps caveman, Karpathy's guidelines, superpowers and others to Zeus's own version of each; `/zeus:audit` reports overlaps.
 - **Zeus improves itself.** The Zeus repo keeps its own `.zeus/memory/`. `/zeus:improve log` records a lesson in `~/.zeus/feedback.md`; `/zeus:improve apply` turns lessons into tested PRs.
 - Karpathy's coding rules folded into `skills/slop/code.md`.
-- Overhead 974 tokens per request (was 989) with all of the above: shorter core rules.
+- `lens` folded into `critic`. Overhead 1,165 tokens per request: 974 without the voice, about 190 for the always-on `bolt` rules.
 
 ## 0.5.0 (2026-12-20)
 

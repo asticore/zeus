@@ -36,8 +36,10 @@ for target in $TARGETS; do
   fi
 done
 
-# 3. Ignore visual output.
+# 3. Ignore visual output, command logs and the personal voice level.
 touch .gitignore
-grep -qx '.zeus/visual/out/' .gitignore || printf '.zeus/visual/out/\n' >> .gitignore
+for ignore in .zeus/visual/out/ .zeus/logs/ .zeus/bolt; do
+  grep -qx "$ignore" .gitignore || printf '%s\n' "$ignore" >> .gitignore
+done
 
 echo "Zeus added to $(pwd). Next: run /zeus:init in Claude Code to detect the stack."

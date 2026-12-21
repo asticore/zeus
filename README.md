@@ -8,7 +8,7 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 
 | Goal | How |
 |------|-----|
-| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Terse voice (`bolt`). MCP offload. Fixed cost under 1,000 tokens per request. |
+| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
 | Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
 | No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
 | Web done right | Pages are built and checked against Google's guidance: Core Web Vitals, Search Essentials, WCAG 2.2 (`skills/web/`, `scripts/web-check.mjs`). |
@@ -55,20 +55,20 @@ Type `/zeus` for a menu of commands and example prompts.
 | `/zeus:api [add\|list]` | Save or call an API as a spec, not an MCP |
 | `/zeus:learn [what]` | Save a repeated procedure as a skill or script |
 | `/zeus:improve [log\|apply]` | Log a Zeus mistake, or turn lessons into Zeus changes |
-| `/zeus:bolt [lite\|full\|off]` | Terse voice level |
+| `/zeus:bolt [lite\|full\|ultra\|off]` | Terse voice level (on at `full` by default, remembered) |
 
 ## Layout
 
 ```
-core/ZEUS.md          always-on rules (loaded once per session, 12 lines)
+core/ZEUS.md, BOLT.md always-on rules and voice (loaded once per session)
 skills/               zeus (orchestrator), ask, memory, verify, slop, web, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
 commands/             thin slash commands (plan, build, check, remember) that call skills
 models/router.md      routing table: task to tier, "think high, type low"
 models/registry.yaml  current model names per tier and role
-micro-models/agents/  hosted micro models: architect, coder, critic, scout, scribe, sentinel, lens
+micro-models/agents/  hosted micro models: architect, coder, critic, scout, scribe, sentinel
 micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
 micro-models/evals/   5 test cases per micro model and a runner
-scripts/              zeus-init.sh, api.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
+scripts/              zeus-init.sh, api.mjs, quiet.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
 refs/                 reference tables: other plugins, best repos, token costs (with checked dates)
 templates/            what /zeus:init adds to a project, and an API spec example
 .zeus/memory/         Zeus's own memory: decisions and traps from building it
@@ -80,11 +80,11 @@ Only `zeus`, `ask`, `memory` and `verify` are listed for the model to pick on it
 
 ## Does it save tokens?
 
-The fixed cost is now 974 tokens per request (plugin only), down from about 2,100. On five small benchmark tasks the first version cost 36% more than plain Claude Code. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+The fixed cost is 1,165 tokens per request (plugin only), down from about 2,100. About 190 of that is the always-on voice, which pays back by cutting output tokens, the expensive ones. On five small benchmark tasks the first version cost 36% more than plain Claude Code. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-## Works with caveman and others
+## Its own terse mode, no other plugin needed
 
-When [caveman](https://github.com/JuliusBrussee/caveman) is installed it owns the voice and output trimming; Zeus adds routing, memory, checks and saved APIs. Who owns what for caveman, Karpathy's guidelines, superpowers, token-optimizer and others: [refs/integrations.md](refs/integrations.md). Ideas taken from the best repos: [refs/repos.md](refs/repos.md).
+Zeus's voice, `bolt`, is on from the first reply of every session: answer first, no filler, code and errors exact. `/zeus:bolt lite|full|ultra|off` changes it and is remembered. Noisy commands run through `scripts/quiet.mjs`, which shows only failure lines and the tail and keeps the full log on disk. Zeus covers what caveman, Karpathy's guidelines and similar plugins do; [refs/integrations.md](refs/integrations.md) maps each one. Ideas taken from the best repos: [refs/repos.md](refs/repos.md).
 
 ## Other agents
 

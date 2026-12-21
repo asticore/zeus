@@ -13,7 +13,7 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 ## Token saving
 
 - [x] **Baseline numbers.** Done for small tasks: Zeus costs +36% (see `BENCHMARKS.md`). Open: large tasks and bigger main models, where routing should pay off.
-- [ ] **Bolt vs caveman.** Compare output tokens and answer accuracy. Decide whether to keep our own terse mode, or depend on caveman when it is installed.
+- [x] **Bolt vs caveman.** Zeus keeps its own voice, on by default (Matt, 2026-12-21). Open: measure output tokens and accuracy per level.
 - [ ] **MCP schema cost.** How many tokens does each common MCP server add? Does Claude Code's deferred tool loading (tool search) already remove most of it? This decides how hard `mcp-offload` should push.
 - [ ] **Prompt caching.** Which parts of Zeus stay stable across turns, so the provider caches them? Keep `core/ZEUS.md` byte-stable.
 
@@ -21,7 +21,7 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 - [ ] **Local model picks.** Which small local models (1B to 4B) give acceptable commit messages, classifications and summaries? Test 3 candidates on 20 real examples each. Record in `models/registry.yaml`.
 - [ ] **Calling local models from Claude Code.** Options: script via Bash (current `ask.sh`), a tiny MCP server, or a provider proxy. Pick the one with the lowest overhead.
-- [ ] **Quality floor per micro model.** For each micro model (architect, coder, critic, scout, scribe, sentinel, lens): does the chosen tier pass 5 real examples? If not, raise the tier.
+- [ ] **Quality floor per micro model.** For each micro model (architect, coder, critic, scout, scribe, sentinel): does the chosen tier pass 5 real examples? If not, raise the tier.
 - [ ] **Other providers.** Is it worth routing some jobs to non-Anthropic APIs (cheap or fast models)? Needs a gateway; check cost, privacy and key handling.
 
 ## Memory
@@ -51,7 +51,7 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 - [ ] **OAuth APIs.** `api.mjs` handles key-in-header and key-in-query. Is a token-refresh hook worth it, or do OAuth APIs stay on MCP?
 - [ ] **Shared skill library.** Should skills saved in many projects sync to `~/.claude/skills/` by default, or stay per project?
-- [ ] **Caveman together.** With caveman installed, do both SessionStart hooks overlap? Does caveman Auto change which subagent models are used?
+- [ ] **Caveman installed too.** Both hooks print a voice. Detect it and warn once in `/zeus:audit` (done), or skip bolt automatically?
 
 ## Usability
 

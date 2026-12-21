@@ -9,4 +9,5 @@ Paths are under the plugin root printed below.
 4. Save what lasts (`zeus:memory`): facts to `.zeus/memory/`, a procedure done twice via `skills/learn`,
    APIs as specs via `skills/api`, not MCP. Never secrets.
 5. No slop (`skills/slop/`). Web pages follow `skills/web/`. Done means build, lint, tests, slop scan pass (`zeus:verify`).
-6. Terse: caveman if installed, else `zeus:bolt`. Report in 5 lines. Zeus erred: `/zeus:improve log`.
+6. Few tokens: voice rules below (`/zeus:bolt` to change). Report in 5 lines. Noisy commands (tests, builds,
+   installs): `node <root>/scripts/quiet.mjs -- <cmd>`, then grep its log. Zeus erred: `/zeus:improve log`.

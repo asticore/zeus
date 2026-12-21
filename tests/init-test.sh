@@ -25,6 +25,10 @@ done
 OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"
 echo "$OUT" | grep -q '^# Zeus$' || fail "hook: core rules"
 echo "$OUT" | grep -q 'Project memory index' || fail "hook: memory index"
+echo "$OUT" | grep -q '^- Level full: ' || fail "hook: default bolt level"
+[ "$(cd "$T" && ZEUS_BOLT=off CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -c 'Voice: bolt')" -eq 0 ] || fail "hook: bolt off"
+(cd "$T" && printf 'ultra\n' > .zeus/bolt && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -q '^- Level ultra: ') || fail "hook: project bolt level"
+rm -f "$T/.zeus/bolt"
 
 # PowerShell hook (Windows without Git Bash) must print the same as the sh hook.
 if command -v pwsh >/dev/null 2>&1; then

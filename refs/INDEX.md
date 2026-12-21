@@ -6,7 +6,7 @@ change its date. Project tables live in the project's `.zeus/`.
 
 | Table | Holds | Checked | Refresh after |
 |-------|-------|---------|---------------|
-| [integrations.md](integrations.md) | Other plugins (caveman, Karpathy guidelines, superpowers, token-optimizer, others): overlap and who owns what | 2026-12-21 | 90 days |
+| [integrations.md](integrations.md) | Other plugins (caveman, Karpathy guidelines, superpowers, token-optimizer, others) and Zeus's own version of each | 2026-12-21 | 90 days |
 | [repos.md](repos.md) | Best agent repos and people, and the idea Zeus took from each | 2026-12-21 | 90 days |
 | [costs.md](costs.md) | Measured token costs: listings, hooks, MCP servers, CLIs | 2026-12-21 | on each Claude Code minor release |
 | `../models/registry.yaml` | Model tiers and roles | 2026-12-20 | when a model ships |

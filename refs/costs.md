@@ -6,7 +6,8 @@ instead of measuring again. Re-measure with `sh bench/overhead.sh` after a Claud
 | Item | Tokens per request | Source |
 |------|--------------------|--------|
 | Plain Claude Code, prompt "hi" | 21,767 | `bench/overhead.sh` |
-| Zeus plugin, total (v0.6) | +974 | `bench/overhead.sh`, 2026-12-21 |
+| Zeus plugin, total (v0.6, bolt voice on) | +1,165 | `bench/overhead.sh`, 2026-12-21 |
+| Bolt voice rules (`core/BOLT.md` via the hook) | ~190 | v0.6 with and without bolt |
 | SessionStart hook printing `core/ZEUS.md` | ~400 | removed-part test |
 | One listed subagent (name, description, tools) | ~70 | removed-part test |
 | One listed skill description | 30 to 50 | Checkly, 2026-07 |

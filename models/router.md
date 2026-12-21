@@ -50,7 +50,7 @@ check twice: resend that step with `model: sonnet` (Agent tool model override), 
 | Tests for existing code | `coder` (T2) with a one-step spec: behaviors and edges to cover |
 | Diff review | T0 `slop-scan.mjs`, then `critic`: `model: haiku` under ~100 lines, sonnet above, opus on high-risk code |
 | Security review | T0 scanners, then `sentinel` (T3) |
-| Screenshot or UI review | T0 `visual-check.mjs` and `web-check.mjs`, then `lens` (T2) |
+| Screenshot or UI review | T0 `visual-check.mjs` and `web-check.mjs`, then `critic` with `model: haiku` |
 | Unclear bug after 2 tries | T4 |
 | Compress memory files | T1 `ask.sh -t summarise`, else T2 |
 | Talking to the user, decisions | main thread |

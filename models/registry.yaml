@@ -30,7 +30,6 @@ roles:
   scout: T2
   scribe: T2
   sentinel: T3
-  lens: T2
   triage: T1
   summarise: T1
 

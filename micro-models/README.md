@@ -13,11 +13,10 @@ Two kinds:
 |------|-----|-------|-------|
 | `architect` | Read code, write a build spec for coder | opus | read-only |
 | `coder` | Build one spec step with its tests, run its check | haiku | edit |
-| `critic` | Review a diff: bugs, spec, slop and web rules | sonnet (haiku for small diffs) | read-only |
+| `critic` | Review a diff (bugs, spec, slop, web rules) or UI screenshots | sonnet (haiku for small diffs) | read-only |
 | `scout` | Find code, read logs, return `path:line` table | haiku | read-only |
 | `scribe` | Commit messages, changelogs, PR text, docs | haiku (T1 local option) | read-only |
 | `sentinel` | Security review of a diff | sonnet | read-only |
-| `lens` | Review screenshots against intent | haiku | read-only |
 
 Evals: `node micro-models/evals/run.mjs <name>` runs 5 cases headless and prints pass/fail and cost.
 Results are in `docs/BENCHMARKS.md`.

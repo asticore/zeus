@@ -13,6 +13,7 @@ Nothing is done until it is checked. Show the evidence.
 2. **Build / type check.**
 3. **Lint / format.**
 4. **Tests.** Run the failing ones only while fixing. Run the full suite once at the end.
+   Run builds and suites through `node <plugin-root>/scripts/quiet.mjs -- <cmd>`; grep `.zeus/logs/last.log` for more.
 5. **Slop** (T0): `node <plugin-root>/scripts/slop-scan.mjs`. Fix `fail` lines. Rules: `skills/slop/`.
 6. **Review.** For diffs over about 20 lines, or risky code, hand the diff and the slop scan output to micro model `critic` (`model: haiku` under about 100 lines). Skip it for small, test-covered fixes.
 7. **Security** if the diff touches auth, input, secrets, deps, network or files: follow `skills/security/SKILL.md`.

@@ -41,4 +41,4 @@ and no tokens to rethink. Zeus rule 3 points here.
 
 - Save what worked, not what you hoped would work. Run it before saving.
 - No secrets, tokens or personal data in a skill, script or spec.
-- Caveman's Blocks also keeps scripts. If it is on, let it, and still list them in `INDEX.md`.
+- Run saved scripts through `scripts/quiet.mjs` when their output is long.

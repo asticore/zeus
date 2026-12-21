@@ -35,12 +35,12 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Bench with Sonnet and Opus as the main model
 - [x] Cut fixed overhead below 1,000 tokens: 989 plugin only, ~1,060 in a project with `CLAUDE.md` (was ~2,100)
 - [x] Tune skill descriptions so they fire only when needed: 4 listed skills, the rest `disable-model-invocation`
-- [ ] Decide bolt vs caveman
+- [x] Decide bolt vs caveman: Zeus keeps its own voice, always on (Matt, 2026-12-21)
 
 ## v0.4 Micro models
 
 - [ ] Pick and document 1 to 2 local models; add them to `registry.yaml`
-- [x] Eval set of 5 examples per micro model in `micro-models/evals/` (30/30 pass; `lens` still needs screenshot cases)
+- [x] Eval set of 5 examples per micro model in `micro-models/evals/` (30/30 pass)
 - [x] Micro models: `architect`, `coder` (builds and tests, replaces the planned `tester`), `critic` (replaces `checker`); local prompts `triage`, `commit`, `summarise`
 - [x] Router can call T1 `triage` first (`ask.sh -t triage`)
 
@@ -55,7 +55,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Anti-slop rules for code, UI and prose, and `scripts/slop-scan.mjs` (CI dogfoods it on Zeus's docs)
 - [x] Google web guidance skill and `scripts/web-check.mjs` (Core Web Vitals, Search Essentials, WCAG 2.2, axe-core)
 - [x] "Think high, type low" routing: architect (opus) specs, coder (haiku) builds, critic (sonnet) reviews
-- [ ] Lens evals with screenshot fixtures
+- [x] `lens` folded into `critic` (saves ~70 tokens per request)
+- [ ] Critic screenshot evals with fixtures
 - [ ] Bench a large feature with the architect/coder/critic split vs the main model alone
 
 ## v0.6.0 Save and look up (done)
@@ -67,7 +68,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Research best repos and people: `refs/repos.md`
 - [x] Zeus's own memory in `.zeus/memory/`; `/zeus:improve log|apply`
 - [ ] Evals for `api` add flow: give docs, check the spec has only the needed calls and no key
-- [ ] Measure caveman + Zeus together: overhead and output tokens vs each alone
+- [x] Own versions of caveman's features: always-on `bolt` with levels, `quiet.mjs` output trimming
+- [ ] Measure bolt: output tokens and pass rate vs plain Claude Code on the bench tasks (it costs ~190 input tokens; it must save more output)
 
 ## v0.7 Beyond Claude Code
 

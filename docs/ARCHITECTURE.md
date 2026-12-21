@@ -18,7 +18,7 @@ plan: steps, each with a tier and a check
    |
    +--> T0 scripts / CLIs     (tests, lint, grep, slop-scan.mjs, web-check.mjs, visual-check.mjs, API scripts)
    +--> T1 local micro model  (micro-models/local, Ollama)
-   +--> T2/T3 micro models    (micro-models/agents: architect, coder, critic, scout, scribe, sentinel, lens)
+   +--> T2/T3 micro models    (micro-models/agents: architect, coder, critic, scout, scribe, sentinel)
    +--> T3/T4 main model      (features, plans, decisions)
    |
    v
@@ -42,7 +42,7 @@ The main thread keeps the spec and one-line results, never file dumps. Below the
 
 | Piece | Loaded when | Cost |
 |-------|-------------|------|
-| `core/ZEUS.md`, 4 listed skills, 7 micro model listings | every request | 974 tokens (measured, `bench/overhead.sh`) |
+| `core/ZEUS.md`, `core/BOLT.md`, 4 listed skills, 6 micro model listings | every request | 1,165 tokens (measured, `bench/overhead.sh`) |
 | Other skills (`disable-model-invocation: true`) | only when a slash command or rule opens them | ~90 tokens for all of them |
 | Memory index | every session start, if present | capped at 60 lines |
 | Skill bodies | only when invoked or matched | 300 to 700 tokens each |

@@ -28,7 +28,7 @@ Zeus - pick a command or type a prompt
 /zeus:api [add|list]     save or call an API as a spec, not an MCP
 /zeus:learn [what]       save a repeated procedure as a skill or script
 /zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
-/zeus:bolt [lite|full|off] terse voice level
+/zeus:bolt [lite|full|ultra|off] terse voice (on by default)
 
 Try:
   /zeus:plan add password reset by email

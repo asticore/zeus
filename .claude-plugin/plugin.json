@@ -22,7 +22,6 @@
     "./micro-models/agents/scout.md",
     "./micro-models/agents/scribe.md",
     "./micro-models/agents/sentinel.md",
-    "./micro-models/agents/lens.md",
     "./micro-models/agents/architect.md",
     "./micro-models/agents/coder.md",
     "./micro-models/agents/critic.md"

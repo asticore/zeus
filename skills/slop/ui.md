@@ -21,5 +21,5 @@ in `.zeus/memory/decisions.md`.
 
 ## Check
 
-- `scripts/visual-check.mjs` for screenshots, then micro model `lens`.
+- `scripts/visual-check.mjs` for screenshots, then micro model `critic`.
 - `scripts/web-check.mjs` for accessibility and Core Web Vitals (see `skills/web`).

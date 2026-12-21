@@ -30,10 +30,10 @@ jobs:
         run: |
           for f in micro-models/agents/*.md; do
             n=$(basename "$f" .md)
-            [ "$n" = lens ] || [ -f "micro-models/evals/$n.json" ] || { echo "no eval set: $n"; exit 1; }
+            [ -f "micro-models/evals/$n.json" ] || { echo "no eval set: $n"; exit 1; }
           done
       - name: Core rules stay small
-        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 1500
+        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 1500 && test "$(wc -c < core/BOLT.md)" -le 800
       - name: Versions match
         run: |
           v=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
@@ -49,6 +49,8 @@ jobs:
         run: sh tests/slop-scan-test.sh
       - name: API runner test
         run: sh tests/api-test.sh
+      - name: Quiet runner test
+        run: sh tests/quiet-test.sh
       - name: Init script test
         run: sh tests/init-test.sh
       - name: Plugin validates
