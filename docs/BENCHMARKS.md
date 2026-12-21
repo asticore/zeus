@@ -41,7 +41,8 @@ All 30 runs passed their checks in both rounds. Cost is the mean per task.
 |-------|--------|---------|
 | plain Claude Code | 21,767 | |
 | Zeus v0.1 plugin | 23,388 | +1,621 |
-| Zeus v0.5 plugin | 22,756 | **+989** |
+| Zeus v0.5 plugin | 22,756 | +989 |
+| Zeus v0.6 plugin (saved APIs, learn, improve, refs) | 22,740 | **+974** |
 | Zeus v0.5 plugin, project with its own `CLAUDE.md`, after `zeus-init.sh` | 22,957 (base with that `CLAUDE.md`: 21,895) | +1,062 |
 | Zeus v0.5 plugin, project with no `CLAUDE.md`, after `zeus-init.sh` | 23,070 | +1,304 |
 

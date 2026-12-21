@@ -1,36 +1,32 @@
 ---
 name: mcp-offload
-description: Cut MCP token cost: swap MCP servers for CLIs or scripts, or move them behind micro models. Use when setting up tools or context fills fast.
+description: Cut MCP token cost: swap MCP servers for CLIs or saved API specs, or move them behind micro models.
 disable-model-invocation: true
 ---
 
 # MCP offload
 
-Every connected MCP server puts its tool schemas into context. Many servers means many tokens before any work starts.
+Every connected MCP server puts its tool schemas into context. Many servers means many tokens
+before any work starts: the GitHub MCP server alone is reported at 17,000 to 55,000 tokens.
+A CLI costs close to nothing, because the model already knows how to call it.
 
 ## Ladder (cheapest first)
 
-1. **CLI or script (T0).** `gh`, `aws`, `stripe`, `curl` + `jq`. Zero schema cost. Prefer this.
-2. **One script per API.** Put it in `scripts/api/<name>.sh`, document the call in one line in `stack.md`.
-3. **MCP behind a micro model.** Give the MCP server only to a micro model in `micro-models/`
-   (its `tools:` list), so the main thread never loads the schemas. The micro model returns a short result.
+1. **Known CLI (T0).** `gh`, `aws`, `stripe`, `curl` + `jq`. Zero schema cost. Prefer this.
+2. **Saved API spec (T0).** One JSON file per API, run by `scripts/api.mjs`. See `skills/api/SKILL.md`.
+3. **MCP behind a micro model.** Give the MCP server only to a micro model (its `tools:` list),
+   so the main thread never loads the schemas. The micro model returns a short result.
 4. **MCP in the main thread.** Only for servers used on most prompts.
 
-## Add an API as a lean MCP
+## Serve a saved spec as MCP
 
-1. List the 3 to 5 calls actually needed. Not the whole API.
-2. Wrap them as one small MCP server (or use the API's official one, with unused tools disabled).
-3. Register it per project in `.mcp.json`, not globally:
+When a host needs MCP, serve the spec instead of writing a server. Register it per project in
+`.mcp.json`, not globally. Keys come from the environment:
 
-   ```json
-   { "mcpServers": { "billing": { "command": "node", "args": ["tools/billing-mcp.js"], "env": { "BILLING_KEY": "${BILLING_KEY}" } } } }
-   ```
-
-4. Keys come from environment variables. Never from the file.
-5. Record it in `.zeus/memory/stack.md` with the micro model that owns it.
-
-A worked example that runs as both a CLI and an MCP server: `examples/api-mcp/`.
+```json
+{ "mcpServers": { "shop": { "command": "node", "args": ["<plugin-root>/scripts/api.mjs", "--mcp", "shop"], "env": { "SHOP_API_KEY": "${SHOP_API_KEY}" } } } }
+```
 
 ## Audit
 
-Run `/context` (Claude Code) to see what tool schemas cost. Disable servers not used this week.
+Run `/zeus:audit` or `/context` to see what tool schemas cost. Disable servers not used this week.

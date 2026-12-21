@@ -19,6 +19,7 @@ for f in MEMORY decisions preferences stack gotchas; do
   [ -f "$T/.zeus/memory/$f.md" ] || fail "missing $f.md"
 done
 [ "$(grep -cx '.zeus/visual/out/' "$T/.gitignore")" -eq 1 ] || fail ".gitignore entry"
+[ -f "$T/.zeus/scripts/INDEX.md" ] || fail "missing scripts index"
 
 # Hook prints core rules and the memory index from inside the project.
 OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"

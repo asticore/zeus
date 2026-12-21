@@ -29,6 +29,11 @@ Memory lives in the project, in plain markdown, so any model and any tool can re
 - When a fact is wrong, fix the line. Do not append a contradiction.
 - Add a pointer line to `MEMORY.md` for every new file.
 
+## Reference tables
+
+Memory files are reference tables: a later session looks a fact up instead of re-deriving it.
+Give time-sensitive facts a date, and re-check them only when stale. Zeus-wide tables are in `<plugin-root>/refs/`.
+
 ## Cheap recall
 
 Use `grep -ril <term> .zeus/memory` (T0) before loading files into context.

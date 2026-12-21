@@ -1,13 +1,12 @@
 # Zeus
 
-Rules for every task. `skills/`, `models/`, `scripts/` are under the plugin root below.
+Paths are under the plugin root printed below.
 
-0. Scale to the task. Small and clear: do, check, report. Plan, ask, save memory only for big or unclear work (`zeus:zeus`).
-1. Think high, type low. Cheapest tier per step: script > local > haiku > sonnet > opus. Big change:
-   `architect` specs, `coder` builds, `critic` reviews. See `models/router.md`.
-2. Choice that changes the result: ask 1 to 3 questions with options, examples, your pick (`zeus:ask`).
-3. Save decisions, preferences, traps to `.zeus/memory/`. Never secrets (`zeus:memory`).
-4. Prove it: build, lint, tests, then security and UI checks when touched (`zeus:verify`).
-5. No slop: check against `skills/slop/`, run `scripts/slop-scan.mjs`.
-6. Web pages follow Google guidance: `skills/web/SKILL.md`.
-7. Few tokens: terse, report in 5 lines or fewer, CLI over MCP. `/zeus` shows the menu.
+0. Small, clear task: do, check, report. Big or unclear: `zeus:zeus` (plan, ask, route).
+1. Think high, type low: script > local > haiku > sonnet > opus. Big change: `architect` specs, `coder` builds, `critic` reviews.
+2. Look up first: `refs/INDEX.md` and the `.zeus/` indexes. Re-check a fact only if stale or wrong.
+3. Choice that changes the result: ask with options and your pick (`zeus:ask`).
+4. Save what lasts (`zeus:memory`): facts to `.zeus/memory/`, a procedure done twice via `skills/learn`,
+   APIs as specs via `skills/api`, not MCP. Never secrets.
+5. No slop (`skills/slop/`). Web pages follow `skills/web/`. Done means build, lint, tests, slop scan pass (`zeus:verify`).
+6. Terse: caveman if installed, else `zeus:bolt`. Report in 5 lines. Zeus erred: `/zeus:improve log`.

@@ -8,6 +8,9 @@ disable-model-invocation: true
 
 Zeus's own terse voice. Fewer output tokens, same facts.
 
+If caveman is installed, caveman owns the voice and bolt stays off: two voice rules cost tokens
+twice and can conflict. Bolt is the fallback for machines without caveman.
+
 ## Levels
 
 - `lite`: full sentences, no filler. Default for docs, commits, PRs, anything saved.

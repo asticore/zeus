@@ -25,6 +25,9 @@ Zeus - pick a command or type a prompt
 /zeus:web <url>          check a page against Google guidance (CWV, SEO, a11y)
 /zeus:security           security pass on the diff
 /zeus:audit              where this project's tokens go
+/zeus:api [add|list]     save or call an API as a spec, not an MCP
+/zeus:learn [what]       save a repeated procedure as a skill or script
+/zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
 /zeus:bolt [lite|full|off] terse voice level
 
 Try:
@@ -37,14 +40,14 @@ Try:
 
 ## Flow for every task
 
-1. **Frame.** Restate the goal in one sentence. Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it.
+1. **Frame.** Restate the goal in one sentence. Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it. Check the reference tables (`refs/INDEX.md`) before searching.
 2. **Ask.** If a choice would change the result, run `zeus:ask` first. Otherwise state the reading you chose and go.
 3. **Plan.** Break the task into steps. For each step write: what, who (tier or micro model), and how it is checked.
 4. **Route.** Use `models/router.md`. Default to the lowest tier that can do the step well.
 5. **Do.** Run the steps. Independent steps run in parallel. Big change: `architect` writes the spec,
    `coder` builds it step by step with tests (see "Think high, type low" in `models/router.md`).
 6. **Verify.** Run `zeus:verify`. It includes the slop scan, and security, UI and web checks when touched.
-7. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`).
+7. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
 8. **Report.** Result first, then evidence, then one suggested next prompt.
 
 ## Plan format

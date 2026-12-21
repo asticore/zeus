@@ -58,7 +58,18 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Lens evals with screenshot fixtures
 - [ ] Bench a large feature with the architect/coder/critic split vs the main model alone
 
-## v0.6 Beyond Claude Code
+## v0.6.0 Save and look up (done)
+
+- [x] Saved API specs and `scripts/api.mjs` (CLI, `--pick`, write guards, index, `--mcp`), skill `api`
+- [x] `skills/learn`: save repeated procedures as skills, scripts in `.zeus/scripts/` with an index
+- [x] Reference tables in `refs/` with checked dates; core rule "look up first"
+- [x] Caveman and other plugins: `refs/integrations.md`, overlap check in `/zeus:audit`
+- [x] Research best repos and people: `refs/repos.md`
+- [x] Zeus's own memory in `.zeus/memory/`; `/zeus:improve log|apply`
+- [ ] Evals for `api` add flow: give docs, check the spec has only the needed calls and no key
+- [ ] Measure caveman + Zeus together: overhead and output tokens vs each alone
+
+## v0.7 Beyond Claude Code
 
 - [x] Codex and Gemini CLI manifests; Cursor reads `AGENTS.md`
 - [ ] Test the Codex and Gemini manifests on those tools

@@ -12,11 +12,13 @@ if [ "${1:-}" = "--claude-md" ]; then TARGETS="CLAUDE.md AGENTS.md"; shift; fi
 DIR="${1:-.}"
 cd "$DIR"
 
-# 1. Memory folder: copy templates, never overwrite existing files.
-mkdir -p .zeus/memory
-for f in "$ZEUS"/templates/project/.zeus/memory/*.md; do
-  dest=".zeus/memory/$(basename "$f")"
-  [ -e "$dest" ] || cp "$f" "$dest"
+# 1. Memory and saved-scripts folders: copy templates, never overwrite existing files.
+for sub in memory scripts; do
+  mkdir -p ".zeus/$sub"
+  for f in "$ZEUS"/templates/project/.zeus/"$sub"/*.md; do
+    dest=".zeus/$sub/$(basename "$f")"
+    [ -e "$dest" ] || cp "$f" "$dest"
+  done
 done
 
 # 2. Zeus block: append once, or replace between markers.

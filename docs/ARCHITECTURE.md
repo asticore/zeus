@@ -42,12 +42,21 @@ The main thread keeps the spec and one-line results, never file dumps. Below the
 
 | Piece | Loaded when | Cost |
 |-------|-------------|------|
-| `core/ZEUS.md`, 4 listed skills, 7 micro model listings | every request | 989 tokens (measured, `bench/overhead.sh`) |
+| `core/ZEUS.md`, 4 listed skills, 7 micro model listings | every request | 974 tokens (measured, `bench/overhead.sh`) |
 | Other skills (`disable-model-invocation: true`) | only when a slash command or rule opens them | ~90 tokens for all of them |
 | Memory index | every session start, if present | capped at 60 lines |
 | Skill bodies | only when invoked or matched | 300 to 700 tokens each |
 | Micro model prompts | only inside their own subagent context | 0 in main thread |
 | MCP schemas | only where the project registers them | moved behind micro models where possible |
+
+## Look up, save, improve
+
+```
+refs/ + .zeus/ indexes   facts with checked dates: read first, re-check only stale rows
+.zeus/apis/*.json        saved APIs, run by scripts/api.mjs (0 tokens until called)
+.zeus/scripts/, skills   procedures done twice, saved once
+~/.zeus/feedback.md      lessons from use  ->  /zeus:improve apply  ->  PR to Zeus  ->  Zeus .zeus/memory/
+```
 
 ## Why markdown and plain files
 

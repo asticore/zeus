@@ -64,7 +64,26 @@ if (existsSync(agentDir)) {
   add(`agents listed (${n})`, Math.round(c / 4));
 }
 
+// Plugins that overlap with Zeus. Who owns what: refs/integrations.md.
+const KNOWN = ['caveman', 'superpowers', 'andrej-karpathy-skills', 'token-optimizer', 'claude-security'];
+const found = new Set();
+const scan = (d, depth) => {
+  if (depth > 3 || !existsSync(d)) return;
+  for (const name of readdirSync(d)) {
+    const p = join(d, name);
+    let isDir = false;
+    try { isDir = statSync(p).isDirectory(); } catch { continue; }
+    if (!isDir) continue;
+    const hit = KNOWN.find((k) => name === k || name.startsWith(`${k}-`) || name.startsWith(`${k}@`));
+    if (hit) found.add(hit); else scan(p, depth + 1);
+  }
+};
+scan(join(home, '.claude', 'plugins'), 0);
+const apis = existsSync(join(dir, '.zeus', 'apis')) ? readdirSync(join(dir, '.zeus', 'apis')).filter((f) => f.endsWith('.json')).length : 0;
+
 rows.sort((a, b) => b.tokens - a.tokens);
 const total = rows.reduce((t, r) => t + r.tokens, 0);
 for (const r of rows) console.log(`${String(r.tokens).padStart(6)}  ${r.source.padEnd(30)} ${r.note}`);
 console.log(`${String(total).padStart(6)}  total estimated (plugins and built-in tools not counted)`);
+if (found.size) console.log(`overlap: ${[...found].join(', ')} installed. Who owns what: refs/integrations.md`);
+console.log(`saved APIs: ${apis} in .zeus/apis (0 schema tokens). MCP servers cost their schemas every request.`);

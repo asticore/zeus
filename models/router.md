@@ -40,6 +40,7 @@ check twice: resend that step with `model: sonnet` (Agent tool model override), 
 | Task | Route |
 |------|-------|
 | Classify a prompt to a tier | T1 `micro-models/local/ask.sh -t triage`, else skip and judge yourself |
+| Call a web API | T0 `scripts/api.mjs <api> <call>` with a saved spec (`skills/api`), never a new MCP server |
 | Find where X is defined or used | T0 `grep`, then `scout` (T2) if needed |
 | Run tests, lint, build, slop scan, web check | T0 |
 | Read a long log or stack trace | `scout` (T2) returns the decisive lines |

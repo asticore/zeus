@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: JSON parses
-        run: for f in .claude-plugin/*.json .codex-plugin/*.json gemini-extension.json hooks/*.json bench/tasks.json bench/fixture/package.json micro-models/evals/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+        run: for f in .claude-plugin/*.json .codex-plugin/*.json gemini-extension.json hooks/*.json bench/tasks.json bench/fixture/package.json micro-models/evals/*.json templates/apis/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
       - name: YAML parses
         run: python3 -c "import yaml,sys; yaml.safe_load(open('models/registry.yaml'))"
       - name: Shellcheck
@@ -44,17 +44,17 @@ jobs:
       - name: Markdown lint
         run: npx -y markdownlint-cli2 "**/*.md" "#node_modules" "#bench/results"
       - name: No slop in Zeus's own files
-        run: node scripts/slop-scan.mjs README.md INSTALL.md CHANGELOG.md docs core skills micro-models models commands hooks scripts examples templates
+        run: node scripts/slop-scan.mjs README.md INSTALL.md CHANGELOG.md docs core skills micro-models models commands hooks scripts templates refs
       - name: Slop scanner test
         run: sh tests/slop-scan-test.sh
-      - name: API bridge test
-        run: sh tests/api-mcp-test.sh
+      - name: API runner test
+        run: sh tests/api-test.sh
       - name: Init script test
         run: sh tests/init-test.sh
       - name: Plugin validates
         run: npx -y @anthropic-ai/claude-code plugin validate .
       - name: Scripts parse
-        run: for f in bench/run.mjs scripts/*.mjs micro-models/evals/run.mjs examples/api-mcp/server.mjs; do node --check "$f" || exit 1; done
+        run: for f in bench/run.mjs scripts/*.mjs micro-models/evals/run.mjs; do node --check "$f" || exit 1; done
       - name: Web check test
         run: |
           npm i --no-save --no-package-lock playwright axe-core

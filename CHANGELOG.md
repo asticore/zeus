@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 (2026-12-21)
+
+- **Saved APIs instead of MCP servers.** One JSON spec per API in `.zeus/apis/` or `~/.zeus/apis/`, run by `scripts/api.mjs`: `list`, `--help`, calls with `--pick` to keep only needed fields, `--yes`/`--force` guards on writes, `index` for the reference table, and `--mcp` to serve the same spec when a host needs MCP. Replaces `examples/api-mcp/`. Skill `/zeus:api`.
+- **Saved skills and scripts.** `/zeus:learn` saves a procedure done twice as a skill (`.claude/skills/` or `~/.claude/skills/`) and scripts in `.zeus/scripts/` with an index.
+- **Reference tables.** `refs/` holds looked-up facts with checked dates and refresh periods: other plugins (`integrations.md`), best repos and people (`repos.md`), measured token costs (`costs.md`). Core rule 2: look up first, re-check only stale rows.
+- **Works with caveman.** Caveman owns the voice and output trimming when installed; `bolt` is the fallback. `/zeus:audit` reports overlapping plugins.
+- **Zeus improves itself.** The Zeus repo keeps its own `.zeus/memory/`. `/zeus:improve log` records a lesson in `~/.zeus/feedback.md`; `/zeus:improve apply` turns lessons into tested PRs.
+- Karpathy's coding rules folded into `skills/slop/code.md`.
+- Overhead 974 tokens per request (was 989) with all of the above: shorter core rules.
+
 ## 0.5.0 (2026-12-20)
 
 - **No slop.** Rules for code (C1 to C15), UI (U1 to U11) and prose (P1 to P9) in `skills/slop/`. `scripts/slop-scan.mjs` checks added lines or whole paths and fails on the detectable ones. Zeus runs it on its own docs in CI.

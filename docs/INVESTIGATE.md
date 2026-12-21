@@ -47,6 +47,12 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 - [ ] **Gemini CLI extension.** Does `gemini-extension.json` with `contextFileName: core/ZEUS.md` load, and do our `skills/` work there unchanged?
 - [ ] **Codex plugin.** Codex reads `plugin.json` at the root or `.codex-plugin/plugin.json`. Check field names against the manifest reference and test an install.
 
+## Saved APIs and skills
+
+- [ ] **OAuth APIs.** `api.mjs` handles key-in-header and key-in-query. Is a token-refresh hook worth it, or do OAuth APIs stay on MCP?
+- [ ] **Shared skill library.** Should skills saved in many projects sync to `~/.claude/skills/` by default, or stay per project?
+- [ ] **Caveman together.** With caveman installed, do both SessionStart hooks overlap? Does caveman Auto change which subagent models are used?
+
 ## Usability
 
 - [ ] **Anyone can use it.** Test install and `/zeus:init` with someone who has never used Claude Code plugins. Note every question they ask.

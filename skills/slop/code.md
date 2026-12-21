@@ -24,6 +24,11 @@ Each rule has an id. The scanner prints the id when it can detect the rule. Rule
 
 ## Before you write code
 
-1. Read the code around the change and copy its style: naming, errors, tests, layout.
-2. Check every API you call exists in the installed version.
-3. Write the smallest change that meets the goal. Stop.
+These follow Andrej Karpathy's notes on LLM coding pitfalls (see `refs/repos.md`).
+
+1. State your assumptions. Two readings of the task? Say which one you chose, or ask.
+2. Read the code around the change and copy its style: naming, errors, tests, layout.
+3. Check every API you call exists in the installed version.
+4. Turn the task into a check first: a failing test, a command, an expected output.
+5. Write the smallest change that passes it. Every changed line traces to the task. Stop.
+6. Remove what your change made unused. Leave other dead code alone and mention it.

@@ -1,0 +1,13 @@
+{
+  "description": "Example shop API. Copy to .zeus/apis/<name>.json and edit. Keep only the calls you use.",
+  "base_url": "https://api.example.com/v1",
+  "docs": "https://example.com/docs/api",
+  "auth": { "env": "SHOP_API_KEY", "header": "authorization", "scheme": "Bearer" },
+  "checked": "2026-12-21",
+  "calls": {
+    "get_item": { "method": "GET", "path": "/items/{id}", "params": ["id!"], "description": "One item by id", "pick": "id,name,price" },
+    "search": { "method": "GET", "path": "/search", "params": ["q!", "limit"], "description": "Search items by text", "pick": "items[].id" },
+    "create_item": { "method": "POST", "path": "/items", "params": ["json!"], "description": "Create an item from a JSON body" },
+    "delete_item": { "method": "DELETE", "path": "/items/{id}", "params": ["id!"], "description": "Delete an item" }
+  }
+}
