@@ -18,7 +18,7 @@ plan: steps, each with a tier and a check
    |
    +--> T0 scripts / CLIs     (tests, lint, grep, slop-scan.mjs, web-check.mjs, visual-check.mjs, API scripts)
    +--> T1 local micro model  (micro-models/local, Ollama)
-   +--> T2/T3 micro models    (micro-models/agents: architect, coder, critic, scout, scribe, sentinel)
+   +--> T2/T3 micro models    (micro-models/agents: architect, coder, critic, scout)
    +--> T3/T4 main model      (features, plans, decisions)
    |
    v

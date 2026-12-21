@@ -75,6 +75,12 @@ Sonnet and Opus, 1 run per task (`2026-12-21-sonnet-v3.jsonl`, `2026-12-21-opus-
 
 On both bigger models Zeus wrote 28 to 29% less review output. The Sonnet saving comes mostly from bugfix, where the base run spent $0.11 against Zeus's $0.05 (one turn more and a larger cache write). On Opus, Zeus's feature run read 34,000 more input tokens. One run per task cannot separate these from noise; the next step is 3 runs per model.
 
+## 2026-12-21, Zeus v0.7.0, fixed overhead
+
+Measured by removing one part at a time from v0.6.1 (+1,203): SessionStart hook text 668, 6 listed micro models 326 (about 55 each), listed skills 121, the rest about 90.
+v0.7.0 folds `sentinel` into `critic` and `scribe` into `coder`, and shortens the core rules, voice rules and descriptions: +987 tokens (+1,298 in a project set up with `zeus-init.sh`).
+Merged evals: coder 10/10 ($0.015), critic 10/10 ($0.22).
+
 ## 2026-12-21, Zeus v0.6.1, Sonnet and Opus, 3 runs per task
 
 All 60 runs passed (`2026-12-21-sonnet-v3-3run.jsonl`, `2026-12-21-opus-v3-3run.jsonl`). These replace the 1-run numbers above, which were noise.
@@ -129,5 +135,5 @@ Coder on Haiku passed every spec'd step, including the case where it must stop a
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
-2. Cut the fixed overhead below +1,000 tokens and re-run Sonnet with 3 runs.
+2. Re-run Sonnet with 3 runs per task on v0.7.0.
 3. A run where architect, coder and critic split a large feature, against the main model doing it alone.

@@ -4,7 +4,7 @@
 # the plugin root, then the project's memory index if the project has one.
 # Pure POSIX sh, no dependencies, exits 0 on any failure so it never blocks a session.
 
-ROOT="${CLAUDE_PLUGIN_ROOT:-$(dirname "$0")/..}"
+ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 CORE="$ROOT/core/ZEUS.md"
 BOLT="$ROOT/core/BOLT.md"
 MEM=".zeus/memory/MEMORY.md"
@@ -27,7 +27,7 @@ if [ "$LEVEL" != off ] && [ -r "$BOLT" ]; then
 fi
 
 # Zeus paths (models/, micro-models/, scripts/, templates/) are relative to the plugin root, not the project.
-printf '\nZeus plugin root: %s\n' "$ROOT"
+printf '\nZeus root (paths above are under it): %s\n' "$ROOT"
 
 if [ -r "$MEM" ]; then
   printf '\nProject memory index (.zeus/memory/):\n'

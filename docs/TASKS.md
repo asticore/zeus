@@ -34,7 +34,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Add large tasks to the bench (multi-file feature, log triage) where routing should pay off
 - [x] Bench with Sonnet and Opus as the main model (1 run each: Sonnet -16.7%, Opus +13%)
 - [x] Re-run Sonnet and Opus with 3 runs per task: Sonnet +18.3%, Opus +13.2% on small tasks; fixed overhead dominates
-- [ ] Cut fixed overhead below +1,000 tokens (it decides cost on small tasks)
+- [x] Cut fixed overhead below +1,000 tokens: +987 in v0.7.0 (sentinel into critic, scribe into coder, shorter text)
+- [ ] Re-run Sonnet with 3 runs per task on v0.7.0
 - [x] Cut fixed overhead below 1,000 tokens: 989 plugin only, ~1,060 in a project with `CLAUDE.md` (was ~2,100)
 - [x] Tune skill descriptions so they fire only when needed: 4 listed skills, the rest `disable-model-invocation`
 - [x] Decide bolt vs caveman: Zeus keeps its own voice, always on (Matt, 2026-12-21)

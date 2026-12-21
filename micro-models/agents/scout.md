@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Read-only locator: where code is defined or used, or the key lines of a long log. Returns path:line rows.
+description: Read-only: finds code or the key lines of a long log. Returns path:line rows.
 tools: Read, Grep, Glob, Bash
 model: haiku
 ---

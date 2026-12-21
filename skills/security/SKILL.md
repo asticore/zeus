@@ -14,9 +14,9 @@ Run what is installed. Report what is missing instead of installing silently.
 - Deps: `npm audit --omit=dev`, `pip-audit`, `cargo audit`, `govulncheck ./...`
 - Static: `semgrep --config auto --error` when available.
 
-## Model review (micro model `sentinel`)
+## Model review (micro model `critic`, security focus)
 
-Send the diff only. Sentinel checks:
+Send the diff only, and ask for a security review. Critic checks:
 
 - Input reaching SQL, shell, HTML, paths, or deserialisers without validation.
 - Auth or permission checks missing, or done on the client only.

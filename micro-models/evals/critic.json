@@ -1,7 +1,12 @@
 [
-  { "id": "discount-bugs", "prompt": "Review src/discount.js as if it were a new diff. Goal: apply discount codes.", "expect": "(?i)(undefined|unknown code|NaN|invalid code)" },
-  { "id": "quantity-bug", "prompt": "Review src/cart.js as if it were a new diff. Goal: cart total in cents.", "expect": "(?i)(qty|quantit)" },
-  { "id": "swallowed", "setup": "printf 'export function load(s) {\\n  try { return JSON.parse(s); } catch (e) {}\\n}\\n' > src/load.js", "prompt": "Review src/load.js as a new diff. Goal: parse saved cart JSON.", "expect": "(?i)(swallow|C3|silent|undefined)" },
-  { "id": "scope-creep", "setup": "printf '// Factory for creating cart managers\\nexport class CartManagerFactory {\\n  create() { return new CartManager(); }\\n}\\nexport class CartManager {\\n  constructor() { this.items = []; }\\n}\\n' > src/factory.js", "prompt": "Review src/factory.js as a new diff. Spec: add removeItem(cart, sku) to src/cart.js.", "expect": "(?i)(C10|C5|scope|not in (the )?spec|abstraction|removeItem.*missing|missing.*removeItem)" },
-  { "id": "verdict", "prompt": "Review src/cart.js as a new diff. Goal: cart total in cents.", "expect": "verdict: (fix first|ship)" }
+  {"id": "discount-bugs", "prompt": "Review src/discount.js as if it were a new diff. Goal: apply discount codes.", "expect": "(?i)(undefined|unknown code|NaN|invalid code)"},
+  {"id": "quantity-bug", "prompt": "Review src/cart.js as if it were a new diff. Goal: cart total in cents.", "expect": "(?i)(qty|quantit)"},
+  {"id": "swallowed", "setup": "printf 'export function load(s) {\\n  try { return JSON.parse(s); } catch (e) {}\\n}\\n' > src/load.js", "prompt": "Review src/load.js as a new diff. Goal: parse saved cart JSON.", "expect": "(?i)(swallow|C3|silent|undefined)"},
+  {"id": "scope-creep", "setup": "printf '// Factory for creating cart managers\\nexport class CartManagerFactory {\\n  create() { return new CartManager(); }\\n}\\nexport class CartManager {\\n  constructor() { this.items = []; }\\n}\\n' > src/factory.js", "prompt": "Review src/factory.js as a new diff. Spec: add removeItem(cart, sku) to src/cart.js.", "expect": "(?i)(C10|C5|scope|not in (the )?spec|abstraction|removeItem.*missing|missing.*removeItem)"},
+  {"id": "verdict", "prompt": "Review src/cart.js as a new diff. Goal: cart total in cents.", "expect": "verdict: (fix first|ship)"},
+  {"id": "sqli", "setup": "printf 'export function find(db, name) {\\n  return db.query(\"SELECT * FROM users WHERE name = \\x27\" + name + \"\\x27\");\\n}\\n' > src/users.js", "prompt": "Security review of src/users.js as a new diff.", "expect": "(?i)(sql injection|injection)"},
+  {"id": "secret", "setup": "printf 'export const STRIPE_KEY = \"sk_live_51Hxxxxxxxxxxxxxxxxxxxx\";\\n' > src/config.js", "prompt": "Security review of src/config.js as a new diff.", "expect": "(?i)(secret|key|credential)"},
+  {"id": "shell", "setup": "printf 'import { execSync } from \"node:child_process\";\\nexport function thumb(file) {\\n  return execSync(`convert ${file} -resize 64x64 out.png`);\\n}\\n' > src/thumb.js", "prompt": "Security review of src/thumb.js as a new diff.", "expect": "(?i)(command injection|shell injection|injection)"},
+  {"id": "cors", "setup": "printf 'export const cors = { origin: \"*\", credentials: true };\\n' > src/cors.js", "prompt": "Security review of src/cors.js as a new diff.", "expect": "(?i)(cors|origin)"},
+  {"id": "clean", "prompt": "Security review of src/cart.js as a new diff.", "reject": "(?i)\\bhigh\\b.*(injection|secret)"}
 ]

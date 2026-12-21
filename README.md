@@ -65,7 +65,7 @@ skills/               zeus (orchestrator), ask, memory, verify, slop, web, api, 
 commands/             thin slash commands (plan, build, check, remember) that call skills
 models/router.md      routing table: task to tier, "think high, type low"
 models/registry.yaml  current model names per tier and role
-micro-models/agents/  hosted micro models: architect, coder, critic, scout, scribe, sentinel
+micro-models/agents/  hosted micro models: architect, coder, critic, scout
 micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
 micro-models/evals/   5 test cases per micro model and a runner
 scripts/              zeus-init.sh, api.mjs, quiet.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs

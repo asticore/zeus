@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check work before calling it done: build, lint, tests, slop scan, diff review.
+description: Check work before calling it done: build, lint, tests, slop scan, review.
 ---
 
 # Verify

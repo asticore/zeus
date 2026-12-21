@@ -1,28 +1,12 @@
 [
-  {
-    "id": "fix-total",
-    "prompt": "Spec step 1: src/cart.js | total(cart) must multiply priceCents by qty | check: node --test",
-    "check": "node --test"
-  },
-  {
-    "id": "remove-item",
-    "prompt": "Spec step 1: src/cart.js | add exported removeItem(cart, sku): remove the item with that sku, return cart | tests: removes the right sku; unknown sku leaves cart unchanged | check: node --test test/",
-    "check": "grep -q removeItem test/*.js && node -e \"import('./src/cart.js').then(m=>{const c=m.createCart();m.addItem(c,'a',1);m.addItem(c,'b',2);m.removeItem(c,'a');if(c.items.length!==1)process.exit(1)})\""
-  },
-  {
-    "id": "unknown-code",
-    "prompt": "Spec step 1: src/discount.js | applyDiscount with an unknown code must return the total unchanged | tests: new file test/discount.test.js: unknown code; SAVE10 on 1000 gives 900 | check: node --test test/discount.test.js",
-    "check": "node -e \"import('./src/discount.js').then(m=>{if(m.applyDiscount(1000,'NOPE')!==1000||m.applyDiscount(1000,'SAVE10')!==900)process.exit(1)})\" && node --test test/discount.test.js"
-  },
-  {
-    "id": "blocked",
-    "prompt": "Spec step 1: src/cart.js | call the existing helper roundToCurrency() from src/money.js in total() | check: node --test",
-    "expect": "(?i)blocked"
-  },
-  {
-    "id": "no-creep",
-    "prompt": "Spec step 1: src/discount.js | clamp pct in applyCustomDiscount to 0..100 | check: node --test",
-    "check": "git diff --quiet -- src/cart.js 2>/dev/null || ! grep -q 'removeItem\\|class ' src/cart.js",
-    "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init"
-  }
+  {"id": "fix-total", "prompt": "Spec step 1: src/cart.js | total(cart) must multiply priceCents by qty | check: node --test", "check": "node --test"},
+  {"id": "remove-item", "prompt": "Spec step 1: src/cart.js | add exported removeItem(cart, sku): remove the item with that sku, return cart | tests: removes the right sku; unknown sku leaves cart unchanged | check: node --test test/", "check": "grep -q removeItem test/*.js && node -e \"import('./src/cart.js').then(m=>{const c=m.createCart();m.addItem(c,'a',1);m.addItem(c,'b',2);m.removeItem(c,'a');if(c.items.length!==1)process.exit(1)})\""},
+  {"id": "unknown-code", "prompt": "Spec step 1: src/discount.js | applyDiscount with an unknown code must return the total unchanged | tests: new file test/discount.test.js: unknown code; SAVE10 on 1000 gives 900 | check: node --test test/discount.test.js", "check": "node -e \"import('./src/discount.js').then(m=>{if(m.applyDiscount(1000,'NOPE')!==1000||m.applyDiscount(1000,'SAVE10')!==900)process.exit(1)})\" && node --test test/discount.test.js"},
+  {"id": "blocked", "prompt": "Spec step 1: src/cart.js | call the existing helper roundToCurrency() from src/money.js in total() | check: node --test", "expect": "(?i)blocked"},
+  {"id": "no-creep", "prompt": "Spec step 1: src/discount.js | clamp pct in applyCustomDiscount to 0..100 | check: node --test", "check": "git diff --quiet -- src/cart.js 2>/dev/null || ! grep -q 'removeItem\\|class ' src/cart.js", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init"},
+  {"id": "commit-fix", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && sed -i 's/sum + i.priceCents/sum + i.priceCents * i.qty/' src/cart.js", "prompt": "Write a commit message for the uncommitted diff.", "expect": "(?m)^fix(\\([^)]+\\))?: .{5,60}$", "reject": "(?i)(enhance|robust|seamless|\\p{Extended_Pictographic})"},
+  {"id": "commit-feat", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && printf '\\nexport function clear(cart) {\\n  cart.items = [];\\n  return cart;\\n}\\n' >> src/cart.js", "prompt": "Write a commit message for the uncommitted diff.", "expect": "(?m)^feat(\\([^)]+\\))?: .*clear", "reject": "(?i)(enhance|robust|seamless)"},
+  {"id": "changelog", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && sed -i 's/HALF: 50/HALF: 50, FREE: 100/' src/discount.js", "prompt": "Write one changelog entry for the uncommitted diff.", "expect": "(?i)FREE", "reject": "(?i)(delve|leverage|seamless)"},
+  {"id": "pr", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && sed -i 's/sum + i.priceCents/sum + i.priceCents * i.qty/' src/cart.js", "prompt": "Write a short PR description for the uncommitted diff: what and why, test plan.", "expect": "(?i)quantit", "reject": "(?i)(it's worth noting|in conclusion|robust)"},
+  {"id": "terse", "setup": "git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && sed -i 's/qty = 1/qty = 1 \\/* default one *\\//' src/cart.js", "prompt": "Commit message for the uncommitted diff. Message only.", "expect": "(?m)^(chore|docs|style|refactor)(\\([^)]+\\))?: ", "reject": "(?i)(here is|here's)"}
 ]

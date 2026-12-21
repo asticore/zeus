@@ -1,6 +1,6 @@
 ---
 name: memory
-description: Save, recall or compact project memory in .zeus/memory/ (decisions, preferences, traps).
+description: Save, recall or compact project memory in .zeus/memory/.
 ---
 
 # Long-term memory
