@@ -50,6 +50,31 @@ All 30 runs passed. Mean per task (`bench/results/2026-12-21-haiku-v2.jsonl`).
 - Bolt brought output tokens back to about the same as base (v1 wrote 24% more). It did not yet cut output below base on Haiku: most output here is tool calls, which the voice leaves alone. `review` still writes 13% more.
 - Next: tighten the review report format, and measure on Sonnet and Opus, where prose answers are longer.
 
+## 2026-12-21, Zeus v0.6.1, compact review format, Haiku, Sonnet and Opus
+
+`core/BOLT.md` gained one line: reviews and findings go one per line as `path:line problem. fix.`, worst first, with no intro or summary. Fixed overhead is now +1,203 tokens (was +1,165).
+
+Haiku, 3 runs per task (`bench/results/2026-12-21-haiku-v3.jsonl`):
+
+| task | base output | Zeus output | base cost | Zeus cost |
+|------|-------------|-------------|-----------|-----------|
+| bugfix | 818 | 1,046 | $0.0027 | $0.0037 |
+| feature | 1,948 | 1,806 | $0.0040 | $0.0041 |
+| explain | 199 | 234 | $0.0016 | $0.0020 |
+| review | 1,017 | 995 | $0.0020 | $0.0024 |
+| commit | 406 | 408 | $0.0017 | $0.0021 |
+
+Review output is now 2% under base (it was 13% over). A separate 3-run review-only check gave 1,010 against 1,071. Total cost was +19.5% against +5.8% in the v2 run the same day. The extra comes from the bugfix task, where Zeus took 6 turns against 5; the one added BOLT line cannot explain a gap of that size, so treat 3 runs on Haiku as noisy.
+
+Sonnet and Opus, 1 run per task (`2026-12-21-sonnet-v3.jsonl`, `2026-12-21-opus-v3.jsonl`). All 20 runs passed.
+
+| main model | base cost | Zeus cost | change | review output, base vs Zeus |
+|------------|-----------|-----------|--------|-----------------------------|
+| sonnet | $0.2513 | $0.2093 | -16.7% | 669 vs 479 |
+| opus | $0.4118 | $0.4655 | +13.0% | 982 vs 700 |
+
+On both bigger models Zeus wrote 28 to 29% less review output. The Sonnet saving comes mostly from bugfix, where the base run spent $0.11 against Zeus's $0.05 (one turn more and a larger cache write). On Opus, Zeus's feature run read 34,000 more input tokens. One run per task cannot separate these from noise; the next step is 3 runs per model.
+
 ## 2026-12-20, fixed overhead, Claude Code 2.1.353, Haiku
 
 `sh bench/overhead.sh` counts input tokens for the prompt "hi" in an empty folder.
@@ -89,5 +114,5 @@ Coder on Haiku passed every spec'd step, including the case where it must stop a
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
-2. Run with `--model sonnet` and `--model opus` as the main model.
+2. Run Sonnet and Opus with 3 runs per task to separate the effect from noise.
 3. A run where architect, coder and critic split a large feature, against the main model doing it alone.

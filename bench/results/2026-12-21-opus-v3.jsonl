@@ -1,0 +1,10 @@
+{"task":"bugfix","arm":"base","model":"opus","pass":true,"input":10,"cache_write":8424,"cache_read":108916,"output":844,"cost_usd":0.1060952,"turns":6,"seconds":10}
+{"task":"bugfix","arm":"zeus","model":"opus","pass":true,"input":8,"cache_write":8665,"cache_read":91216,"output":763,"cost_usd":0.10285520000000001,"turns":5,"seconds":9}
+{"task":"feature","arm":"base","model":"opus","pass":true,"input":8,"cache_write":8142,"cache_read":86755,"output":1618,"cost_usd":0.11487899999999998,"turns":7,"seconds":15}
+{"task":"feature","arm":"zeus","model":"opus","pass":true,"input":10,"cache_write":9854,"cache_read":118898,"output":1766,"cost_usd":0.1379716,"turns":7,"seconds":17}
+{"task":"explain","arm":"base","model":"opus","pass":true,"input":4,"cache_write":5755,"cache_read":39887,"output":288,"cost_usd":0.0597934,"turns":2,"seconds":4}
+{"task":"explain","arm":"zeus","model":"opus","pass":true,"input":4,"cache_write":7279,"cache_read":41409,"output":287,"cost_usd":0.0722698,"turns":2,"seconds":4}
+{"task":"review","arm":"base","model":"opus","pass":true,"input":4,"cache_write":5681,"cache_read":39889,"output":982,"cost_usd":0.0730818,"turns":2,"seconds":9}
+{"task":"review","arm":"zeus","model":"opus","pass":true,"input":4,"cache_write":7205,"cache_read":41411,"output":700,"cost_usd":0.0799382,"turns":2,"seconds":7}
+{"task":"commit","arm":"base","model":"opus","pass":true,"input":4,"cache_write":5765,"cache_read":39899,"output":190,"cost_usd":0.0579158,"turns":2,"seconds":3}
+{"task":"commit","arm":"zeus","model":"opus","pass":true,"input":4,"cache_write":7293,"cache_read":41423,"output":291,"cost_usd":0.07246459999999999,"turns":2,"seconds":4}

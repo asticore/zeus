@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 (2026-12-21)
+
+- **Shorter reviews.** The bolt voice now writes reviews and findings one per line as `path:line problem. fix.`, worst first, with no intro or summary. Haiku review output went from 13% over plain Claude Code to 2% under; on Sonnet and Opus it was 28 to 29% under.
+- First Sonnet and Opus benchmark runs, 1 run per task, in `docs/BENCHMARKS.md`.
+
 ## 0.6.0 (2026-12-21)
 
 - **Saved APIs instead of MCP servers.** One JSON spec per API in `.zeus/apis/` or `~/.zeus/apis/`, run by `scripts/api.mjs`: `list`, `--help`, calls with `--pick` to keep only needed fields, `--yes`/`--force` guards on writes, `index` for the reference table, and `--mcp` to serve the same spec when a host needs MCP. Replaces `examples/api-mcp/`. Skill `/zeus:api`.
