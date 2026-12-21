@@ -1,0 +1,25 @@
+# Model registry. The router reads tiers from here.
+# Names, prices and limits change: check each provider before relying on them (see docs/INVESTIGATE.md).
+# Claude Code subagents accept model: haiku | sonnet | opus | inherit.
+
+tiers:
+  T0:
+    kind: none
+    notes: scripts, CLIs, test runners
+  T1:
+    kind: local
+    runtime: ollama            # or llama.cpp, LM Studio
+    candidates: [qwen2.5-coder:1.5b, llama3.2:3b, phi4-mini]   # verify current options
+    endpoint: http://localhost:11434
+  T2:
+    kind: hosted
+    claude_code_alias: haiku
+  T3:
+    kind: hosted
+    claude_code_alias: sonnet
+  T4:
+    kind: hosted
+    claude_code_alias: opus
+
+# Optional other providers. Leave empty unless a project uses them.
+providers: {}

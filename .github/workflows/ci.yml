@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JSON parses
+        run: for f in .claude-plugin/*.json hooks/*.json bench/tasks.json bench/fixture/package.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+      - name: YAML parses
+        run: python3 -c "import yaml,sys; yaml.safe_load(open('models/registry.yaml'))"
+      - name: Shellcheck
+        run: shellcheck hooks/*.sh scripts/*.sh micro-models/local/*.sh tests/*.sh
+      - name: Every micro model is listed in plugin.json
+        run: |
+          for f in micro-models/agents/*.md; do
+            grep -q "\"./$f\"" .claude-plugin/plugin.json || { echo "not listed: $f"; exit 1; }
+          done
+      - name: Core rules stay small
+        run: test "$(wc -l < core/ZEUS.md)" -le 30
+      - name: Init script test
+        run: sh tests/init-test.sh
+      - name: Plugin validates
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+      - name: Bench script parses
+        run: node --check bench/run.mjs && node --check scripts/visual-check.mjs
