@@ -75,6 +75,21 @@ Sonnet and Opus, 1 run per task (`2026-12-21-sonnet-v3.jsonl`, `2026-12-21-opus-
 
 On both bigger models Zeus wrote 28 to 29% less review output. The Sonnet saving comes mostly from bugfix, where the base run spent $0.11 against Zeus's $0.05 (one turn more and a larger cache write). On Opus, Zeus's feature run read 34,000 more input tokens. One run per task cannot separate these from noise; the next step is 3 runs per model.
 
+## 2026-12-21, Zeus v0.6.1, Sonnet and Opus, 3 runs per task
+
+All 60 runs passed (`2026-12-21-sonnet-v3-3run.jsonl`, `2026-12-21-opus-v3-3run.jsonl`). These replace the 1-run numbers above, which were noise.
+
+| task | Sonnet base | Sonnet Zeus | Opus base | Opus Zeus |
+|------|-------------|-------------|-----------|-----------|
+| bugfix | $0.0490, 6.3 turns | $0.0521, 5.0 turns | $0.1033, 6.7 turns | $0.1022, 5.0 turns |
+| feature | $0.0441 | $0.0525 | $0.1176 | $0.1350 |
+| explain | $0.0281 | $0.0357 | $0.0565 | $0.0725 |
+| review | $0.0323, 705 out | $0.0377, 468 out | $0.0734, 1,148 out | $0.0792, 662 out |
+| commit | $0.0265 | $0.0350 | $0.0546 | $0.0700 |
+| total | $0.1799 | $0.2129 (+18.3%) | $0.4053 | $0.4589 (+13.2%) |
+
+What it shows: Zeus writes less (review output 34 to 42% under base) and finishes bugfix in fewer turns, but on these small tasks the fixed context of about 1,200 tokens per request costs more than that saves. Each 2-turn task pays about 3,000 extra input tokens, mostly as a cache write. The bench has no task long enough for the routing and the shorter output to pay back the fixed cost. The next lever is the fixed overhead itself, and the next measurement is a large task.
+
 ## 2026-12-20, fixed overhead, Claude Code 2.1.353, Haiku
 
 `sh bench/overhead.sh` counts input tokens for the prompt "hi" in an empty folder.
@@ -114,5 +129,5 @@ Coder on Haiku passed every spec'd step, including the case where it must stop a
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
-2. Run Sonnet and Opus with 3 runs per task to separate the effect from noise.
+2. Cut the fixed overhead below +1,000 tokens and re-run Sonnet with 3 runs.
 3. A run where architect, coder and critic split a large feature, against the main model doing it alone.
