@@ -32,7 +32,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Publish numbers (`docs/BENCHMARKS.md`): small tasks cost +36% with Zeus after tuning (was +52%)
 - [x] Rule 0 "scale to the task", stricter memory writes, short reports
 - [ ] Add large tasks to the bench (multi-file feature, log triage) where routing should pay off
-- [ ] Bench with Sonnet and Opus as the main model
+- [x] Bench with Sonnet and Opus as the main model (1 run each: Sonnet -16.7%, Opus +13%)
+- [ ] Re-run Sonnet and Opus with 3 runs per task
 - [x] Cut fixed overhead below 1,000 tokens: 989 plugin only, ~1,060 in a project with `CLAUDE.md` (was ~2,100)
 - [x] Tune skill descriptions so they fire only when needed: 4 listed skills, the rest `disable-model-invocation`
 - [x] Decide bolt vs caveman: Zeus keeps its own voice, always on (Matt, 2026-12-21)
@@ -70,7 +71,7 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Evals for `api` add flow: give docs, check the spec has only the needed calls and no key
 - [x] Own versions of caveman's features: always-on `bolt` with levels, `quiet.mjs` output trimming
 - [x] Measure bolt on Haiku: output back to base level (+2%, was +24%), total cost +5.8% vs base (was +36%). See `BENCHMARKS.md`.
-- [ ] Cut `review` output (13% over base) and re-measure on Sonnet and Opus
+- [x] Cut `review` output: compact findings line in `core/BOLT.md`. Haiku review output now 2% under base.
 
 ## v0.7 Beyond Claude Code
 

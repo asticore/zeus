@@ -1,0 +1,6 @@
+{"task":"review","arm":"base","model":"haiku","pass":true,"input":4,"cache_write":5159,"cache_read":41941,"output":1056,"cost_usd":0.00197961,"turns":2,"seconds":6}
+{"task":"review","arm":"zeus","model":"haiku","pass":true,"input":4,"cache_write":7296,"cache_read":42893,"output":971,"cost_usd":0.00237403,"turns":2,"seconds":5}
+{"task":"review","arm":"base","model":"haiku","pass":true,"input":4,"cache_write":5155,"cache_read":41939,"output":1232,"cost_usd":0.00206679,"turns":2,"seconds":7}
+{"task":"review","arm":"zeus","model":"haiku","pass":true,"input":4,"cache_write":7295,"cache_read":42891,"output":1114,"cost_usd":0.0024453100000000005,"turns":2,"seconds":5}
+{"task":"review","arm":"base","model":"haiku","pass":true,"input":4,"cache_write":5159,"cache_read":41941,"output":925,"cost_usd":0.0019141100000000001,"turns":2,"seconds":5}
+{"task":"review","arm":"zeus","model":"haiku","pass":true,"input":4,"cache_write":7316,"cache_read":42891,"output":944,"cost_usd":0.0023645100000000002,"turns":2,"seconds":5}
