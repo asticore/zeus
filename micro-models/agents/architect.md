@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Strong-model planner. Reads code, writes a build spec for coder. Never edits.
+description: Strong-model planner: reads code, writes a build spec for coder. Never edits.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

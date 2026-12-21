@@ -21,7 +21,7 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 - [ ] **Local model picks.** Which small local models (1B to 4B) give acceptable commit messages, classifications and summaries? Test 3 candidates on 20 real examples each. Record in `models/registry.yaml`.
 - [ ] **Calling local models from Claude Code.** Options: script via Bash (current `ask.sh`), a tiny MCP server, or a provider proxy. Pick the one with the lowest overhead.
-- [ ] **Quality floor per micro model.** For each micro model (architect, coder, critic, scout, scribe, sentinel): does the chosen tier pass 5 real examples? If not, raise the tier.
+- [ ] **Quality floor per micro model.** For each micro model (architect, coder, critic, scout): does the chosen tier pass 5 real examples? If not, raise the tier.
 - [ ] **Other providers.** Is it worth routing some jobs to non-Anthropic APIs (cheap or fast models)? Needs a gateway; check cost, privacy and key handling.
 
 ## Memory

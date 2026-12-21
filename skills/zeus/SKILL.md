@@ -1,6 +1,6 @@
 ---
 name: zeus
-description: Plan a big or unclear task and route each step to the cheapest capable model. No task given: show the Zeus menu.
+description: Plan a big or unclear task and route steps to the cheapest capable model. No task: show the Zeus menu.
 argument-hint: "[task]"
 ---
 

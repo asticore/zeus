@@ -28,8 +28,6 @@ roles:
   coder: T2
   critic: T3
   scout: T2
-  scribe: T2
-  sentinel: T3
   triage: T1
   summarise: T1
 

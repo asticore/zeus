@@ -32,7 +32,7 @@ if ($level -ne 'off' -and (Test-Path $bolt)) {
 
 # Zeus paths (models/, micro-models/, scripts/, templates/) are relative to the plugin root, not the project.
 Write-Output ''
-Write-Output "Zeus plugin root: $root"
+Write-Output "Zeus root (paths above are under it): $root"
 
 $mem = '.zeus/memory/MEMORY.md'
 if (Test-Path $mem) {

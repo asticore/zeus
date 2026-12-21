@@ -33,7 +33,7 @@ jobs:
             [ -f "micro-models/evals/$n.json" ] || { echo "no eval set: $n"; exit 1; }
           done
       - name: Core rules stay small
-        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 1500 && test "$(wc -c < core/BOLT.md)" -le 800
+        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 900 && test "$(wc -c < core/BOLT.md)" -le 700
       - name: Versions match
         run: |
           v=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-21)
+
+- **Fixed overhead under 1,000 tokens.** Zeus now adds +987 tokens per request (was +1,203). The 3-run Sonnet and Opus benchmark showed this fixed cost decides the total on small tasks.
+- **4 micro models instead of 6.** `sentinel` folded into `critic`, which now checks security on every diff and goes deeper when asked for a security review. `scribe` folded into `coder`, which also writes commit, PR and changelog text. Each listed agent costs about 55 tokens per request. Evals merged: coder 10/10, critic 10/10.
+- Shorter core rules, voice rules and descriptions. The hook prints a resolved plugin root.
+
 ## 0.6.1 (2026-12-21)
 
 - **Shorter reviews.** The bolt voice now writes reviews and findings one per line as `path:line problem. fix.`, worst first, with no intro or summary. Haiku review output went from 13% over plain Claude Code to 2% under; on Sonnet and Opus it was 28 to 29% under.

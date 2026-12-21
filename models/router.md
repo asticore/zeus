@@ -44,12 +44,12 @@ check twice: resend that step with `model: sonnet` (Agent tool model override), 
 | Find where X is defined or used | T0 `grep`, then `scout` (T2) if needed |
 | Run tests, lint, build, slop scan, web check | T0 |
 | Read a long log or stack trace | `scout` (T2) returns the decisive lines |
-| Commit message, changelog, PR text | `scribe` (T2), or T1 `ask.sh -t commit` |
+| Commit message, changelog, PR text | `coder` (T2), or T1 `ask.sh -t commit` |
 | One or two file edit, clear scope | main thread, or `coder` (T2) |
 | Feature or multi-file change | `architect` (T4) spec, then `coder` (T2) per step |
 | Tests for existing code | `coder` (T2) with a one-step spec: behaviors and edges to cover |
 | Diff review | T0 `slop-scan.mjs`, then `critic`: `model: haiku` under ~100 lines, sonnet above, opus on high-risk code |
-| Security review | T0 scanners, then `sentinel` (T3) |
+| Security review | T0 scanners, then `critic` (T3), security focus |
 | Screenshot or UI review | T0 `visual-check.mjs` and `web-check.mjs`, then `critic` with `model: haiku` |
 | Unclear bug after 2 tries | T4 |
 | Compress memory files | T1 `ask.sh -t summarise`, else T2 |
