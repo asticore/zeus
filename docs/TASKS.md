@@ -69,7 +69,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Zeus's own memory in `.zeus/memory/`; `/zeus:improve log|apply`
 - [ ] Evals for `api` add flow: give docs, check the spec has only the needed calls and no key
 - [x] Own versions of caveman's features: always-on `bolt` with levels, `quiet.mjs` output trimming
-- [ ] Measure bolt: output tokens and pass rate vs plain Claude Code on the bench tasks (it costs ~190 input tokens; it must save more output)
+- [x] Measure bolt on Haiku: output back to base level (+2%, was +24%), total cost +5.8% vs base (was +36%). See `BENCHMARKS.md`.
+- [ ] Cut `review` output (13% over base) and re-measure on Sonnet and Opus
 
 ## v0.7 Beyond Claude Code
 

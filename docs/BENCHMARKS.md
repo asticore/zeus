@@ -33,6 +33,23 @@ All 30 runs passed their checks in both rounds. Cost is the mean per task.
 - Zeus should save tokens where routing matters: long tasks, many files, log reading and review done by micro models instead of the main model. The harness has no such task yet (see `TASKS.md`, v0.3).
 - Haiku runs both arms here. On a top-tier main model, moving work to Haiku-class micro models is where savings should show. That still needs measuring.
 
+## 2026-12-21, Zeus v0.6 with always-on bolt, Haiku, 3 runs per task
+
+All 30 runs passed. Mean per task (`bench/results/2026-12-21-haiku-v2.jsonl`).
+
+| task | base cost | Zeus v2 cost | base output | Zeus v2 output |
+|------|-----------|--------------|-------------|----------------|
+| bugfix | $0.0043 | $0.0036 | 1,030 | 1,069 |
+| feature | $0.0038 | $0.0041 | 1,838 | 1,721 |
+| explain | $0.0016 | $0.0020 | 204 | 223 |
+| review | $0.0020 | $0.0024 | 947 | 1,068 |
+| commit | $0.0017 | $0.0021 | 387 | 429 |
+| **total vs base** | | **+5.8%** (v1: +36%) | | **+2%** (v1: +24%) |
+
+- The gap to plain Claude Code fell from +36% to +5.8% on the worst case: five small tasks where fixed overhead dominates. Bugfix is now cheaper with Zeus.
+- Bolt brought output tokens back to about the same as base (v1 wrote 24% more). It did not yet cut output below base on Haiku: most output here is tool calls, which the voice leaves alone. `review` still writes 13% more.
+- Next: tighten the review report format, and measure on Sonnet and Opus, where prose answers are longer.
+
 ## 2026-12-20, fixed overhead, Claude Code 2.1.353, Haiku
 
 `sh bench/overhead.sh` counts input tokens for the prompt "hi" in an empty folder.

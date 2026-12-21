@@ -80,7 +80,7 @@ Only `zeus`, `ask`, `memory` and `verify` are listed for the model to pick on it
 
 ## Does it save tokens?
 
-The fixed cost is 1,165 tokens per request (plugin only), down from about 2,100. About 190 of that is the always-on voice, which pays back by cutting output tokens, the expensive ones. On five small benchmark tasks the first version cost 36% more than plain Claude Code. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+The fixed cost is 1,165 tokens per request (plugin only), down from about 2,100. About 190 of that is the always-on voice, which pays back by cutting output tokens, the expensive ones. On five small benchmark tasks Zeus now costs 5.8% more than plain Claude Code (the first version cost 36% more), and the bugfix task is cheaper with Zeus. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Its own terse mode, no other plugin needed
 
