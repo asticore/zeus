@@ -36,9 +36,9 @@ for target in $TARGETS; do
   fi
 done
 
-# 3. Ignore visual output, command logs and the personal voice level.
+# 3. Ignore visual output, command logs and personal settings.
 touch .gitignore
-for ignore in .zeus/visual/out/ .zeus/logs/ .zeus/bolt; do
+for ignore in .zeus/visual/out/ .zeus/logs/ .zeus/bolt .zeus/checkin; do
   grep -qx "$ignore" .gitignore || printf '%s\n' "$ignore" >> .gitignore
 done
 

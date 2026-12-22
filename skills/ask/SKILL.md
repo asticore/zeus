@@ -35,6 +35,29 @@ Q1. Where should login state live?
   Recommended: A, because the app already runs Redis.
 ```
 
+## Check in
+
+Mode comes from the session's rules: `ask` (default), `on` or `off`. It applies to tasks that change files,
+not to questions. In `ask` mode, before the first edit, ask with the host's question tool (Claude Code: `AskUserQuestion`):
+
+```
+Check in with you on this, or run to the end?
+  A) Check in - you see the steps and approve them first.
+  B) Run to the end - you see the result. Recommended for small changes you can undo.
+```
+
+Ask it in the same call as any other question, so the user is interrupted once. Then, for "check in":
+
+1. Show the breakdown: at most 7 steps, one line each, in words a non-developer follows. Say what changes and how it is checked.
+2. Ask: go, change something, or stop. Edit nothing until the answer is go.
+3. Stop again only if the plan has to change.
+
+"Run to the end" still stops before anything that cannot be undone.
+
+Change the mode (`/zeus:checkin <mode>`): write it to `~/.zeus/checkin`, or `.zeus/checkin` with `--project`
+(`mkdir -p` the folder first). The project file wins; `ZEUS_CHECKIN` in the environment wins over both.
+Follow the new mode at once and confirm in one line. No argument: report the mode and where it came from.
+
 ## After the answer
 
 - Save the decision with `zeus:memory` (file `decisions.md`).

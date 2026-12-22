@@ -151,3 +151,16 @@ Coder on Haiku passed every spec'd step, including the case where it must stop a
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
 2. A long session (20 or more turns) where the cache write is amortised.
 3. A run where architect, coder and critic split a large feature, against the main model doing it alone.
+
+## 2026-12-22, Zeus v0.8.0, smoke run, Sonnet, 1 run per task
+
+Checks that the new check-in rule does not stall runs with nobody to answer (`claude -p`). All 6 runs passed
+(`bench/results/2026-12-22-sonnet-v5-smoke.jsonl`). One run per task is too few to compare cost with v0.7.0.
+
+| task | base cost | Zeus cost | base turns | Zeus turns |
+|------|-----------|-----------|------------|------------|
+| bugfix | $0.0519 | $0.0526 | 4 | 4 |
+| feature | $0.0487 | $0.0680 | 6 | 8 |
+| explain | $0.0289 | $0.0347 | 2 | 2 |
+
+Fixed overhead: +1,000 tokens (v0.7.0: +987).

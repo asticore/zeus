@@ -19,9 +19,14 @@ Nothing is done until it is checked. Show the evidence.
 7. **Security** if the diff touches auth, input, secrets, deps, network or files: follow `skills/security/SKILL.md`.
 8. **UI and web** if the diff touches UI: follow `skills/visual/SKILL.md`; for pages, also `skills/web/SKILL.md` (`scripts/web-check.mjs`).
 
+9. **Brief.** Reread the whole diff once against the user's prompt. Give each ask and each "done when" line its evidence:
+   a test, a command's output, or a `path:line`. No evidence means not done: finish it, or report it as open.
+   Remove any change nobody asked for.
+
 ## Report
 
 ```
+brief  3 of 3 asks done
 build  ok
 lint   ok (2 warnings, unchanged)
 tests  148 passed, 0 failed

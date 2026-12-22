@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Learn: save skills and scripts
 
 The second time you do the same multi-step job, save it. Next time it costs one line to find
-and no tokens to rethink. Zeus rule 3 points here.
+and no tokens to rethink. Core rule 3 points here.
 
 ## What to save, where
 

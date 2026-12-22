@@ -12,3 +12,6 @@
 - 2026-12-21 APIs are saved as JSON specs run by scripts/api.mjs, not MCP servers; the same spec can be served as MCP. (Matt)
 - 2026-12-21 Facts live in reference tables (refs/, .zeus/) with checked dates, so they are not re-checked every prompt. (Matt)
 - 2026-12-21 Lessons from use go to ~/.zeus/feedback.md; /zeus:improve apply turns them into PRs and logs them here. (Matt)
+- 2026-12-22 Understand the prompt first, then allocate. Ask "check in or run to the end" before every task's first edit, small ones too; `/zeus:checkin off` turns it off. (Matt)
+- 2026-12-22 Every task that changed files ends with one `Next time:` efficiency tip, and rereads its own diff against the prompt. (Matt)
+- 2026-12-22 Web research folded into `scout` instead of a new agent. Check-in is skipped when the host has no question tool, so `claude -p` never stalls. (overhead test, benchmark)

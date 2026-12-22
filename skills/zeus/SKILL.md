@@ -1,6 +1,6 @@
 ---
 name: zeus
-description: Plan a big or unclear task and route steps to the cheapest capable model. No task: show the Zeus menu.
+description: Plan and route a big or unclear task to the cheapest capable models. No task: show the Zeus menu.
 argument-hint: "[task]"
 ---
 
@@ -16,10 +16,11 @@ If the user typed the command with nothing after it, print this menu and stop. D
 Zeus - pick a command or type a prompt
 
 /zeus:init               set up Zeus in this project (new or existing)
-/zeus:plan <goal>        plan + route steps, ask what matters first
+/zeus:plan <goal>        understand, ask, plan + route steps. No edits
 /zeus:build <goal>       plan, do, verify, remember
 /zeus:check              build, lint, tests, security, visual
 /zeus:loop <goal>        repeat do-verify-fix until done or budget spent
+/zeus:research <question> sourced answer from the web, docs and YouTube
 /zeus:remember <fact>    save a decision or preference
 /zeus:slop [paths]       find and remove AI slop (code, UI, text)
 /zeus:web <url>          check a page against Google guidance (CWV, SEO, a11y)
@@ -28,6 +29,7 @@ Zeus - pick a command or type a prompt
 /zeus:api [add|list]     save or call an API as a spec, not an MCP
 /zeus:learn [what]       save a repeated procedure as a skill or script
 /zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
+/zeus:checkin [ask|on|off] check with you before edits (default: ask each task)
 /zeus:bolt [lite|full|ultra|off] terse voice (on by default)
 
 Try:
@@ -40,15 +42,40 @@ Try:
 
 ## Flow for every task
 
-1. **Frame.** Restate the goal in one sentence. Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it. Check the reference tables (`refs/INDEX.md`) before searching.
+No file changes until step 5 has passed.
+
+1. **Understand.** Read the whole prompt and write the brief below. A prompt often holds several asks: list every one.
+   Read `.zeus/memory/MEMORY.md` and only the memory files that bear on it. Check `refs/INDEX.md` before searching.
+   A fact is missing, or could have changed (versions, prices, APIs, best practice): follow `skills/research/SKILL.md`.
 2. **Ask.** If a choice would change the result, run `zeus:ask` first. Otherwise state the reading you chose and go.
 3. **Plan.** Break the task into steps. For each step write: what, who (tier or micro model), and how it is checked.
 4. **Route.** Use `models/router.md`. Default to the lowest tier that can do the step well.
-5. **Do.** Run the steps. Independent steps run in parallel. Big change: `architect` writes the spec,
+5. **Check in.** Follow the session's check-in rule (see "Check in" in `zeus:ask`), with the plan as the breakdown.
+6. **Do.** Run the steps. Independent steps run in parallel. Big change: `architect` writes the spec,
    `coder` builds it step by step with tests (see "Think high, type low" in `models/router.md`).
-6. **Verify.** Run `zeus:verify`. It includes the slop scan, and security, UI and web checks when touched.
-7. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
-8. **Report.** Result first, then evidence, then one suggested next prompt.
+   After each step, run its check and reread its diff against the brief. Fix it before the next step.
+7. **Verify.** Run `zeus:verify` against the brief. It includes the slop scan, and security, UI and web checks when touched.
+8. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
+9. **Report.** Result first, then evidence per "done when" line, then `Next time:` with one tip.
+
+## Brief
+
+```
+Goal: <one sentence>
+Asks: 1. <ask> 2. <ask>
+Done when: <checks that can run, or things the user can see>
+Assumed: <the reading chosen where the prompt was open, or "nothing">
+Missing: <fact to research or question to ask, or "nothing">
+```
+
+## Next time tip
+
+Name what cost the most in this task and the one change that avoids it. Examples:
+
+- "Next time: name the file (`src/cart.js`) in the prompt. Finding it took 6 of 9 tool calls."
+- "Next time: run `/zeus:learn release`. These 5 steps ran twice this week."
+
+If Zeus itself caused the waste, also log it with `/zeus:improve log`. Never a generic tip. Nothing to improve: `Next time: same prompt, nothing wasted.`
 
 ## Plan format
 

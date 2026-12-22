@@ -1,5 +1,5 @@
 # Zeus SessionStart hook for Windows without Git Bash (PowerShell 5.1 or 7+).
-# Same output as session-start.sh: core rules, bolt voice rules for the chosen level, the plugin root,
+# Same output as session-start.sh: core rules, the check-in rule, bolt voice rules for the chosen level, the plugin root,
 # then the project's memory index.
 # Never fails the session: any error is swallowed and the script exits 0.
 
@@ -11,13 +11,28 @@ if (-not $root) { $root = Split-Path -Parent $PSScriptRoot }
 $core = Join-Path $root 'core/ZEUS.md'
 if (Test-Path $core) { (Get-Content -Raw $core).TrimEnd() | Write-Output }
 
-# Voice level: ZEUS_BOLT, then .zeus/bolt (project), then ~/.zeus/bolt (user), else full.
-$level = $env:ZEUS_BOLT
+# Get-Setting <env value> <file name>: the env value, then .zeus/<name> (project), then ~/.zeus/<name> (user).
 $zeusHome = $env:ZEUS_HOME
 if (-not $zeusHome) { $zeusHome = Join-Path $HOME '.zeus' }
-foreach ($f in @('.zeus/bolt', (Join-Path $zeusHome 'bolt'))) {
-  if (-not $level -and (Test-Path $f)) { $level = (Get-Content -Raw $f).Trim() }
+function Get-Setting($val, $name) {
+  foreach ($f in @(".zeus/$name", (Join-Path $zeusHome $name))) {
+    if (-not $val -and (Test-Path $f)) { $val = "$(Get-Content -Raw $f)".Trim() }
+  }
+  $val
 }
+
+# Check-in mode: ask (default) | on | off. Prints the one line for the mode, nothing when off.
+$mode = Get-Setting $env:ZEUS_CHECKIN 'checkin'
+if (@('ask', 'on', 'off') -notcontains $mode) { $mode = 'ask' }
+$checkin = Join-Path $root 'core/CHECKIN.md'
+if (Test-Path $checkin) {
+  foreach ($line in Get-Content $checkin) {
+    if ($line -match "^${mode}: (.*)$") { Write-Output "7. $($Matches[1])" }
+  }
+}
+
+# Voice level, default full.
+$level = Get-Setting $env:ZEUS_BOLT 'bolt'
 if (@('lite', 'full', 'ultra', 'off') -notcontains $level) { $level = 'full' }
 $bolt = Join-Path $root 'core/BOLT.md'
 if ($level -ne 'off' -and (Test-Path $bolt)) {
@@ -32,7 +47,7 @@ if ($level -ne 'off' -and (Test-Path $bolt)) {
 
 # Zeus paths (models/, micro-models/, scripts/, templates/) are relative to the plugin root, not the project.
 Write-Output ''
-Write-Output "Zeus root (paths above are under it): $root"
+Write-Output "Zeus root (paths above): $root"
 
 $mem = '.zeus/memory/MEMORY.md'
 if (Test-Path $mem) {

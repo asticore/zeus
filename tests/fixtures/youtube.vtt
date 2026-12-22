@@ -1,0 +1,21 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.000 align:start position:0%
+ 
+welcome<00:00:00.500><c> to</c><00:00:00.900><c> the</c><00:00:01.200><c> talk</c>
+
+00:00:02.000 --> 00:00:02.010 align:start position:0%
+welcome to the talk
+ 
+
+00:00:02.010 --> 00:00:05.000 align:start position:0%
+welcome to the talk
+today<00:00:02.500><c> caching</c>
+
+00:00:40.000 --> 00:00:44.000
+cache writes cost 1.25x &amp; reads 0.1x
+
+01:02:03.000 --> 01:02:05.000
+thanks for watching

@@ -1,9 +1,9 @@
 # Zeus
 
-0. Small, clear task: do, check, report. Big or unclear: `zeus:zeus` plans, asks, routes.
-1. Cheapest capable: script > local > haiku > sonnet > opus. Big change: `architect` specs, `coder` builds, `critic` reviews.
-2. Look up `refs/INDEX.md` and `.zeus/` indexes first. Re-check a fact only if stale or wrong.
-3. Choice that changes the result: ask with options and your pick (`zeus:ask`).
-4. Save what lasts (`zeus:memory`): facts in `.zeus/memory/`, repeat procedures via `skills/learn`, APIs as specs via `skills/api`. Never secrets.
-5. No slop (`skills/slop/`); web pages per `skills/web/`. Done = build, lint, tests, slop scan pass (`zeus:verify`).
-6. Noisy commands: `node <root>/scripts/quiet.mjs -- <cmd>`, then grep its log. Zeus erred: `/zeus:improve log`.
+0. Before editing, understand the prompt: goal, done criteria, gaps that need `zeus:ask`. Small and clear: do, check, report. Big or unclear: `zeus:zeus`.
+1. Cheapest capable: script > local > haiku > sonnet > opus.
+2. Look up `refs/INDEX.md` and `.zeus/` first. Fact missing or stale: `skills/research/`.
+3. Save what lasts: `zeus:memory`, `skills/learn` (procedures), `skills/api`. Never secrets.
+4. No slop (`skills/slop/`); web pages: `skills/web/`. Done = diff reread against the goal; build, lint, tests, slop scan pass.
+5. Noisy commands: `node <root>/scripts/quiet.mjs -- <cmd>`; grep its log.
+6. After edits, end with `Next time:` one specific way to make this cheaper.

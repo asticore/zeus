@@ -8,6 +8,10 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 
 | Goal | How |
 |------|-----|
+| Understands first | Reads the whole prompt before editing: goal, every ask, what done looks like, what is missing. Then allocates steps to models. |
+| Checks in with you | Asks "Check in with you, or run to the end?" before each task's first edit. Check in shows plain steps and waits for your go (`/zeus:checkin`). |
+| Researches | Web, docs and YouTube transcripts, with sources and dates, saved for next time (`/zeus:research`, `scripts/youtube.mjs`). |
+| Gets cheaper with use | Each task that changed files ends with `Next time:` and one specific way to spend less. |
 | Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
 | Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
 | No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
@@ -18,7 +22,7 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 | Reference tables | Facts live in `refs/` and `.zeus/` tables with checked dates, so they are looked up, not re-checked every prompt. |
 | Improves itself | Lessons from use go to `~/.zeus/feedback.md`; `/zeus:improve apply` turns them into Zeus changes. The repo keeps its own memory. |
 | Informed decisions | Every ambiguous prompt gets 1 to 3 specific questions, with options, examples and a recommendation. |
-| Quality | Nothing is done until build, lint, tests and the slop scan pass. Security, visual and web checks when the change needs them. |
+| Quality | Rereads its own diff against your prompt after each step. Nothing is done until build, lint, tests and the slop scan pass. Security, visual and web checks when the change needs them. |
 
 ## Install
 
@@ -43,10 +47,12 @@ Type `/zeus` for a menu of commands and example prompts.
 |---------|------|
 | `/zeus:zeus <task>` | Run the task through the orchestrator |
 | `/zeus:init` | Set up Zeus in this project |
-| `/zeus:plan <goal>` | Ask what matters, then plan and route. No file changes. |
+| `/zeus:plan <goal>` | Understand, ask what matters, then plan and route. No file changes. |
 | `/zeus:build <goal>` | Plan, do, verify, remember |
 | `/zeus:check` | Build, lint, tests, slop scan, security, visual, web |
 | `/zeus:loop <goal>` | Do, verify, fix, repeat until done or out of budget |
+| `/zeus:checkin [ask\|on\|off]` | Choose if Zeus checks its steps with you before edits |
+| `/zeus:research <question>` | Sourced answer from the web, docs and YouTube |
 | `/zeus:remember <fact>` | Save to project memory |
 | `/zeus:slop [paths]` | Find and remove AI slop in code, UI and text |
 | `/zeus:web <url>` | Check a page against Google's guidance |
@@ -60,15 +66,15 @@ Type `/zeus` for a menu of commands and example prompts.
 ## Layout
 
 ```
-core/ZEUS.md, BOLT.md always-on rules and voice (loaded once per session)
-skills/               zeus (orchestrator), ask, memory, verify, slop, web, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
-commands/             thin slash commands (plan, build, check, remember) that call skills
+core/                 ZEUS.md, CHECKIN.md, BOLT.md: always-on rules, check-in and voice (loaded once per session)
+skills/               zeus (orchestrator), ask, memory, verify, slop, web, research, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
+commands/             thin slash commands (plan, build, check, checkin, remember) that call skills
 models/router.md      routing table: task to tier, "think high, type low"
 models/registry.yaml  current model names per tier and role
 micro-models/agents/  hosted micro models: architect, coder, critic, scout
 micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
 micro-models/evals/   5 test cases per micro model and a runner
-scripts/              zeus-init.sh, api.mjs, quiet.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
+scripts/              zeus-init.sh, api.mjs, quiet.mjs, youtube.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
 refs/                 reference tables: other plugins, best repos, token costs (with checked dates)
 templates/            what /zeus:init adds to a project, and an API spec example
 .zeus/memory/         Zeus's own memory: decisions and traps from building it
@@ -80,7 +86,7 @@ Only `zeus`, `ask`, `memory` and `verify` are listed for the model to pick on it
 
 ## Does it save tokens?
 
-The fixed cost is 1,165 tokens per request (plugin only), down from about 2,100. About 190 of that is the always-on voice, which pays back by cutting output tokens, the expensive ones. On five small benchmark tasks Zeus now costs 5.8% more than plain Claude Code (the first version cost 36% more), and the bugfix task is cheaper with Zeus. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+The fixed cost is about 1,000 tokens per request (plugin only), down from about 2,100. On five small benchmark tasks v0.7.0 cost 15.8% more than plain Claude Code on Sonnet; the bugfix task cost the same. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Its own terse mode, no other plugin needed
 
@@ -92,4 +98,4 @@ Zeus's voice, `bolt`, is on from the first reply of every session: answer first,
 
 ## Status
 
-v0.6.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).
+v0.8.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).
