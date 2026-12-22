@@ -89,7 +89,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] `/zeus:research` and `scripts/youtube.mjs`; `scout` reads the web (evals 7/7)
 - [x] Self-check: diff reread per step, `zeus:verify` ends with evidence per ask
 - [x] `Next time:` efficiency tip
-- [ ] Run `scripts/youtube.mjs` against live YouTube (tested with a stand-in `yt-dlp` only)
+- [x] `scripts/youtube.mjs search` works against live YouTube (2026-12-22)
+- [ ] Read a live transcript from a home computer: YouTube refuses transcripts to the cloud machine (bot check)
 - [ ] Re-run the 3-run Sonnet benchmark on v0.8.0
 
 ## 1.0

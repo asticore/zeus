@@ -21,10 +21,12 @@ laws, best practice, "what do people use now". Skip it when the repo, `.zeus/` o
 3. **Search.** Send each question to micro model `scout`, in parallel. One quick question: search in the main thread.
    Source order: official docs and changelogs, source code, standards, then well-known practitioners, then forums.
 4. **YouTube**, when a talk, demo or walkthrough is the best source, or the user gives a link:
-   - `node <plugin-root>/scripts/youtube.mjs search "<query>"` lists videos: date, length, views, channel, link.
+   - `node <plugin-root>/scripts/youtube.mjs search "<query>"` lists videos: date (often "undated"), length, views, channel, link.
    - `node <plugin-root>/scripts/youtube.mjs <url> --grep "<regex>"` saves the transcript to `.zeus/logs/` and prints only the
      matching parts with times. Never load a whole transcript into the main thread; have `scout` read the saved file.
    - It needs `yt-dlp`. Missing: ask before installing it, or go on with web sources and say so.
+   - YouTube refuses transcripts to many cloud servers ("confirm you're not a bot"). Do not work around it: use web
+     sources, or ask the user to run the command on their own computer.
 5. **Answer** in this shape, then use it:
 
    ```

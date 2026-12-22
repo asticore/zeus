@@ -33,6 +33,7 @@ if (!/^[A-Za-z-]+$/.test(opts.lang)) die(USAGE, 2);
 function ytdlp(args) {
   const r = spawnSync('yt-dlp', ['--ignore-config', '--no-warnings', ...args], { encoding: 'utf8', maxBuffer: 64 << 20 });
   if (r.error?.code === 'ENOENT') die('yt-dlp not found. Install: pipx install yt-dlp (or brew, winget).', 3);
+  if (/confirm you(.| a)re not a bot/.test(r.stderr || '')) die('YouTube refuses this machine (bot check, common on cloud servers). Run it on your own computer, or use web sources.', 4);
   if (r.error || r.status !== 0) die(`yt-dlp failed: ${(r.stderr || String(r.error)).trim().split('\n').pop()}`);
   return r.stdout;
 }

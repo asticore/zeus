@@ -43,4 +43,7 @@ grep -qx 'ytsearch1:prompt caching' args.txt || fail "search arguments"
 
 printf '#!/bin/sh\necho "ERROR: Video unavailable" >&2\nexit 1\n' > bin/yt-dlp
 PATH="$T/bin:$PATH" node "$Y" dQw4w9WgXcQ 2>&1 | grep -q 'yt-dlp failed: ERROR: Video unavailable' || fail "yt-dlp error"
+printf '#!/bin/sh\necho "ERROR: Sign in to confirm you are not a bot." >&2\nexit 1\n' > bin/yt-dlp
+PATH="$T/bin:$PATH" node "$Y" dQw4w9WgXcQ 2>/dev/null
+[ $? -eq 4 ] || fail "bot check exit code"
 echo "youtube test ok"
