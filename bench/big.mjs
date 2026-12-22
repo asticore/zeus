@@ -11,7 +11,7 @@
 // - Zeus runs from a copy without bench/, so it cannot read the checks.
 // - All Bash commands are allowed, because a refused command costs a turn and hides the real difference.
 //   Run it in a container or on a machine you can throw away.
-// - A run that hits a usage limit or API error is reported and left out of the results.
+// - A run that hits a usage limit or API error is reported, left out of the results, and stops the queue.
 
 import { execSync, spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,8 +38,8 @@ function report(rows) {
       const m = (f) => Math.round(mean(rs.map(f))).toLocaleString('en-US');
       const cost = mean(rs.map((r) => r.cost_usd));
       if (arm === 'base') base = cost;
-      const d = base ? (cost / base - 1) * 100 : 0;
-      out.push(`| ${task} | ${arm} | ${rs.map((r) => `${r.passed}/${r.total}`).join(', ')} | ${rs.map((r) => r.cost_usd.toFixed(3)).join(', ')} | ${cost.toFixed(3)} | ${arm === 'base' ? '' : `${d >= 0 ? '+' : ''}${d.toFixed(1)}%`} | ${m((r) => r.input + r.cache_write + r.cache_read + r.output)} | ${m((r) => r.output)} | ${m((r) => r.cache_write)} | ${m((r) => r.turns)} |`);
+      const d = base ? (cost / base - 1) * 100 : NaN;
+      out.push(`| ${task} | ${arm} | ${rs.map((r) => `${r.passed}/${r.total}`).join(', ')} | ${rs.map((r) => r.cost_usd.toFixed(3)).join(', ')} | ${cost.toFixed(3)} | ${arm === 'base' || !base ? '' : `${d >= 0 ? '+' : ''}${d.toFixed(1)}%`} | ${m((r) => r.input + r.cache_write + r.cache_read + r.output)} | ${m((r) => r.output)} | ${m((r) => r.cache_write)} | ${m((r) => r.turns)} |`);
     }
   }
   return out.join('\n');
@@ -147,7 +147,7 @@ writeFileSync(join(ZEUS, rel), '', { flag: 'a' });
 await Promise.all(Array.from({ length: jobs }, async () => {
   for (let job; (job = queue.shift());) {
     const row = await runOne(...job);
-    if (!row) continue;
+    if (!row) { queue.length = 0; continue; } // likely a usage limit: do not burn through the queue
     rows.push(row);
     appendFileSync(join(ZEUS, rel), JSON.stringify(row) + '\n');
     console.error(`${row.task} ${row.arm} #${row.run} ${row.passed}/${row.total} $${row.cost_usd.toFixed(3)} turns=${row.turns} ${row.seconds}s ${row.failed.join('; ')}`);
