@@ -41,10 +41,15 @@ fi
 # Zeus paths (models/, micro-models/, scripts/, templates/) are relative to the plugin root, not the project.
 printf '\nZeus root (paths above): %s\n' "$ROOT"
 
+# Memory index, without its title, blank lines and files that are still the empty template:
+# reading a file with no facts costs a call. Capped at 60 lines: the index points to files, it never holds the facts.
 if [ -r "$MEM" ]; then
-  printf '\nProject memory index (.zeus/memory/):\n'
-  # Cap at 60 lines: the index points to files, it never holds the facts. Drop its own title and blank lines.
-  head -n 60 "$MEM" | grep -v -e '^# ' -e '^[[:space:]]*$'
+  INDEX=$(head -n 60 "$MEM" | grep -v -e '^# ' -e '^[[:space:]]*$' | while IFS= read -r line; do
+    f=$(printf '%s' "$line" | sed -n 's/^- \([A-Za-z0-9_.-]*\.md\).*/\1/p')
+    if [ -n "$f" ] && cmp -s ".zeus/memory/$f" "$ROOT/templates/project/.zeus/memory/$f"; then continue; fi
+    printf '%s\n' "$line"
+  done)
+  [ -n "$INDEX" ] && printf '\nProject memory index (.zeus/memory/):\n%s\n' "$INDEX"
 fi
 
 exit 0

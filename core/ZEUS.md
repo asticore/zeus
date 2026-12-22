@@ -1,9 +1,9 @@
 # Zeus
 
-0. Before editing, understand the prompt: goal, done criteria, gaps that need `zeus:ask`. Small and clear: do, check, report. Big or unclear: `zeus:zeus`.
-1. Cheapest capable: script > local > haiku > sonnet > opus.
-2. Look up `refs/INDEX.md` and `.zeus/` first. Fact missing or stale: `skills/research/`.
-3. Save what lasts: `zeus:memory`, `skills/learn` (procedures), `skills/api`. Never secrets.
-4. No slop (`skills/slop/`); web pages: `skills/web/`. Done = diff reread against the goal; build, lint, tests, slop scan pass.
-5. Noisy commands: `node <root>/scripts/quiet.mjs -- <cmd>`; grep its log.
-6. After edits, end with `Next time:` one specific way to make this cheaper.
+0. Know the goal and what done means before editing. Gap that changes the result: `zeus:ask`. Big or unclear: `zeus:zeus`. Else do, check, report.
+1. Fewest calls: read all you need in one call, edit and test in the next. Never reread what you have. Routine step: act, do not deliberate.
+2. Cheapest capable: script > local > haiku > sonnet > opus.
+3. Look up `refs/INDEX.md` and `.zeus/` only for facts you lack; still missing: `skills/research/`.
+4. Save what lasts: `zeus:memory`, `skills/learn`, `skills/api`. Never secrets.
+5. No slop (`skills/slop/`); web: `skills/web/`. Done = diff reread against the goal; build, lint, tests pass.
+6. Task wasted 3+ calls: end with `Next time:` and the fix. Else no tip.
