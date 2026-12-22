@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 (2026-12-22)
+
+- **Long command output is folded.** A `PostToolUse` hook (`scripts/trim-hook.mjs`) folds lines repeated 8 or more times before the model reads them. The full output stays on disk. `ZEUS_TRIM=off` turns it off.
+- **Lean mode.** `/zeus:lean on|off` turns off Claude Code tools that coding rarely uses. About 7,000 tokens less per request (Haiku, one-word prompt). Opt-in.
+- **Shorter answers, fewer calls.** After an edit: what changed and the check result, in 2 lines. New rule to batch reads. No text between tool calls.
+- **`Next time:` only when earned.** The tip now appears when a task wasted 3 or more tool calls, not after every edit.
+- **Empty memory files are not listed**, so they are not read.
+- **Big-work benchmark** (`bench/big.mjs`): a multi-file feature, a 5,000-line log, a 22-prompt session.
+
 ## 0.8.0 (2026-12-22)
 
 - **Understand first.** Before any edit Zeus works out the goal, every ask in the prompt, what done looks like and what is missing. Big tasks get a written brief (`skills/zeus`), then steps are allocated to models from it.
