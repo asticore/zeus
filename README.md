@@ -12,7 +12,7 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 | Checks in with you | Asks "Check in with you, or run to the end?" before each task's first edit. Check in shows plain steps and waits for your go (`/zeus:checkin`). |
 | Researches | Web, docs and YouTube transcripts, with sources and dates, saved for next time (`/zeus:research`, `scripts/youtube.mjs`). |
 | Gets cheaper with use | A task that wasted calls ends with `Next time:` and one specific way to spend less. |
-| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. Repeated log lines folded by a hook. Opt-in lean mode (`/zeus:lean`). Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
+| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. A hook shortens logs, test output and big JSON. Opt-in lean mode (`/zeus:lean`). Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
 | Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
 | No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
 | Web done right | Pages are built and checked against Google's guidance: Core Web Vitals, Search Essentials, WCAG 2.2 (`skills/web/`, `scripts/web-check.mjs`). |

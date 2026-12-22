@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (2026-12-22)
+
+- **Test output:** passing tests are counted, not listed. Failures and summaries stay. A 120-test `node --test` run goes from 10,464 characters to 158.
+- **Big JSON lists:** the first 3 and last 1 items of any list over 20.
+- **Data files read with `Read`** (`.log`, `.json`, `.jsonl`, `.csv`, `.tsv`, `.out`) are shortened too. Source code and ranged reads are never changed.
+
 ## 0.9.0 (2026-12-22)
 
 - **Long command output is folded.** A `PostToolUse` hook (`scripts/trim-hook.mjs`) folds lines repeated 8 or more times before the model reads them. The full output stays on disk. `ZEUS_TRIM=off` turns it off.
