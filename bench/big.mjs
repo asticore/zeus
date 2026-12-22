@@ -1,5 +1,5 @@
 // Zeus benchmark for big work: large tasks and a 22-prompt session (bench/big-tasks.json).
-// Arms: base (plain Claude Code), zeus (this repo), and any other plugin, for example caveman.
+// Arms: base (plain Claude Code), zeus (this repo at HEAD), zeus+lean (with scripts/lean.mjs on), and any other plugin, for example caveman.
 // Each run drives one live `claude` process per arm, sending the next prompt when the last one is answered.
 // A hidden check then scores the finished folder. Cost covers the main model and every micro model.
 //
@@ -66,13 +66,15 @@ if (logs) mkdirSync(logs, { recursive: true });
 const plugin = mkdtempSync(join(tmpdir(), 'zeus-plugin-'));
 execSync(`git -C "${ZEUS}" archive HEAD -- . ":!bench" ":!.zeus" | tar -x -C "${plugin}"`);
 plugins.zeus = plugin;
+plugins['zeus+lean'] = plugin;
 
 function prepare(task, arm) {
   const dir = mkdtempSync(join(tmpdir(), 'shop-'));
   cpSync(join(BENCH, task.fixture), dir, { recursive: true });
   if (task.setup) execSync(`node "${join(BENCH, task.setup)}" "${join(dir, 'app.log')}"`);
   const sh = (c) => execSync(c, { cwd: dir, stdio: 'ignore' });
-  if (arm === 'zeus') sh(`sh "${join(plugin, 'scripts/zeus-init.sh')}" .`);
+  if (arm.startsWith('zeus')) sh(`sh "${join(plugin, 'scripts/zeus-init.sh')}" .`);
+  if (arm === 'zeus+lean') sh(`node "${join(plugin, 'scripts/lean.mjs')}" on --project`);
   sh(`git init -q && git add -A && ${GIT} commit -qm init`);
   return dir;
 }

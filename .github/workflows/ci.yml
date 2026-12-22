@@ -53,6 +53,8 @@ jobs:
         run: sh tests/quiet-test.sh
       - name: Trim hook test
         run: sh tests/trim-test.sh
+      - name: Lean mode test
+        run: sh tests/lean-test.sh
       - name: YouTube reader test
         run: sh tests/youtube-test.sh
       - name: Init script test
