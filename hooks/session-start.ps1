@@ -50,11 +50,20 @@ Write-Output ''
 Write-Output "Zeus root (paths above): $root"
 
 $mem = '.zeus/memory/MEMORY.md'
+# Memory index, without its title, blank lines and files that are still the empty template. Capped at 60 lines.
 if (Test-Path $mem) {
-  Write-Output ''
-  Write-Output 'Project memory index (.zeus/memory/):'
-  # Cap at 60 lines: the index points to files, it never holds the facts. Drop its own title and blank lines.
-  Get-Content $mem -TotalCount 60 | Where-Object { $_ -notmatch '^# ' -and $_.Trim() -ne '' } | Write-Output
+  $index = Get-Content $mem -TotalCount 60 | Where-Object { $_ -notmatch '^# ' -and $_.Trim() -ne '' } | Where-Object {
+    if ($_ -match '^- ([A-Za-z0-9_.-]*\.md)') {
+      $have = Get-Content -Raw ".zeus/memory/$($Matches[1])"
+      $blank = Get-Content -Raw (Join-Path $root "templates/project/.zeus/memory/$($Matches[1])")
+      -not ($have -and $have -eq $blank)
+    } else { $true }
+  }
+  if ($index) {
+    Write-Output ''
+    Write-Output 'Project memory index (.zeus/memory/):'
+    $index | Write-Output
+  }
 }
 
 exit 0

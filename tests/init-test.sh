@@ -24,7 +24,11 @@ done
 # Hook prints core rules and the memory index from inside the project.
 OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"
 echo "$OUT" | grep -q '^# Zeus' || fail "hook: core rules"
-echo "$OUT" | grep -q 'Project memory index' || fail "hook: memory index"
+echo "$OUT" | grep -q 'Project memory index' && fail "hook: index lists empty memory files"
+echo '- 2026-01-01 use tabs. (Ann)' >> "$T/.zeus/memory/preferences.md"
+OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh")"
+echo "$OUT" | grep -q '^- preferences.md' || fail "hook: memory index"
+echo "$OUT" | grep -q '^- gotchas.md' && fail "hook: index lists an empty memory file"
 echo "$OUT" | grep -q '^- Level full: ' || fail "hook: default bolt level"
 [ "$(cd "$T" && ZEUS_BOLT=off CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -c 'Voice: bolt')" -eq 0 ] || fail "hook: bolt off"
 (cd "$T" && printf 'ultra\n' > .zeus/bolt && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -q '^- Level ultra: ') || fail "hook: project bolt level"

@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "freeShippingCents": 5000,
+  "flatShippingCents": 599,
+  "taxPercent": 8,
+  "pageSize": 10,
+  "maxPageSize": 50
+}

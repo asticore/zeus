@@ -146,6 +146,27 @@ The v0.5 plugin adds the slop rules, web guidance and the architect, coder and c
 
 Coder on Haiku passed every spec'd step, including the case where it must stop and say `blocked` instead of inventing a missing helper. That is the basis for "think high, type low": an Opus spec costs about $0.06, and Haiku builds each step for about $0.002.
 
+## 2026-12-22, big work, Sonnet, against plain Claude Code and caveman
+
+`node bench/big.mjs` (tasks in `bench/big-tasks.json`, hidden checks in `bench/checks/`). 3 runs per cell, 2 for two caveman and lean cells. Every run passed every check. Mean cost in USD, change against plain Claude Code.
+
+| task | plain | caveman 5.1.0 plugin | Zeus 0.9.0 | Zeus 0.9.0 + lean |
+|------|-------|----------------------|------------|-------------------|
+| multi-file feature | 0.182 | 0.171 (-6%) | 0.162 (-11%) | 0.160 (-12%) |
+| 5,000-line log triage | 0.163 | 0.169 (+4%) | 0.119 (-27%) | 0.121 (-26%) |
+| 22-prompt session | 0.559 | 0.520 (-7%) | 0.513 (-8%) | 0.490 (-12%) |
+
+Zeus 0.8.0 on the same tasks (`2026-12-22-big-sonnet-v080-*.jsonl`, an earlier batch) cost 0.175, 0.149 and 0.547, against caveman's 0.182, 0.191 and 0.519.
+
+Limits:
+
+- The session gap between Zeus and caveman (1%) is inside run-to-run noise. The log gap is not.
+- Zeus still writes about 5% more output than caveman in the session (17,400 tokens against 16,500).
+- caveman here is its Claude Code plugin (the voice). Its separate proxy, which shrinks what the model reads, was not tested.
+- Lean mode is a Claude Code setting and would lower caveman's cost too.
+- Headless runs have no question tool, so the check-in question costs nothing here. In a live session it adds a turn per task.
+- Opus was not run. Raw rows: `bench/results/2026-12-22-big-sonnet-v090.jsonl`.
+
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).

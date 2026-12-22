@@ -31,6 +31,7 @@ Zeus - pick a command or type a prompt
 /zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
 /zeus:checkin [ask|on|off] check with you before edits (default: ask each task)
 /zeus:bolt [lite|full|ultra|off] terse voice (on by default)
+/zeus:lean [on|off]      turn off unused Claude Code tools (about 7,000 tokens per request)
 
 Try:
   /zeus:plan add password reset by email
@@ -56,7 +57,7 @@ No file changes until step 5 has passed.
    After each step, run its check and reread its diff against the brief. Fix it before the next step.
 7. **Verify.** Run `zeus:verify` against the brief. It includes the slop scan, and security, UI and web checks when touched.
 8. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
-9. **Report.** Result first, then evidence per "done when" line, then `Next time:` with one tip.
+9. **Report.** Result first, then evidence per "done when" line, then a `Next time:` tip if one is due.
 
 ## Brief
 
@@ -70,12 +71,12 @@ Missing: <fact to research or question to ask, or "nothing">
 
 ## Next time tip
 
-Name what cost the most in this task and the one change that avoids it. Examples:
+Only when the task wasted 3 or more tool calls: name what cost them and the one change that avoids it. Otherwise no tip. Examples:
 
 - "Next time: name the file (`src/cart.js`) in the prompt. Finding it took 6 of 9 tool calls."
 - "Next time: run `/zeus:learn release`. These 5 steps ran twice this week."
 
-If Zeus itself caused the waste, also log it with `/zeus:improve log`. Never a generic tip. Nothing to improve: `Next time: same prompt, nothing wasted.`
+If Zeus itself caused the waste, also log it with `/zeus:improve log`. Never a generic tip.
 
 ## Plan format
 

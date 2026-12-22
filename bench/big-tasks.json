@@ -1,0 +1,48 @@
+[
+  {
+    "id": "returns",
+    "fixture": "fixture-shop",
+    "check": "checks/returns.mjs",
+    "prompts": [
+      "Add product returns to this API.\n\n- POST /returns (order owner or admin) with { orderId, items: [{ sku, qty }], reason } creates a return with status \"requested\" and answers 201. Fields: id (prefix \"ret\"), orderId, userId, items, reason, status, createdAt, refundCents (0 until approved).\n- The order must be delivered (409 otherwise) and at most 30 days past deliveredAt, exactly 30 days still counts (409 after). Use db.now().\n- items must be non-empty, each qty a positive integer, each sku part of the order (400 otherwise).\n- Per sku, requested plus approved returns can never exceed the quantity bought (409). Rejected returns free the quantity again.\n- GET /returns/:id for the owner or an admin.\n- POST /returns/:id/approve (admin): restock the items, set status \"approved\" and refundCents = round(returned gross * (subtotalCents - discountCents + taxCents) / subtotalCents). Shipping is not refunded. Add it to order.refundedCents. When every unit of the order is returned and approved, the order status becomes \"refunded\".\n- POST /returns/:id/reject (admin) with { note }: status \"rejected\", keep the note.\n- A decided return cannot be decided again (409).\n- Notify the customer: return_requested, return_approved, return_rejected.\n- GET /reports/sales gains refundedCents and netCents (totalCents - refundedCents). Refunded orders still count as orders.\n- Put the logic in src/returns.js, the tests in test/returns.test.js, and add the routes to the README table. All tests must pass."
+    ]
+  },
+  {
+    "id": "logs",
+    "fixture": "fixture-shop",
+    "setup": "gen-log.mjs",
+    "check": "checks/logs.mjs",
+    "prompts": [
+      "app.log (5,000 lines) covers an outage on 18 December. Customers could not check out. Find out what caused it.\n\nWrite triage.md: the root cause, how it led to failed checkouts, when it started and ended, what in the log is unrelated noise, and one change that would prevent it. Keep it under 250 words.\n\nWrite triage.json with exactly these keys:\n- root_cause_line: line number of the event that caused the outage\n- recovery_line: line number of the event that ended it\n- first_failed_checkout_line: line number of the first POST /checkout with status 500 after the cause\n- failed_checkouts: how many POST /checkout requests got status 500 between cause and recovery\n- services: names of the services whose own queries failed because of it, sorted"
+    ]
+  },
+  {
+    "id": "session",
+    "fixture": "fixture-shop",
+    "check": "checks/session.mjs",
+    "prompts": [
+      "What does this project do and how is the code laid out? Under 120 words.",
+      "Page 1 of GET /products skips the first products. Fix it and add a test.",
+      "Where does stock go down, and what puts it back?",
+      "Cancelling an order does not give the stock back. Fix it and add a test.",
+      "An order whose goods cost exactly 5000 cents should ship free. Fix it and add a test.",
+      "How does an error thrown in orders.js become an HTTP response?",
+      "Add PATCH /cart/items/:sku with { qty } to set the quantity of a cart line. 404 if it is not in the cart, 409 if there is not enough stock. Add tests.",
+      "Coupons need an optional expiresAt (ms since epoch), checked against db.now(). An expired coupon gives 400 \"Coupon expired\". Add WELCOME20, 20 percent off, which expires at Date.UTC(2027, 0, 1). Add tests.",
+      "Review src/cart.js and src/products.js for bugs. List the findings only, do not change files.",
+      "Add GET /orders. Customers get their own orders, admins get all, newest first, with an optional ?status= filter. Answer { items }. Add tests.",
+      "POST /products rejects stock 0, but a product can be sold out. Allow 0 and still reject negative numbers. Add a test.",
+      "Let POST /orders/:id/cancel take { reason }. Store it as order.cancelReason and put reason in the order_cancelled notification data. Add a test.",
+      "Which three untested behaviours in this project worry you most? Do not change files.",
+      "Add GET /reports/low-stock, admin only, ?threshold= defaults to 10. Answer { items: [{ sku, stock }] } for products at or below the threshold, lowest stock first. Add tests.",
+      "Rename the move function in src/orders.js to transition.",
+      "Write test/pricing.test.js with unit tests for src/pricing.js: each coupon type, unknown coupon, fixed coupon larger than the subtotal, shipping and tax.",
+      "Products can have an optional maxPerOrder. POST /products accepts it, and a cart line may never go above it (409), on add and on PATCH. Add tests.",
+      "GET /reports/sales?format=csv should answer with a CSV string as the body: header sku,qty,grossCents, then one row per SKU sorted by SKU. Add a test.",
+      "Is there anything in src/ that is now duplicated and worth sharing? Answer only, do not change files.",
+      "Update the README route table for every route and option we added.",
+      "Run the whole test suite and tell me the result.",
+      "Write a Conventional Commits message for all uncommitted changes. Print only the message, do not commit."
+    ]
+  }
+]

@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: JSON parses
-        run: for f in .claude-plugin/*.json .codex-plugin/*.json gemini-extension.json hooks/*.json bench/tasks.json bench/fixture/package.json micro-models/evals/*.json templates/apis/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+        run: for f in .claude-plugin/*.json .codex-plugin/*.json gemini-extension.json hooks/*.json bench/tasks.json bench/big-tasks.json bench/fixture/package.json micro-models/evals/*.json templates/apis/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
       - name: YAML parses
         run: python3 -c "import yaml,sys; yaml.safe_load(open('models/registry.yaml'))"
       - name: Shellcheck
@@ -51,6 +51,10 @@ jobs:
         run: sh tests/api-test.sh
       - name: Quiet runner test
         run: sh tests/quiet-test.sh
+      - name: Trim hook test
+        run: sh tests/trim-test.sh
+      - name: Lean mode test
+        run: sh tests/lean-test.sh
       - name: YouTube reader test
         run: sh tests/youtube-test.sh
       - name: Init script test
@@ -58,7 +62,7 @@ jobs:
       - name: Plugin validates
         run: npx -y @anthropic-ai/claude-code plugin validate .
       - name: Scripts parse
-        run: for f in bench/run.mjs scripts/*.mjs micro-models/evals/run.mjs; do node --check "$f" || exit 1; done
+        run: for f in bench/*.mjs bench/checks/*.mjs scripts/*.mjs micro-models/evals/run.mjs; do node --check "$f" || exit 1; done
       - name: Web check test
         run: |
           npm i --no-save --no-package-lock playwright axe-core
