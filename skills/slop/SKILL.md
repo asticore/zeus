@@ -9,7 +9,7 @@ disable-model-invocation: true
 # No slop
 
 Slop is output that looks finished but adds noise, hides failure or reads as machine-made.
-Zeus rule 5 sends every non-trivial change through this check.
+Core rule 4 sends every non-trivial change through this check.
 
 ## Steps
 

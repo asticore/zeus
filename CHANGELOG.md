@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 (2026-12-22)
+
+- **Understand first.** Before any edit Zeus works out the goal, every ask in the prompt, what done looks like and what is missing. Big tasks get a written brief (`skills/zeus`), then steps are allocated to models from it.
+- **Check-in.** Before the first edit of each task Zeus asks "Check in with you, or run to the end?". Check in shows at most 7 plain steps and waits for go. `/zeus:checkin ask|on|off` changes it (`core/CHECKIN.md`, printed by the hook). Without a question tool, such as `claude -p`, Zeus runs on.
+- **Research.** `/zeus:research` answers from the web, docs and YouTube with sources and dates, and saves the answer in `.zeus/refs/`. `scripts/youtube.mjs` searches videos and greps transcripts (needs `yt-dlp`). `scout` can now search and open web pages.
+- **Checks its own work.** Each step's diff is reread against the brief before the next step, `coder` rereads its own diff, and `zeus:verify` ends with evidence for every ask.
+- **`Next time:` tip.** Every task that changed files ends with one specific way to make it cheaper.
+- Core rules shortened to make room: overhead is about +1,000 tokens per request (was +987).
+
 ## 0.7.0 (2026-12-21)
 
 - **Fixed overhead under 1,000 tokens.** Zeus now adds +987 tokens per request (was +1,203). The 3-run Sonnet and Opus benchmark showed this fixed cost decides the total on small tasks.

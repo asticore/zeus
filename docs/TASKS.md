@@ -82,6 +82,16 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Test the Codex and Gemini manifests on those tools
 - [ ] Non-code flows: docs, research, design
 
+## v0.8 Understand, check in, research (done)
+
+- [x] Brief before edits: goal, every ask, done when, missing (`skills/zeus`, core rule 0)
+- [x] Check-in question before each task's first edit, `/zeus:checkin ask|on|off`; tested in live sessions on Sonnet and Haiku
+- [x] `/zeus:research` and `scripts/youtube.mjs`; `scout` reads the web (evals 7/7)
+- [x] Self-check: diff reread per step, `zeus:verify` ends with evidence per ask
+- [x] `Next time:` efficiency tip
+- [ ] Run `scripts/youtube.mjs` against live YouTube (tested with a stand-in `yt-dlp` only)
+- [ ] Re-run the 3-run Sonnet benchmark on v0.8.0
+
 ## 1.0
 
 - [ ] Fresh-user install test passes with no help

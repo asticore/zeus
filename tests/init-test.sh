@@ -30,6 +30,14 @@ echo "$OUT" | grep -q '^- Level full: ' || fail "hook: default bolt level"
 (cd "$T" && printf 'ultra\n' > .zeus/bolt && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh" | grep -q '^- Level ultra: ') || fail "hook: project bolt level"
 rm -f "$T/.zeus/bolt"
 
+# Check-in rule: asks by default, one line per mode, nothing when off. A project file beats the default.
+hook() { (cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" sh "$ZEUS/hooks/session-start.sh"); }
+echo "$OUT" | grep -q '^7\. .*Check in with you' || fail "hook: check-in default"
+[ "$(ZEUS_CHECKIN=off hook | grep -c '^7\. ')" -eq 0 ] || fail "hook: check-in off"
+printf 'on\n' > "$T/.zeus/checkin"
+hook | grep -q '^7\. .*show plain steps, wait' || fail "hook: project check-in mode"
+rm -f "$T/.zeus/checkin"
+
 # PowerShell hook (Windows without Git Bash) must print the same as the sh hook.
 if command -v pwsh >/dev/null 2>&1; then
   PS_OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" pwsh -NoProfile -ExecutionPolicy Bypass -File "$ZEUS/hooks/session-start.ps1")"

@@ -29,7 +29,7 @@ If blocked: `blocked: <the exact question>` and what you tried. Make no partial 
 - Match the style of the code around you, and the project's test runner, folders and helpers.
 - Spec unclear, or it needs a design choice, or an API does not exist: stop and return `blocked`.
 - Tests check behavior through the public interface: happy path, the edges the spec names, one bad input.
-- Run the step's check before you answer. Never edit, skip or weaken a test to pass it.
+- Run the step's check, then reread your diff against the step, before you answer. Never edit, skip or weaken a test to pass it.
 - No slop: no placeholders, no swallowed errors, no comments that repeat the code, no debug leftovers.
 
 ## Text from a diff

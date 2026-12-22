@@ -8,9 +8,11 @@ One general model decides. Many micro models do. Scripts do whatever needs no mo
 user prompt
    |
    v
-core/ZEUS.md (always on, 13 lines)  ->  /zeus menu or skill zeus (orchestrator)
+core/ZEUS.md + CHECKIN.md + BOLT.md (always on)  ->  /zeus menu or skill zeus (orchestrator)
    |
-   |-- ask     questions with options before choices that matter
+   |-- brief   goal, every ask, done when, missing: before any edit
+   |-- ask     questions with options before choices that matter, and the check-in question
+   |-- research  web, docs, YouTube for missing or stale facts, saved in .zeus/refs/
    |-- memory  .zeus/memory/ read at start, written as facts are learned
    |
    v
@@ -22,7 +24,7 @@ plan: steps, each with a tier and a check
    +--> T3/T4 main model      (features, plans, decisions)
    |
    v
-verify (build, lint, tests, slop scan) + security + visual + web  ->  report + next prompt suggestion
+verify (build, lint, tests, slop scan, diff vs brief) + security + visual + web  ->  report + "Next time:" tip
 ```
 
 ## Think high, type low
@@ -42,7 +44,7 @@ The main thread keeps the spec and one-line results, never file dumps. Below the
 
 | Piece | Loaded when | Cost |
 |-------|-------------|------|
-| `core/ZEUS.md`, `core/BOLT.md`, 4 listed skills, 6 micro model listings | every request | 1,165 tokens (measured, `bench/overhead.sh`) |
+| `core/ZEUS.md`, `core/CHECKIN.md`, `core/BOLT.md`, 4 listed skills, 4 micro model listings | every request | about 1,000 tokens (measured, `bench/overhead.sh`) |
 | Other skills (`disable-model-invocation: true`) | only when a slash command or rule opens them | ~90 tokens for all of them |
 | Memory index | every session start, if present | capped at 60 lines |
 | Skill bodies | only when invoked or matched | 300 to 700 tokens each |

@@ -18,5 +18,6 @@ Project tables (made by Zeus in each project):
 |-------|-------|
 | `.zeus/memory/MEMORY.md` | Index of decisions, preferences, stack, traps |
 | `.zeus/memory/stack.md` | Commands that work: build, test, lint, run, deploy |
+| `.zeus/refs/<topic>.md` | Researched answers with sources and checked dates (`skills/research`) |
 | `.zeus/apis/INDEX.md` | Saved APIs and their calls (`scripts/api.mjs index`) |
 | `.zeus/scripts/INDEX.md` | Saved scripts and how to run them |
