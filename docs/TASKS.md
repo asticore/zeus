@@ -33,6 +33,7 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Rule 0 "scale to the task", stricter memory writes, short reports
 - [x] Add large tasks to the bench (multi-file feature, log triage)
 - [ ] Big-work bench on Opus
+- [x] Shorten test output, big JSON and data-file reads (0.10.0)
 - [ ] Bench caveman's proxy and headroom (both shrink what the model reads)
 - [ ] Lower session output below caveman's
 - [x] Bench with Sonnet and Opus as the main model (1 run each: Sonnet -16.7%, Opus +13%)

@@ -167,6 +167,18 @@ Limits:
 - Headless runs have no question tool, so the check-in question costs nothing here. In a live session it adds a turn per task.
 - Opus was not run. Raw rows: `bench/results/2026-12-22-big-sonnet-v090.jsonl`.
 
+## 2026-12-22, 0.10.0 output shortening, replayed offline
+
+The hook's `shrink` run over the tool output recorded in the big-work runs above (plain and caveman arms), in characters.
+
+| task | recorded | shortened | change |
+|------|----------|-----------|--------|
+| log triage | 547,635 | 432,142 | -21% |
+| feature | 218,380 | 218,380 | 0% |
+| session | 381,115 | 381,115 | 0% |
+
+The feature and session tasks read source code, which Zeus does not shorten, and their commands already cut test output with `tail`. No new paid benchmark was run. A live check on Haiku confirmed Claude Code accepts the shortened `Read` and `Bash` output.
+
 ## Next measurements
 
 1. Add 2 large tasks (multi-file feature, log triage over a 5,000-line log).
