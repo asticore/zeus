@@ -1,10 +1,17 @@
 # Changelog
 
-## 0.11.0 (2026-12-23)
+## 0.12.0 (2026-12-23)
 
 - **Crews.** `models/crews.md` lists 13 kinds of task with the agents, skill files, order and checks for each. `/zeus:crew` shows it, or runs a task with it.
 - **Specialists.** When no agent fits a step, Zeus writes one for the project in `.zeus/agents/` and reuses it. It costs no tokens until it runs.
 - The always-on rules did not change. Idea from [ruflo](https://github.com/ruvnet/ruflo).
+
+## 0.11.0 (2026-12-23)
+
+- **Next tasks.** Every finished task ends with `Next:` and 1 to 3 numbered prompts based on what Zeus saw. Reply with a number to run one. Plain questions get none.
+- **Schedules.** When the work will come round again, Zeus adds a `Schedule:` line with a ready `/schedule` command. It never creates one unasked.
+- **`/zeus:next`** lists what to do next from git, the task file and memory. `/zeus:next schedule` helps pick where a schedule runs. `/zeus:next off` turns the suggestions off.
+- Costs about 100 tokens per request (`bench/overhead.sh`: +1,124, or +1,021 with it off).
 
 ## 0.10.0 (2026-12-22)
 

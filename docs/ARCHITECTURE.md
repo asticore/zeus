@@ -8,7 +8,7 @@ One general model decides. Many micro models do. Scripts do whatever needs no mo
 user prompt
    |
    v
-core/ZEUS.md + CHECKIN.md + BOLT.md (always on)  ->  /zeus menu or skill zeus (orchestrator)
+core/ZEUS.md + CHECKIN.md + NEXT.md + BOLT.md (always on)  ->  /zeus menu or skill zeus (orchestrator)
    |
    |-- brief   goal, every ask, done when, missing: before any edit
    |-- ask     questions with options before choices that matter, and the check-in question
@@ -44,7 +44,7 @@ The main thread keeps the spec and one-line results, never file dumps. Below the
 
 | Piece | Loaded when | Cost |
 |-------|-------------|------|
-| `core/ZEUS.md`, `core/CHECKIN.md`, `core/BOLT.md`, 4 listed skills, 4 micro model listings | every request | about 1,000 tokens (measured, `bench/overhead.sh`) |
+| `core/ZEUS.md`, `core/CHECKIN.md`, `core/NEXT.md`, `core/BOLT.md`, 4 listed skills, 4 micro model listings | every request | about 1,100 tokens (measured, `bench/overhead.sh`) |
 | Other skills (`disable-model-invocation: true`) | only when a slash command or rule opens them | ~90 tokens for all of them |
 | Memory index | every session start, if present | capped at 60 lines |
 | Skill bodies | only when invoked or matched | 300 to 700 tokens each |

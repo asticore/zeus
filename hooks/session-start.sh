@@ -1,6 +1,6 @@
 #!/bin/sh
 # Zeus SessionStart hook.
-# Prints core/ZEUS.md (always-on rules), the check-in rule, the bolt voice rules for the chosen level,
+# Prints core/ZEUS.md (always-on rules), the check-in and next-task rules, the bolt voice rules for the chosen level,
 # the plugin root, then the project's memory index if the project has one.
 # Pure POSIX sh, no dependencies, exits 0 on any failure so it never blocks a session.
 
@@ -8,6 +8,7 @@ ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 CORE="$ROOT/core/ZEUS.md"
 BOLT="$ROOT/core/BOLT.md"
 CHECKIN="$ROOT/core/CHECKIN.md"
+NEXT="$ROOT/core/NEXT.md"
 MEM=".zeus/memory/MEMORY.md"
 
 # setting <env value> <file name>: the env value, then .zeus/<name> (project), then ~/.zeus/<name> (user).
@@ -25,6 +26,10 @@ setting() {
 MODE=$(setting "${ZEUS_CHECKIN:-}" checkin)
 case "$MODE" in ask|on|off) ;; *) MODE=ask ;; esac
 [ -r "$CHECKIN" ] && sed -n "s/^$MODE: /7. /p" "$CHECKIN"
+
+# Next-task suggestions: on (default) | off.
+MODE=$(setting "${ZEUS_NEXT:-}" next)
+[ "$MODE" != off ] && [ -r "$NEXT" ] && sed -n 's/^on: /8. /p' "$NEXT"
 
 # Voice level, default full.
 LEVEL=$(setting "${ZEUS_BOLT:-}" bolt)

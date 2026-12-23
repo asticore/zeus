@@ -35,7 +35,7 @@ jobs:
       - name: Crews name real agents and skills
         run: sh tests/crews-test.sh
       - name: Core rules stay small
-        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 900 && test "$(wc -c < core/BOLT.md)" -le 700 && test "$(wc -c < core/CHECKIN.md)" -le 300
+        run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 900 && test "$(wc -c < core/BOLT.md)" -le 700 && test "$(wc -c < core/CHECKIN.md)" -le 300 && test "$(wc -c < core/NEXT.md)" -le 300
       - name: Versions match
         run: |
           v=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")

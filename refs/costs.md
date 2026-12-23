@@ -7,6 +7,8 @@ instead of measuring again. Re-measure with `sh bench/overhead.sh` after a Claud
 |------|--------------------|--------|
 | Plain Claude Code, prompt "hi" | 21,767 | `bench/overhead.sh` |
 | Zeus plugin, total (v0.8.0, bolt voice and check-in on) | +1,000 | `bench/overhead.sh`, 2026-12-22 |
+| Zeus plugin, total (v0.11.0, next-task rule on) | +1,124 | `bench/overhead.sh`, 2026-12-23 |
+| Next-task rule (`core/NEXT.md` via the hook) | ~100 | v0.11.0 with and without it |
 | Bolt voice rules (`core/BOLT.md` via the hook) | ~190 | v0.6 with and without bolt |
 | SessionStart hook printing `core/ZEUS.md` | ~400 | removed-part test |
 | One listed subagent (name, description, tools) | ~70 | removed-part test |

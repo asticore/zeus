@@ -38,7 +38,7 @@ done
 
 # 3. Ignore visual output, command logs and personal settings.
 touch .gitignore
-for ignore in .zeus/visual/out/ .zeus/logs/ .zeus/bolt .zeus/checkin .zeus/lean.json; do
+for ignore in .zeus/visual/out/ .zeus/logs/ .zeus/bolt .zeus/checkin .zeus/next .zeus/lean.json; do
   grep -qx "$ignore" .gitignore || printf '%s\n' "$ignore" >> .gitignore
 done
 

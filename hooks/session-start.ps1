@@ -1,5 +1,5 @@
 # Zeus SessionStart hook for Windows without Git Bash (PowerShell 5.1 or 7+).
-# Same output as session-start.sh: core rules, the check-in rule, bolt voice rules for the chosen level, the plugin root,
+# Same output as session-start.sh: core rules, the check-in and next-task rules, bolt voice rules for the chosen level, the plugin root,
 # then the project's memory index.
 # Never fails the session: any error is swallowed and the script exits 0.
 
@@ -28,6 +28,14 @@ $checkin = Join-Path $root 'core/CHECKIN.md'
 if (Test-Path $checkin) {
   foreach ($line in Get-Content $checkin) {
     if ($line -match "^${mode}: (.*)$") { Write-Output "7. $($Matches[1])" }
+  }
+}
+
+# Next-task suggestions: on (default) | off.
+$next = Join-Path $root 'core/NEXT.md'
+if ((Get-Setting $env:ZEUS_NEXT 'next') -ne 'off' -and (Test-Path $next)) {
+  foreach ($line in Get-Content $next) {
+    if ($line -match '^on: (.*)$') { Write-Output "8. $($Matches[1])" }
   }
 }
 

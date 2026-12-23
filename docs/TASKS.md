@@ -97,7 +97,13 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Read a live transcript from a home computer: YouTube refuses transcripts to the cloud machine (bot check)
 - [ ] Re-run the 3-run Sonnet benchmark on v0.8.0
 
-## v0.11 Crews (done)
+## v0.11 Next tasks (done)
+
+- [x] `Next:` prompts after each finished task, `Schedule:` for work that recurs, `/zeus:next` (Sonnet 6/6, Haiku 5/6; questions stay clean)
+- [ ] Bring fixed overhead back under 1,000 tokens (+1,124 in v0.11.0)
+- [ ] Create a real schedule from a `Schedule:` line on a signed-in computer
+
+## v0.12 Crews (done)
 
 - [x] Overview of agents, skills and checks per kind of task (`models/crews.md`, `/zeus:crew`)
 - [x] Project specialists made on demand (`micro-models/SPECIALIST.md`)
