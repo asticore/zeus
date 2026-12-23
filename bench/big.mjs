@@ -5,6 +5,7 @@
 //
 // Usage: node bench/big.mjs [--model sonnet] [--runs 3] [--only session] [--tag v1] [--jobs 2] [--logs dir]
 //                           [--arms base,zeus] [--rival caveman=/path/to/plugin]
+//                           [--slash]  the zeus arms type `/zeus <prompt>` for every prompt
 //        node bench/big.mjs --report <results.jsonl>
 // It spends real tokens, far more than run.mjs. Rows are appended as they finish.
 // - One warm-up call per arm fills the shared prompt cache, so the first arm to run does not pay for both.
@@ -57,6 +58,7 @@ const only = opt('only', '');
 const tag = opt('tag', '');
 const jobs = Number(opt('jobs', '2'));
 const logs = opt('logs', '');
+const slash = args.includes('--slash');
 const arms = opt('arms', 'base,zeus').split(',');
 const plugins = {};
 if (opt('rival', '')) { const [name, dir] = opt('rival').split('='); plugins[name] = dir; arms.push(name); }
@@ -118,7 +120,7 @@ function drive(dir, arm, prompts, logFile) {
 async function runOne(task, arm, n) {
   const dir = prepare(task, arm);
   const t0 = Date.now();
-  const r = await drive(dir, arm, task.prompts, logs && join(logs, `${model}-${task.id}-${arm}-${n}.jsonl`));
+  const r = await drive(dir, arm, slash && arm.startsWith('zeus') ? task.prompts.map((p) => `/zeus ${p}`) : task.prompts, logs && join(logs, `${model}-${task.id}-${arm}-${n}.jsonl`));
   if (!r.last || r.last.is_error || r.steps.length !== task.prompts.length) {
     console.error(`${task.id} ${arm} #${n} ERROR, not recorded: ${(r.last && (r.last.result || r.last.subtype)) || 'no result'}`);
     return null;

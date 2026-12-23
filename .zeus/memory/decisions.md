@@ -20,3 +20,4 @@
 - 2026-12-23 Zeus is a skill overview that can run a task, not a platform. From ruflo: a crew table and on-demand specialists, both plain markdown. No router script, result logs or learning. (Matt)
 - 2026-12-23 `/zeus <anything>` is the one command. Typed, it runs on haiku (`model:` in the skill) and steps up through crews. When a model calls the skill, the session's model stays. (Matt)
 - 2026-12-23 Memory has short-term (`now.md`) and long-term files, for this project, another, or all (`~/.zeus/memory/`). A new project with no database is asked once. (Matt)
+- 2026-12-23 `/zeus` does clear work itself on Haiku, up to about 10 files; Sonnet only for unclear, risky or larger work. Haiku passed every hidden check at a tenth of the cost. (bench 0.14.0; Matt asked for faster and cheaper)

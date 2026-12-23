@@ -240,3 +240,34 @@ Limits:
 - Each run is a new session. In a long session Haiku must first read the conversation, so the saving is smaller.
 
 Raw rows: `bench/results/2026-12-23-sonnet-slash-v0130.jsonl`.
+
+## 2026-12-23, 0.14.0, `/zeus` made faster and cheaper
+
+Same method as the section above, plus `node bench/big.mjs --slash`, which types `/zeus` before every prompt. Plain runs on Sonnet, `/zeus` on Haiku.
+
+| task | plain runs | plain cost | plain s | `/zeus` runs | `/zeus` cost | `/zeus` s | `/zeus` checks |
+|------|-----------|-----------|---------|-------------|-------------|----------|----------------|
+| 5 small tasks, summed | 15 | $0.184 | 30.1 | 15 | $0.017 (-91%) | 37.9 (+26%) | 15/15 |
+| log triage | 3 | $0.159 | 27.3 | 2 | $0.010 (-94%) | 31.0 (+14%) | 6/6 each |
+| 5-file feature | 3 | $0.171 | 48.7 | 4 | $0.016 (-90%) | 61.2 (+26%) | 12/12 each |
+| 22-prompt session | 2 | $0.545 | 182 | 2 | $0.088 (-84%) | 191.5 (+5%) | 14/14 each |
+
+What was tried:
+
+| change | result |
+|--------|--------|
+| `effort: low` in the skill | kept: small tasks 42.9 s to 35.5 s |
+| "do it now" rule placed before the routing table | kept: fewer turns on the bug fix, otherwise a tie |
+| Haiku does clear multi-file work, no Sonnet agent | kept: $0.18 to $0.02, same checks |
+| "do not draft in your head, write the main file first" | kept: feature 75.7 s to 61.2 s |
+| `MAX_THINKING_TOKENS=0` | dropped: Haiku wrote as many tokens |
+
+Limits:
+
+- `/zeus` is still slower than plain. On the feature, Haiku spends 11 to 46 seconds thinking before its first edit, and no skill setting turned that off.
+- Few runs, and small gaps move between them. One set of small tasks summed to 34.0 s, the shipped one to 37.9 s.
+- Plain and `/zeus` runs were taken minutes apart, not always side by side, with up to 5 running at once.
+- The specs here are clear and have tests. Two unclear or risky prompts ("make checkout better", "add password login") were tried once each: both stopped to ask before editing.
+- One sentence, about the check-in question, was added after the runs. Five more runs with it gave the same results.
+
+Raw rows: `bench/results/2026-12-23-sonnet-slash-v0140.jsonl` and `bench/results/2026-12-23-big-sonnet-slash-v0140.jsonl`.

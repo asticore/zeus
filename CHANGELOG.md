@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0 (2026-12-23)
+
+- **Cheaper bigger work.** `/zeus` now does clearly described work itself on Haiku, up to about 10 files, instead of handing it to a Sonnet agent. A 5-file feature went from $0.18 to $0.016 and passed the same 12 checks in all 4 runs.
+- **Faster small tasks.** The skill runs at low effort and acts straight away. The gap to plain Claude Code went from 2.4 to 1.6 seconds per task.
+- **Still steps up.** Unclear goals, work over 10 files, and auth, payments or data go through the full flow. So does a clear task that fails its check twice.
+- **22-prompt session with `/zeus` on every prompt:** 84% cheaper than plain Claude Code, 5% slower, 14 of 14 checks in both runs.
+- `bench/big.mjs --slash` and `bench/run.mjs --arms` repeat these runs.
+
 ## 0.13.1 (2026-12-23)
 
 - **New README:** install steps per platform, one way to use it, every feature, and measured speed and cost.
