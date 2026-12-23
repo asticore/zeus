@@ -1,7 +1,11 @@
 # Crews: who works on which kind of task, with which skills
 
-Find the row for the task and run it. Small change (under about 150 lines or 3 files): the main thread does it alone,
-with the row's skills and checks.
+Find the row for the task. One model working alone, with the row's skills and checks, is the default: a crew cost about 3 times
+as much on a 5-file feature and passed the same checks (`docs/BENCHMARKS.md`, 2026-12-23). Run the crew when it pays:
+
+- more than about 10 files, or parts that can be built at the same time
+- a mistake is costly: auth, payments, data migration, a public API
+- the user asks for a crew or for agents
 
 - `>` starts the next wave, once the one before it has passed. `+` runs at the same time: start those agents in one message.
 - `coder*` means one coder per independent spec step. Two writers never share a file.

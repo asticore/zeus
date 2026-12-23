@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 (2026-12-23)
+
+- **One command.** `/zeus <anything>` picks the skill. The `/zeus:<name>` commands still work as shortcuts.
+- **Starts on the cheapest model.** A typed `/zeus` runs on Haiku and does simple work itself. Bigger work goes to one Sonnet agent. The session's model returns with the next prompt.
+- **Crews only when they pay.** A full crew cost 3 times as much as one agent on a 5-file feature, for the same result. It now runs for many files, parallel parts, costly mistakes, or when asked for.
+- **Short-term memory.** `now.md` holds the work in hand: git-ignored, 20 lines, checked after 7 days.
+- **Memory anywhere.** This project, another project, every project (`~/.zeus/memory/`, listed at session start) or a file you name.
+- **`/zeus:database`.** Asks once in a new project, compares files, SQLite, Cloudflare D1, Supabase and Neon, and has a searchable memory table (`templates/memory.sql`).
+- **From Ruflo, as skills:** `/zeus:tests` (find gaps) and `/zeus:panel` (three opinions). `refs/ruflo.md` maps the rest.
+
 ## 0.12.0 (2026-12-23)
 
 - **Crews.** `models/crews.md` lists 13 kinds of task with the agents, skill files, order and checks for each. `/zeus:crew` shows it, or runs a task with it.

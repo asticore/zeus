@@ -18,7 +18,8 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 | Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
 | No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
 | Web done right | Pages are built and checked against Google's guidance: Core Web Vitals, Search Essentials, WCAG 2.2 (`skills/web/`, `scripts/web-check.mjs`). |
-| Long-term memory | Plain markdown in `.zeus/memory/` inside each project, with a health check. Any model or tool can read it. |
+| Short-term and long-term memory | Plain markdown: work in hand in `now.md`, lasting facts in `.zeus/memory/`. For this project, another one, every project (`~/.zeus/memory/`) or any file you name. |
+| Memory database | New project with no database: Zeus asks, and compares files, SQLite, Cloudflare D1, Supabase and Neon (`/zeus:database`). |
 | APIs without MCP | Save an API as a small JSON spec; `scripts/api.mjs` calls it, trims the response, guards writes. 0 tokens until used. Can still serve it as MCP. |
 | Saved skills | A procedure done twice becomes a skill or script (`/zeus:learn`), so it is never rebuilt. |
 | Reference tables | Facts live in `refs/` and `.zeus/` tables with checked dates, so they are looked up, not re-checked every prompt. |
@@ -38,16 +39,29 @@ See [INSTALL.md](INSTALL.md). Short version for Claude Code:
 Then, in any project, new or existing:
 
 ```
-/zeus:init
+/zeus set up this project
 ```
 
 ## Use
 
-Type `/zeus` for a menu of commands and example prompts.
+You only need one command. Type `/zeus` and say what you want:
+
+```
+/zeus which file handles login
+/zeus add password reset by email
+/zeus remember we use pnpm
+/zeus for now: halfway through the login page
+/zeus add to ../shop: prices include GST
+/zeus add a memory database
+```
+
+`/zeus` starts on the cheapest model (Haiku). Simple work is done right there. Bigger work goes to a stronger model with the right skills, or to a crew of agents when that pays.
+`/zeus` alone prints more examples. Your session's own model comes back with your next prompt.
+
+Shortcuts, if you want to name the skill yourself. These run on the session's model:
 
 | Command | Does |
 |---------|------|
-| `/zeus:zeus <task>` | Run the task through the orchestrator |
 | `/zeus:init` | Set up Zeus in this project |
 | `/zeus:plan <goal>` | Understand, ask what matters, then plan and route. No file changes. |
 | `/zeus:build <goal>` | Plan, do, verify, remember |
@@ -58,9 +72,12 @@ Type `/zeus` for a menu of commands and example prompts.
 | `/zeus:checkin [ask\|on\|off]` | Choose if Zeus checks its steps with you before edits |
 | `/zeus:next [on\|off\|schedule]` | What to do next, and what to schedule. Turn the suggestions on or off. |
 | `/zeus:research <question>` | Sourced answer from the web, docs and YouTube |
-| `/zeus:remember <fact>` | Save to project memory |
+| `/zeus:remember <fact>` | Save to short-term or long-term memory, here, in another project or in a file |
 | `/zeus:slop [paths]` | Find and remove AI slop in code, UI and text |
 | `/zeus:web <url>` | Check a page against Google's guidance |
+| `/zeus:database` | Pick and set up a database for data or memory, change a schema safely |
+| `/zeus:tests` | Find untested code, write the tests that matter |
+| `/zeus:panel <question>` | Three independent opinions before a choice that is costly to undo |
 | `/zeus:security` | Security pass on the diff |
 | `/zeus:audit` | Show where this project's context tokens go, and overlapping plugins |
 | `/zeus:api [add\|list]` | Save or call an API as a spec, not an MCP |
@@ -72,7 +89,7 @@ Type `/zeus` for a menu of commands and example prompts.
 
 ```
 core/                 ZEUS.md, CHECKIN.md, NEXT.md, BOLT.md: always-on rules, check-in, next tasks and voice (loaded once per session)
-skills/               zeus (orchestrator), ask, memory, verify, slop, web, research, next, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
+skills/               zeus (orchestrator), ask, memory, verify, database, tests, panel, slop, web, research, next, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
 commands/             thin slash commands (plan, build, crew, check, checkin, lean, remember) that call skills
 models/router.md      routing table: task to tier, "think high, type low"
 models/crews.md       overview: kind of task to agents, skills and checks
@@ -81,8 +98,8 @@ micro-models/agents/  hosted micro models: architect, coder, critic, scout
 micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
 micro-models/evals/   5 test cases per micro model and a runner
 scripts/              zeus-init.sh, api.mjs, quiet.mjs, youtube.mjs, slop-scan.mjs, web-check.mjs, visual-check.mjs, memory-check.sh, zeus-audit.mjs
-refs/                 reference tables: other plugins, best repos, token costs (with checked dates)
-templates/            what /zeus:init adds to a project, and an API spec example
+refs/                 reference tables: other plugins, Ruflo's features, best repos, token costs (with checked dates)
+templates/            what /zeus:init adds to a project, and an API spec example, and the memory table (`memory.sql`)
 .zeus/memory/         Zeus's own memory: decisions and traps from building it
 bench/                token benchmark and overhead measurement
 docs/                 ARCHITECTURE, BENCHMARKS, INVESTIGATE (open questions), TASKS (roadmap)
@@ -104,4 +121,4 @@ Zeus's voice, `bolt`, is on from the first reply of every session: answer first,
 
 ## Status
 
-v0.12.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).
+v0.13.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).

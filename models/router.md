@@ -28,9 +28,8 @@ critic (T3)     bugs, then diff vs spec, slop and web rules; T2 for small diffs,
 main thread     talks to the user, holds the spec and the one-line results, never file dumps
 ```
 
-Use the split when the change is more than about 150 lines or 3 files, or when the main model is
-Opus class. Below that the handoff costs more than it saves: the main thread does the work itself
-(rule 0).
+Use the split when `crews.md` says a crew pays. Below that the handoff costs more than it saves: one model does the
+work itself (rule 0).
 
 Coder returns `blocked`: answer from the spec or ask the user, then resend. Coder fails the same
 check twice: resend that step with `model: sonnet` (Agent tool model override), then to the main thread.

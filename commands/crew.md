@@ -7,4 +7,4 @@ disable-model-invocation: true
 Task: $ARGUMENTS
 
 No task above: show the table in `${CLAUDE_PLUGIN_ROOT}/models/crews.md` as it is and stop.
-Else run skill `zeus:zeus` in full for it, naming the crew before it starts.
+Else run skill `zeus:zeus` with its `flow.md` in full for it, naming the crew before it starts.

@@ -109,6 +109,14 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Project specialists made on demand (`micro-models/SPECIALIST.md`)
 - [ ] Bench crews against the main model alone on a large feature
 
+## v0.13 One command and memory (done)
+
+- [x] `/zeus <anything>` on the cheapest model, stepping up through the crews
+- [x] Short-term, long-term, cross-project and all-project memory
+- [x] Database question and memory table; `tests` and `panel` skills
+- [ ] Create a real D1 memory database end to end
+- [ ] 3-run benchmark of `/zeus` against plain Claude Code
+
 ## 1.0
 
 - [ ] Fresh-user install test passes with no help
