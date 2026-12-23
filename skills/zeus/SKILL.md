@@ -30,6 +30,7 @@ Zeus - pick a command or type a prompt
 /zeus:learn [what]       save a repeated procedure as a skill or script
 /zeus:improve [log|apply] log a Zeus mistake, or turn lessons into Zeus changes
 /zeus:checkin [ask|on|off] check with you before edits (default: ask each task)
+/zeus:next [on|off|schedule] what to do next, what to schedule
 /zeus:bolt [lite|full|ultra|off] terse voice (on by default)
 /zeus:lean [on|off]      turn off unused Claude Code tools (about 7,000 tokens per request)
 
@@ -58,6 +59,7 @@ No file changes until step 5 has passed.
 7. **Verify.** Run `zeus:verify` against the brief. It includes the slop scan, and security, UI and web checks when touched.
 8. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
 9. **Report.** Result first, then evidence per "done when" line, then a `Next time:` tip if one is due.
+   Last, `Next:` and `Schedule:` as the session's rules say. Unfinished asks and findings left alone come first.
 
 ## Brief
 
