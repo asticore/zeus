@@ -2,7 +2,7 @@
 // once with plain Claude Code ("base") and once with the Zeus plugin loaded ("zeus").
 // Records tokens, cost, turns, time and pass/fail, then prints a markdown table.
 //
-// Usage: node bench/run.mjs [--model haiku] [--runs 1] [--only bugfix,review] [--tag v1] [--slash]
+// Usage: node bench/run.mjs [--model haiku] [--runs 1] [--only bugfix,review] [--tag v1] [--slash] [--arms base,zeus]
 // --slash: the zeus arm types `/zeus <prompt>`, as a person would.
 // Needs the `claude` CLI, signed in. It spends real tokens: start with --model haiku.
 // User settings and their plugins are skipped (--setting-sources project) so the
@@ -22,6 +22,7 @@ const model = opt('model', 'haiku');
 const runs = Number(opt('runs', '1'));
 const only = opt('only', '');
 const tag = opt('tag', '');
+const arms = opt('arms', 'base,zeus').split(',');
 const slash = args.includes('--slash');
 const tasks = JSON.parse(readFileSync(join(ZEUS, 'bench/tasks.json'), 'utf8'))
   .filter((t) => !only || only.split(',').includes(t.id));
@@ -66,7 +67,7 @@ function runOne(task, arm) {
 }
 
 const rows = [];
-for (const task of tasks) for (let n = 0; n < runs; n++) for (const arm of ['base', 'zeus']) {
+for (const task of tasks) for (let n = 0; n < runs; n++) for (const arm of arms) {
   const row = runOne(task, arm);
   rows.push(row);
   console.error(`${row.task} ${row.arm} ${row.pass ? 'pass' : 'FAIL'} $${row.cost_usd.toFixed(4)} out=${row.output}`);
@@ -81,7 +82,7 @@ writeFileSync(join(ZEUS, rel), rows.map((r) => JSON.stringify(r)).join('\n') + '
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
 const lines = ['| task | arm | pass | input+cache | output | cost USD | turns | s |', '|---|---|---|---|---|---|---|---|'];
 const totals = { base: 0, zeus: 0 };
-for (const task of tasks) for (const arm of ['base', 'zeus']) {
+for (const task of tasks) for (const arm of arms) {
   const rs = rows.filter((r) => r.task === task.id && r.arm === arm);
   const cost = mean(rs.map((r) => r.cost_usd));
   totals[arm] += cost;

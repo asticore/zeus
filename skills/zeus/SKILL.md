@@ -3,6 +3,7 @@ name: zeus
 description: Plan and route a big or unclear task to the cheapest capable models. No task: show the Zeus menu.
 argument-hint: "[anything]"
 model: haiku
+effort: low
 allowed-tools: Read
 ---
 
@@ -10,13 +11,21 @@ allowed-tools: Read
 
 Task: $ARGUMENTS
 
-One command for everything. Typed by the user, this turn runs on the cheapest model. Pick the first row that fits, then stop reading.
+**Clear task? Do it now, yourself.** A question, a message, a command, a bug with a failing test, or an edit or feature whose
+result is spelled out, up to about 10 files. No Zeus file to read, no plan, no agents. The session's check-in question still comes before the first edit.
+
+1. One shell command that prints every file you need and runs the tests.
+2. Write straight away. Do not draft code or go through cases in your head: running the tests finds a mistake faster.
+   Small: all edits and the test run in one reply. Several files: write the main file now from the user's words, then wire it in,
+   then the tests, one short test per rule, and run them.
+3. Fix what fails. Then answer in as few words as fit.
+
+Anything else: pick the first row that fits, read the file it names and follow it. Two rows fit: do both, in the order the user said.
 Paths are relative to the plugin root (two folders above this file).
 
 | The task | Do |
 |----------|----|
 | Empty | Print `skills/zeus/menu.md` as it is and stop |
-| Simple: a question, a lookup, a command, or an edit whose place and content are clear | Do it yourself now. Check it. No plan, no agents |
 | Remember, note, recall or forget something; add to a file; what was I doing | `skills/memory/SKILL.md` |
 | Set up Zeus, start a new project | `skills/init/SKILL.md` |
 | Database, migration, where to store data or memory | `skills/database/SKILL.md` |
@@ -31,7 +40,6 @@ Paths are relative to the plugin root (two folders above this file).
 | Call or save an API / save steps as a skill | `skills/api/SKILL.md` / `skills/learn/SKILL.md` |
 | What next, schedule it / Zeus got it wrong | `skills/next/SKILL.md` / `skills/improve/SKILL.md` |
 | Zeus settings: voice, check-in, lean mode, who does what | `skills/bolt/SKILL.md`, "Check in" in `skills/ask/SKILL.md`, `scripts/lean.mjs on\|off\|status`, `models/crews.md` |
-| Anything else: several files, a new feature, an unclear bug, a design choice | `skills/zeus/flow.md` |
+| Unclear what is wanted, an unclear bug, a design choice, over 10 files, or a mistake is costly (auth, payments, data) | `skills/zeus/flow.md` |
 
-Read the file named and follow it for the task. Two rows fit: do both, in the order the user said.
-A "simple" task fails its check twice, or turns out to need judgement: switch to `skills/zeus/flow.md`.
+A clear task fails its check twice, or turns out to need judgement: switch to `skills/zeus/flow.md`.

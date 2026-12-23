@@ -118,7 +118,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Create a real D1 memory database end to end
 - [x] 3-run benchmark of `/zeus` against plain Claude Code: 91% cheaper, 38% slower on 5 small tasks
 - [x] README: install per platform, `/zeus` as the one way to use it, features, measured speed
-- [ ] Make `/zeus` faster on small tasks (fewer turns on Haiku) and on features across several files
+- [x] Make `/zeus` faster and cheaper (0.14.0): bigger work 84 to 94% cheaper, small-task gap cut by a third
+- [ ] Get `/zeus` level with plain Claude Code on time: Haiku's thinking before the first edit is what is left
 - [ ] Run the install steps on a Mac, in VS Code and in the Claude app
 
 ## 1.0

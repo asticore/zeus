@@ -104,8 +104,8 @@ Type `/zeus` and say what you want, in your own words. That is all there is to l
 
 What happens next in Claude Code:
 
-1. Zeus starts on the cheapest model, Haiku. It does simple work right there.
-2. Bigger work goes to a stronger model with the right skills, or to a crew of agents when that pays.
+1. Zeus starts on the cheapest model, Haiku. It does simple work and clearly described bigger work right there.
+2. Unclear, risky or very large work goes to a stronger model with the right skills, or to a crew of agents when that pays.
 3. Zeus asks when something important is unclear, checks the result, and suggests what to do next.
 4. Your next prompt without `/zeus` runs on the model you picked for the session.
 
@@ -153,31 +153,27 @@ What happens next in Claude Code:
 
 ## Speed and cost
 
-**In short: `/zeus` is much cheaper on small tasks, but a little slower. On bigger work, having Zeus installed was both cheaper and faster than plain Claude Code.** The tables show the mean of 3 runs in new sessions, against plain Claude Code on Sonnet.
-
-Small tasks, typed with `/zeus` (v0.13.0, 23 December 2026). All 30 runs passed their check.
+**In short: `/zeus` costs 84 to 94% less than plain Claude Code, passes the same checks, and is usually a little slower.** Measured on 23 December 2026 with v0.14.0, against plain Claude Code on Sonnet. Every run passed all its checks.
 
 | Task | Plain | `/zeus` | Cost | Time |
 |------|-------|---------|------|------|
-| Fix a bug | $0.044, 7.3 s | $0.005, 11.7 s | -89% | +4.4 s |
-| Add a small function and test | $0.057, 10.8 s | $0.005, 12.3 s | -92% | +1.5 s |
-| Explain a file | $0.028, 2.8 s | $0.002, 4.4 s | -91% | +1.6 s |
-| Review a file | $0.037, 7.4 s | $0.003, 8.2 s | -92% | +0.8 s |
-| Write a commit message | $0.027, 2.7 s | $0.003, 6.3 s | -90% | +3.6 s |
+| Fix a bug | $0.042, 7.2 s | $0.004, 8.9 s | -90% | +1.7 s |
+| Add a small function and test | $0.057, 11.1 s | $0.005, 12.1 s | -92% | +1.0 s |
+| Explain a file | $0.027, 2.8 s | $0.002, 3.5 s | -91% | +0.7 s |
+| Review a file | $0.032, 6.1 s | $0.003, 7.6 s | -91% | +1.5 s |
+| Write a commit message | $0.026, 2.8 s | $0.003, 5.9 s | -90% | +3.1 s |
+| Find the cause in large logs | $0.159, 27 s | $0.010, 31 s | -94% | +4 s |
+| Feature across several files | $0.171, 49 s | $0.016, 61 s | -90% | +12 s |
+| Session of 22 prompts | $0.545, 182 s | $0.088, 192 s | -84% | +10 s |
 
-Bigger work, Zeus loaded and no `/zeus` typed (v0.9.0, 22 December 2026):
+The first five rows are means of 3 runs. The rest are means of 2 to 4 runs. Costs are list prices for the tokens used.
 
-| Task | Plain | Zeus | Cost | Time |
-|------|-------|------|------|------|
-| Find the cause in large logs | $0.163, 25.7 s | $0.119, 23.3 s | -27% | -9% |
-| Feature across several files | $0.182, 50.3 s | $0.162, 40.7 s | -11% | -19% |
-| Session of 22 prompts | $0.559, 174 s | $0.513, 149 s | -8% | -15% |
+Good to know:
 
-Where it does not help:
-
-- **Typing `/zeus` for a feature across several files.** In one run it cost $0.18 and took 66 s: the same price as plain, and slower.
-- **Small tasks without `/zeus`.** They stay on your own model and Zeus adds about 1,100 tokens to each request. Five small tasks cost 15.8% more (v0.7.0).
-- **Long sessions.** The cheap model has to read the conversation first. After about 25,000 tokens, one question cost half as much as plain, not a tenth.
+- **Why it is cheaper:** the work runs on Haiku. When a task is unclear or a mistake would be costly, Zeus asks you or moves to a stronger model, and that costs more.
+- **Why it is slower:** Haiku thinks longer before it answers. If speed matters more than cost, type your prompt without `/zeus`.
+- **Without `/zeus`,** Zeus still loads its rules. In older runs that cut the cost of bigger work by 8 to 27%, but made five small tasks 15.8% dearer.
+- **First `/zeus` in a long session** has to read the conversation again, so it saves less.
 - **Times vary between runs.** Treat small gaps as a tie.
 
 Method, older runs and limits: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Run it yourself: `node bench/run.mjs --model sonnet --runs 3 --slash`.
@@ -239,4 +235,4 @@ Zeus borrows ideas from [caveman](https://github.com/JuliusBrussee/caveman), [su
 
 ## Status
 
-v0.13.1, MIT licence. [Changes](CHANGELOG.md) · [To do](docs/TASKS.md) · [Open questions](docs/INVESTIGATE.md)
+v0.14.0, MIT licence. [Changes](CHANGELOG.md) · [To do](docs/TASKS.md) · [Open questions](docs/INVESTIGATE.md)
