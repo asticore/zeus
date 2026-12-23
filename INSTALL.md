@@ -7,7 +7,7 @@
 /plugin install zeus@asticore
 ```
 
-Restart Claude Code. A session start now loads `core/ZEUS.md`. Check with `/zeus:zeus`.
+Restart Claude Code. A session start now loads `core/ZEUS.md`. Check with `/zeus`.
 
 Local copy instead of GitHub:
 

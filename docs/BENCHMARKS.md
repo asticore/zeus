@@ -197,3 +197,25 @@ Checks that the new check-in rule does not stall runs with nobody to answer (`cl
 | explain | $0.0289 | $0.0347 | 2 | 2 |
 
 Fixed overhead: +1,000 tokens (v0.7.0: +987).
+
+## 2026-12-23, Zeus v0.13, `/zeus` on the cheapest model
+
+One run each, so read them as direction, not proof. Prompt: "which functions does src/pricing.js export", correct in every run.
+
+| Session model | Case | Plain or session model | With `/zeus` |
+|---------------|------|------------------------|--------------|
+| Opus | New session, cache warm | $0.0166 | $0.0025 |
+| Opus | Added to a session with about 25,000 tokens of reading in it | $0.0107 | $0.0054 |
+
+The second row matters because a change of model loses the prompt cache. Haiku still cost half.
+
+The multi-file feature typed as `/zeus ...` in a Sonnet session. Every run passed all 12 hidden checks. Plain Claude Code: $0.182 (mean of 3, 2026-12-22).
+
+| Who did it | Cost |
+|------------|------|
+| Haiku leads a full crew: Opus plans, Haiku codes, Sonnet reviews | $0.63 |
+| Haiku leads one Sonnet agent in the background | $0.23 |
+| Haiku leads one Sonnet agent in the foreground (what 0.13.0 does) | $0.18 |
+
+So a crew is now kept for work where it pays: many files, parallel parts, or costly mistakes. On a feature this size `/zeus` costs the same as
+plain Claude Code. It saves on simple prompts.

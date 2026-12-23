@@ -59,6 +59,8 @@ jobs:
         run: sh tests/lean-test.sh
       - name: YouTube reader test
         run: sh tests/youtube-test.sh
+      - name: Memory test
+        run: sh tests/memory-test.sh
       - name: Init script test
         run: sh tests/init-test.sh
       - name: Plugin validates

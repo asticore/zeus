@@ -8,7 +8,7 @@ One general model decides. Many micro models do. Scripts do whatever needs no mo
 user prompt
    |
    v
-core/ZEUS.md + CHECKIN.md + NEXT.md + BOLT.md (always on)  ->  /zeus menu or skill zeus (orchestrator)
+core/ZEUS.md + CHECKIN.md + NEXT.md + BOLT.md (always on)  ->  /zeus (cheapest model): does it, or picks a skill or flow.md
    |
    |-- brief   goal, every ask, done when, missing: before any edit
    |-- ask     questions with options before choices that matter, and the check-in question
@@ -29,7 +29,7 @@ verify (build, lint, tests, slop scan, diff vs brief) + security + visual + web 
 
 ## Think high, type low
 
-On changes over about 150 lines or 3 files, the strong model plans and judges and the cheap model types:
+On changes where a crew pays (`models/crews.md`), the strong model plans and judges and the cheap model types:
 
 ```
 architect (opus)  ->  spec: files, signatures, steps, tests, checks, risks

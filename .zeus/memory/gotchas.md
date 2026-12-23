@@ -8,3 +8,5 @@
 - 2026-12-20 markdownlint --fix renumbers a list split by a code block. Indent the block under the item.
 - 2026-12-20 The slop scanner skips files with `zeus-slop-ignore-file` in the first 10 lines; rule files need it.
 - 2026-12-23 A command that inlines a plugin file with a `cat` shell line fails outside the plugin folder. Use `allowed-tools: Read` and tell the model to read it.
+- 2026-12-23 In a turn with a skill's `model:` override, a background agent's answer starts a new turn on the session's model. Use the foreground. (benchmark)
+- 2026-12-23 A full crew cost 3 times one Sonnet agent on a 5-file feature, same 12 of 12 checks. Crews are for many files, parallel parts or costly mistakes. (benchmark)

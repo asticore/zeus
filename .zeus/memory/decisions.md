@@ -18,3 +18,5 @@
 - 2026-12-23 Finished tasks end with suggested next prompts, and a schedule when the work recurs; `/zeus:next off` turns it off. (Matt)
 - 2026-12-22 Web research folded into `scout` instead of a new agent. Check-in is skipped when the host has no question tool, so `claude -p` never stalls. (overhead test, benchmark)
 - 2026-12-23 Zeus is a skill overview that can run a task, not a platform. From ruflo: a crew table and on-demand specialists, both plain markdown. No router script, result logs or learning. (Matt)
+- 2026-12-23 `/zeus <anything>` is the one command. Typed, it runs on haiku (`model:` in the skill) and steps up through crews. When a model calls the skill, the session's model stays. (Matt)
+- 2026-12-23 Memory has short-term (`now.md`) and long-term files, for this project, another, or all (`~/.zeus/memory/`). A new project with no database is asked once. (Matt)

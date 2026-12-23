@@ -20,7 +20,7 @@ Send the diff only, and ask for a security review. Critic checks:
 
 - Input reaching SQL, shell, HTML, paths, or deserialisers without validation.
 - Auth or permission checks missing, or done on the client only.
-- Secrets in code, logs, URLs or error messages.
+- Secrets or personal data in code, logs, URLs, error messages or test fixtures.
 - New dependencies: maintained, licence, install scripts.
 - Unsafe defaults: CORS `*`, debug on, TLS off, wide file permissions.
 

@@ -1,6 +1,6 @@
 # Zeus SessionStart hook for Windows without Git Bash (PowerShell 5.1 or 7+).
 # Same output as session-start.sh: core rules, the check-in and next-task rules, bolt voice rules for the chosen level, the plugin root,
-# then the project's memory index.
+# then the memory indexes of the project and of the user.
 # Never fails the session: any error is swallowed and the script exits 0.
 
 $ErrorActionPreference = 'SilentlyContinue'
@@ -57,21 +57,25 @@ if ($level -ne 'off' -and (Test-Path $bolt)) {
 Write-Output ''
 Write-Output "Zeus root (paths above): $root"
 
-$mem = '.zeus/memory/MEMORY.md'
 # Memory index, without its title, blank lines and files that are still the empty template. Capped at 60 lines.
-if (Test-Path $mem) {
-  $index = Get-Content $mem -TotalCount 60 | Where-Object { $_ -notmatch '^# ' -and $_.Trim() -ne '' } | Where-Object {
+function Show-Index($dir, $title) {
+  $file = Join-Path $dir 'MEMORY.md'
+  if (-not (Test-Path $file)) { return }
+  $index = Get-Content $file -TotalCount 60 | Where-Object { $_ -notmatch '^# ' -and $_.Trim() -ne '' } | Where-Object {
     if ($_ -match '^- ([A-Za-z0-9_.-]*\.md)') {
-      $have = Get-Content -Raw ".zeus/memory/$($Matches[1])"
-      $blank = Get-Content -Raw (Join-Path $root "templates/project/.zeus/memory/$($Matches[1])")
-      -not ($have -and $have -eq $blank)
+      $name = $Matches[1]
+      $have = Get-Content -Raw (Join-Path $dir $name)
+      $blank = Get-Content -Raw (Join-Path $root "templates/project/.zeus/memory/$name")
+      -not (($have -and $have -eq $blank) -or ($name -eq 'now.md' -and -not (Test-Path (Join-Path $dir $name))))
     } else { $true }
   }
   if ($index) {
     Write-Output ''
-    Write-Output 'Project memory index (.zeus/memory/):'
+    Write-Output "${title}:"
     $index | Write-Output
   }
 }
+Show-Index '.zeus/memory' 'Project memory index (.zeus/memory/)'
+Show-Index "$zeusHome/memory" "Memory for every project ($zeusHome/memory/)"
 
 exit 0
