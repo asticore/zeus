@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 (2026-12-23)
+
+- **Crews.** `models/crews.md` lists 13 kinds of task with the agents, skill files, order and checks for each. `/zeus:crew` shows it, or runs a task with it.
+- **Specialists.** When no agent fits a step, Zeus writes one for the project in `.zeus/agents/` and reuses it. It costs no tokens until it runs.
+- The always-on rules did not change. Idea from [ruflo](https://github.com/ruvnet/ruflo).
+
 ## 0.10.0 (2026-12-22)
 
 - **Test output:** passing tests are counted, not listed. Failures and summaries stay. A 120-test `node --test` run goes from 10,464 characters to 158.

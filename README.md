@@ -12,6 +12,7 @@ Zeus is a **general model** (the orchestrator) that decides what to send to whic
 | Checks in with you | Asks "Check in with you, or run to the end?" before each task's first edit. Check in shows plain steps and waits for your go (`/zeus:checkin`). |
 | Researches | Web, docs and YouTube transcripts, with sources and dates, saved for next time (`/zeus:research`, `scripts/youtube.mjs`). |
 | Gets cheaper with use | A task that wasted calls ends with `Next time:` and one specific way to spend less. |
+| Right crew per task | One table says which agents, skills and checks each kind of task gets (`models/crews.md`). No agent fits: Zeus writes a specialist for the project and reuses it. |
 | Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. A hook shortens logs, test output and big JSON. Opt-in lean mode (`/zeus:lean`). Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
 | Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
 | No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
@@ -49,6 +50,7 @@ Type `/zeus` for a menu of commands and example prompts.
 | `/zeus:init` | Set up Zeus in this project |
 | `/zeus:plan <goal>` | Understand, ask what matters, then plan and route. No file changes. |
 | `/zeus:build <goal>` | Plan, do, verify, remember |
+| `/zeus:crew [task]` | Show who handles each kind of task, or run one |
 | `/zeus:check` | Build, lint, tests, slop scan, security, visual, web |
 | `/zeus:loop <goal>` | Do, verify, fix, repeat until done or out of budget |
 | `/zeus:lean [on\|off]` | Turn off unused Claude Code tools to save tokens |
@@ -69,8 +71,9 @@ Type `/zeus` for a menu of commands and example prompts.
 ```
 core/                 ZEUS.md, CHECKIN.md, BOLT.md: always-on rules, check-in and voice (loaded once per session)
 skills/               zeus (orchestrator), ask, memory, verify, slop, web, research, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
-commands/             thin slash commands (plan, build, check, checkin, remember) that call skills
+commands/             thin slash commands (plan, build, crew, check, checkin, lean, remember) that call skills
 models/router.md      routing table: task to tier, "think high, type low"
+models/crews.md       overview: kind of task to agents, skills and checks
 models/registry.yaml  current model names per tier and role
 micro-models/agents/  hosted micro models: architect, coder, critic, scout
 micro-models/local/   zero-paid-token local micro models (Ollama) with triage, commit and summarise prompts
@@ -99,4 +102,4 @@ Zeus's voice, `bolt`, is on from the first reply of every session: answer first,
 
 ## Status
 
-v0.8.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).
+v0.11.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).

@@ -37,6 +37,8 @@ check twice: resend that step with `model: sonnet` (Agent tool model override), 
 
 ## Task to route
 
+Whole tasks (bug, feature, UI, API and so on) have a crew in `crews.md`. This table is for single steps.
+
 | Task | Route |
 |------|-------|
 | Classify a prompt to a tier | T1 `micro-models/local/ask.sh -t triage`, else skip and judge yourself |
@@ -47,7 +49,6 @@ check twice: resend that step with `model: sonnet` (Agent tool model override), 
 | Read a long log or stack trace | `scout` (T2) returns the decisive lines |
 | Commit message, changelog, PR text | `coder` (T2), or T1 `ask.sh -t commit` |
 | One or two file edit, clear scope | main thread, or `coder` (T2) |
-| Feature or multi-file change | `architect` (T4) spec, then `coder` (T2) per step |
 | Tests for existing code | `coder` (T2) with a one-step spec: behaviors and edges to cover |
 | Diff review | T0 `slop-scan.mjs`, then `critic`: `model: haiku` under ~100 lines, sonnet above, opus on high-risk code |
 | Security review | T0 scanners, then `critic` (T3), security focus |

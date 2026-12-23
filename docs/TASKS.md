@@ -97,6 +97,12 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Read a live transcript from a home computer: YouTube refuses transcripts to the cloud machine (bot check)
 - [ ] Re-run the 3-run Sonnet benchmark on v0.8.0
 
+## v0.11 Crews (done)
+
+- [x] Overview of agents, skills and checks per kind of task (`models/crews.md`, `/zeus:crew`)
+- [x] Project specialists made on demand (`micro-models/SPECIALIST.md`)
+- [ ] Bench crews against the main model alone on a large feature
+
 ## 1.0
 
 - [ ] Fresh-user install test passes with no help

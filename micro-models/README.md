@@ -2,10 +2,11 @@
 
 Small, single-job models. Each one does one narrow task, returns a compact result, and keeps the main thread's context small.
 
-Two kinds:
+Three kinds:
 
 - `agents/`: hosted micro models, as Claude Code subagents. Each file pins a cheap model (`model: haiku`) and a short tool list. Zeus loads them through the plugin.
 - `local/`: zero-paid-token micro models run on the user's machine (Ollama or similar). Called by script from T0/T1 steps.
+- Specialists: made for one project when no agent above fits, saved in its `.zeus/agents/`. See `SPECIALIST.md`.
 
 ## Starter set
 

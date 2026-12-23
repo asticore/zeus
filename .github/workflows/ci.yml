@@ -32,6 +32,8 @@ jobs:
             n=$(basename "$f" .md)
             [ -f "micro-models/evals/$n.json" ] || { echo "no eval set: $n"; exit 1; }
           done
+      - name: Crews name real agents and skills
+        run: sh tests/crews-test.sh
       - name: Core rules stay small
         run: test "$(wc -l < core/ZEUS.md)" -le 30 && test "$(wc -c < core/ZEUS.md)" -le 900 && test "$(wc -c < core/BOLT.md)" -le 700 && test "$(wc -c < core/CHECKIN.md)" -le 300
       - name: Versions match
