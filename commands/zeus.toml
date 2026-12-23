@@ -1,0 +1,6 @@
+description = "One command for everything: say what you want. Empty: examples."
+prompt = """
+Activate the `zeus` skill and follow it for the task below. You are not Claude Code: skip steps that name Claude models or agents, and do that work yourself.
+
+Task: {{args}}
+"""

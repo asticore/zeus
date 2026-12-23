@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1 (2026-12-23)
+
+- **New README:** install steps per platform, one way to use it, every feature, and measured speed and cost.
+- **Gemini CLI:** `/zeus` now works as a command there (`commands/zeus.toml`).
+- **Install tested** on Gemini CLI 0.74.1 and Codex 0.180.0. Both install Zeus from GitHub and list it.
+- **`/zeus` benchmark:** 5 small tasks, 3 runs each, Sonnet session. 91% cheaper than plain Claude Code, 2.4 seconds slower on average, all checks passed. `bench/run.mjs --slash` repeats it.
+
 ## 0.13.0 (2026-12-23)
 
 - **One command.** `/zeus <anything>` picks the skill. The `/zeus:<name>` commands still work as shortcuts.
