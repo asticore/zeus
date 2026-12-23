@@ -1,23 +1,22 @@
 # Install Zeus
 
-## Claude Code (plugin, recommended)
+Steps for each platform are in the [README](README.md#install). This page has the extras.
 
-```
-/plugin marketplace add asticore/zeus
-/plugin install zeus@asticore
-```
+## Update
 
-Restart Claude Code. A session start now loads `core/ZEUS.md`. Check with `/zeus`.
+- Claude Code: `claude plugin marketplace update asticore`, then `claude plugin update zeus@asticore`. To update automatically, type `/plugin`, open **Marketplaces**, pick `asticore` and turn auto-update on.
+- Gemini CLI: `gemini extensions update zeus`
+- Codex: `codex plugin marketplace upgrade asticore`, then `codex plugin add zeus@asticore`
 
-Local copy instead of GitHub:
+## Local copy instead of GitHub (Claude Code)
 
 ```
 git clone https://github.com/asticore/zeus ~/zeus
-/plugin marketplace add ~/zeus
-/plugin install zeus@asticore
+claude plugin marketplace add ~/zeus
+claude plugin install zeus@asticore
 ```
 
-## Windows
+## Windows without Git Bash
 
 Claude Code runs hook commands in Git Bash when it is installed, so the plugin works as is. Git for Windows (<https://git-scm.com>) includes Git Bash.
 
@@ -46,7 +45,7 @@ Change the path if you cloned Zeus somewhere else. The PowerShell hook prints th
 
 ## Add Zeus to a project
 
-Existing project: open it in Claude Code and run `/zeus:init`. Or from a shell:
+Existing project: open it in Claude Code and type `/zeus set up this project`. Or from a shell:
 
 ```
 sh ~/zeus/scripts/zeus-init.sh /path/to/project
@@ -56,15 +55,16 @@ This creates `.zeus/memory/`, and appends a short Zeus block to `AGENTS.md` betw
 
 `CLAUDE.md` is left alone: the plugin already gives Claude Code the rules, and every line in `CLAUDE.md` costs tokens on every request. If teammates use Claude Code without the plugin, add `--claude-md` to put the block in `CLAUDE.md` too.
 
-New project: run `/zeus:init` in an empty folder. Zeus asks what you are building, with options, then scaffolds it.
+New project: type `/zeus set up this project` in an empty folder. Zeus asks what you are building, with options, then scaffolds it.
 
-## Other agents (Cursor, Codex, Gemini CLI, others)
+## What each agent gets
 
-- Gemini CLI: `gemini extensions install https://github.com/asticore/zeus`. `gemini-extension.json` loads `core/ZEUS.md` as context and the `skills/` folder.
-- Codex: `.codex-plugin/plugin.json` points at `skills/`. Install it as a local plugin.
-- Cursor and anything else that reads `AGENTS.md`: run `scripts/zeus-init.sh` in the project.
-
-The Gemini and Codex manifests are not yet tested on those tools (see `docs/INVESTIGATE.md`). Micro model routing uses Claude Code subagents, so it is Claude Code only for now.
+| Agent | Rules | Skills | Starts with | Agents and cheapest model |
+|-------|-------|--------|-------------|---------------------------|
+| Claude Code | Yes | Yes | `/zeus` | Yes |
+| Gemini CLI | Yes | Yes | `/zeus` | No |
+| Codex | With `zeus-init.sh` | Yes | `$zeus` | No |
+| Cursor and others that read `AGENTS.md` | With `zeus-init.sh` | No | | No |
 
 ## Local micro models (optional, zero paid tokens)
 
@@ -76,8 +76,8 @@ Read `skills/mcp-offload/SKILL.md`. Short version: prefer CLIs and API scripts o
 
 ## Uninstall
 
-```
-/plugin uninstall zeus@asticore
-```
+- Claude Code: `claude plugin uninstall zeus@asticore`
+- Gemini CLI: `gemini extensions uninstall zeus`
+- Codex: `codex plugin remove zeus@asticore`
 
 Remove the block between the `zeus` markers in `AGENTS.md` (and `CLAUDE.md` if you used `--claude-md`). Keep or delete `.zeus/`.

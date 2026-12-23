@@ -83,7 +83,8 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 ## v0.7 Beyond Claude Code
 
 - [x] Codex and Gemini CLI manifests; Cursor reads `AGENTS.md`
-- [ ] Test the Codex and Gemini manifests on those tools
+- [x] Install Zeus on Codex and Gemini CLI from GitHub
+- [ ] Run a real task with Zeus on signed-in Codex and Gemini CLI
 - [ ] Non-code flows: docs, research, design
 
 ## v0.8 Understand, check in, research (done)
@@ -115,7 +116,10 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [x] Short-term, long-term, cross-project and all-project memory
 - [x] Database question and memory table; `tests` and `panel` skills
 - [ ] Create a real D1 memory database end to end
-- [ ] 3-run benchmark of `/zeus` against plain Claude Code
+- [x] 3-run benchmark of `/zeus` against plain Claude Code: 91% cheaper, 38% slower on 5 small tasks
+- [x] README: install per platform, `/zeus` as the one way to use it, features, measured speed
+- [ ] Make `/zeus` faster on small tasks (fewer turns on Haiku) and on features across several files
+- [ ] Run the install steps on a Mac, in VS Code and in the Claude app
 
 ## 1.0
 

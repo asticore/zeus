@@ -2,7 +2,8 @@
 // once with plain Claude Code ("base") and once with the Zeus plugin loaded ("zeus").
 // Records tokens, cost, turns, time and pass/fail, then prints a markdown table.
 //
-// Usage: node bench/run.mjs [--model haiku] [--runs 1] [--only bugfix,review] [--tag v1]
+// Usage: node bench/run.mjs [--model haiku] [--runs 1] [--only bugfix,review] [--tag v1] [--slash]
+// --slash: the zeus arm types `/zeus <prompt>`, as a person would.
 // Needs the `claude` CLI, signed in. It spends real tokens: start with --model haiku.
 // User settings and their plugins are skipped (--setting-sources project) so the
 // only difference between the two arms is Zeus.
@@ -21,6 +22,7 @@ const model = opt('model', 'haiku');
 const runs = Number(opt('runs', '1'));
 const only = opt('only', '');
 const tag = opt('tag', '');
+const slash = args.includes('--slash');
 const tasks = JSON.parse(readFileSync(join(ZEUS, 'bench/tasks.json'), 'utf8'))
   .filter((t) => !only || only.split(',').includes(t.id));
 
@@ -42,7 +44,8 @@ function prepare(arm) {
 function runOne(task, arm) {
   const dir = prepare(arm);
   if (task.setup) execSync(task.setup, { cwd: dir, stdio: 'ignore' });
-  const cli = ['-p', task.prompt, '--model', model, '--output-format', 'json',
+  const prompt = slash && arm === 'zeus' ? `/zeus ${task.prompt}` : task.prompt;
+  const cli = ['-p', prompt, '--model', model, '--output-format', 'json',
     '--setting-sources', 'project', '--allowedTools', TOOLS];
   if (arm === 'zeus') cli.push('--plugin-dir', ZEUS);
   const t0 = Date.now();
@@ -58,7 +61,7 @@ function runOne(task, arm) {
     input: u.input_tokens || 0, cache_write: u.cache_creation_input_tokens || 0,
     cache_read: u.cache_read_input_tokens || 0, output: u.output_tokens || 0,
     cost_usd: out.total_cost_usd || 0, turns: out.num_turns || 0,
-    seconds: Math.round((Date.now() - t0) / 1000),
+    seconds: Math.round((Date.now() - t0) / 100) / 10,
   };
 }
 
@@ -82,7 +85,7 @@ for (const task of tasks) for (const arm of ['base', 'zeus']) {
   const rs = rows.filter((r) => r.task === task.id && r.arm === arm);
   const cost = mean(rs.map((r) => r.cost_usd));
   totals[arm] += cost;
-  lines.push(`| ${task.id} | ${arm} | ${rs.filter((r) => r.pass).length}/${rs.length} | ${Math.round(mean(rs.map((r) => r.input + r.cache_write + r.cache_read)))} | ${Math.round(mean(rs.map((r) => r.output)))} | ${cost.toFixed(4)} | ${mean(rs.map((r) => r.turns)).toFixed(1)} | ${Math.round(mean(rs.map((r) => r.seconds)))} |`);
+  lines.push(`| ${task.id} | ${arm} | ${rs.filter((r) => r.pass).length}/${rs.length} | ${Math.round(mean(rs.map((r) => r.input + r.cache_write + r.cache_read)))} | ${Math.round(mean(rs.map((r) => r.output)))} | ${cost.toFixed(4)} | ${mean(rs.map((r) => r.turns)).toFixed(1)} | ${mean(rs.map((r) => r.seconds)).toFixed(1)} |`);
 }
 const delta = totals.base ? ((totals.zeus - totals.base) / totals.base) * 100 : 0;
 lines.push('', `Total cost: base $${totals.base.toFixed(4)}, zeus $${totals.zeus.toFixed(4)} (${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%). Raw rows: ${rel}`);

@@ -44,8 +44,8 @@ Open questions to research before Zeus 1.0. Each item says what to find out, why
 
 ## Other agents
 
-- [ ] **Gemini CLI extension.** Does `gemini-extension.json` with `contextFileName: core/ZEUS.md` load, and do our `skills/` work there unchanged?
-- [ ] **Codex plugin.** Codex reads `plugin.json` at the root or `.codex-plugin/plugin.json`. Check field names against the manifest reference and test an install.
+- [ ] **Gemini CLI extension.** Installs from GitHub on 0.74.1, loads `core/ZEUS.md` and lists all 21 skills (2026-12-23). It skips our `PostToolUse` hook with a message. Extension skills are named `/zeus:<name>` there, so `commands/zeus.toml` gives plain `/zeus`. Open: a real run on a signed-in account.
+- [ ] **Codex plugin.** `codex plugin marketplace add asticore/zeus` and `codex plugin add zeus@asticore` work on 0.180.0 (2026-12-23). Open: a real `$zeus` run on a signed-in account.
 
 ## Saved APIs and skills
 

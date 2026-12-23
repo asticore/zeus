@@ -1,64 +1,190 @@
 # Zeus
 
-Asticore's central AI skill. One small plugin that makes every prompt cheaper, safer and better informed.
+One command for everything you do with an AI coding agent. Type `/zeus`, say what you want, and Zeus picks the right skill and the cheapest model that can do it.
 
-Zeus is a **general model** (the orchestrator) that decides what to send to which model, plus a folder of **micro models** that each do one narrow job well and cheaply. It sits in the same space as [caveman](https://github.com/JuliusBrussee/caveman) (fewer tokens) and [superpowers](https://github.com/obra/superpowers) (better process), and combines both ideas in one lightweight package.
+```
+/zeus add password reset by email
+```
 
-## What it does
-
-| Goal | How |
-|------|-----|
-| Understands first | Reads the whole prompt before editing: goal, every ask, what done looks like, what is missing. Then allocates steps to models. |
-| Checks in with you | Asks "Check in with you, or run to the end?" before each task's first edit. Check in shows plain steps and waits for your go (`/zeus:checkin`). |
-| Researches | Web, docs and YouTube transcripts, with sources and dates, saved for next time (`/zeus:research`, `scripts/youtube.mjs`). |
-| Gets cheaper with use | A task that wasted calls ends with `Next time:` and one specific way to spend less. |
-| Suggests what is next | Every finished task ends with up to 3 numbered next prompts, and a ready `/schedule` line when the work will recur (`/zeus:next`). |
-| Right crew per task | One table says which agents, skills and checks each kind of task gets (`models/crews.md`). No agent fits: Zeus writes a specialist for the project and reuses it. |
-| Save tokens | Routes each step to the cheapest tier: script, local model, Haiku, Sonnet, Opus. Own terse voice (`bolt`), always on. A hook shortens logs, test output and big JSON. Opt-in lean mode (`/zeus:lean`). Output trimming (`quiet.mjs`). Saved APIs instead of MCP. |
-| Think high, type low | On big changes Opus (`architect`) writes the spec, Haiku (`coder`) builds it with tests, Sonnet (`critic`) reviews. |
-| No AI slop | Explicit rules for code, UI and prose (`skills/slop/`), and a scanner that fails on them (`scripts/slop-scan.mjs`). |
-| Web done right | Pages are built and checked against Google's guidance: Core Web Vitals, Search Essentials, WCAG 2.2 (`skills/web/`, `scripts/web-check.mjs`). |
-| Short-term and long-term memory | Plain markdown: work in hand in `now.md`, lasting facts in `.zeus/memory/`. For this project, another one, every project (`~/.zeus/memory/`) or any file you name. |
-| Memory database | New project with no database: Zeus asks, and compares files, SQLite, Cloudflare D1, Supabase and Neon (`/zeus:database`). |
-| APIs without MCP | Save an API as a small JSON spec; `scripts/api.mjs` calls it, trims the response, guards writes. 0 tokens until used. Can still serve it as MCP. |
-| Saved skills | A procedure done twice becomes a skill or script (`/zeus:learn`), so it is never rebuilt. |
-| Reference tables | Facts live in `refs/` and `.zeus/` tables with checked dates, so they are looked up, not re-checked every prompt. |
-| Improves itself | Lessons from use go to `~/.zeus/feedback.md`; `/zeus:improve apply` turns them into Zeus changes. The repo keeps its own memory. |
-| Informed decisions | Every ambiguous prompt gets 1 to 3 specific questions, with options, examples and a recommendation. |
-| Quality | Rereads its own diff against your prompt after each step. Nothing is done until build, lint, tests and the slop scan pass. Security, visual and web checks when the change needs them. |
+[Install](#install) · [Use](#use) · [Features](#features) · [Speed and cost](#speed-and-cost)
 
 ## Install
 
-See [INSTALL.md](INSTALL.md). Short version for Claude Code:
+Pick your platform. You do this once, and Zeus then works in every project.
+
+| Platform | Go to |
+|----------|-------|
+| Mac or Linux, terminal | [Claude Code in a terminal](#claude-code-in-a-terminal-mac-linux-windows) |
+| Windows, terminal | [Claude Code in a terminal](#claude-code-in-a-terminal-mac-linux-windows), after [Git for Windows](https://git-scm.com) |
+| VS Code | [VS Code](#vs-code) |
+| Claude desktop app or claude.ai | [Claude app](#claude-app-desktop-and-web) |
+| Gemini CLI | [Gemini CLI](#gemini-cli) |
+| Codex | [Codex](#codex) |
+| Cursor and others | [Cursor and other agents](#cursor-and-other-agents) |
+
+### Claude Code in a terminal (Mac, Linux, Windows)
+
+On Windows, install [Git for Windows](https://git-scm.com) first. Then paste this in your terminal:
 
 ```
-/plugin marketplace add asticore/zeus
-/plugin install zeus@asticore
+claude plugin marketplace add asticore/zeus
+claude plugin install zeus@asticore
 ```
 
-Then, in any project, new or existing:
+Start Claude Code and type `/zeus`. If it was already open, type `/reload-plugins` first.
+
+### VS Code
+
+1. In the Claude Code panel, type `/plugins`.
+2. Open the **Marketplaces** tab and add `asticore/zeus`.
+3. Open the **Plugins** tab, find **zeus** and click **Install**, then **Install for you**.
+4. Type `/zeus`.
+
+### Claude app (desktop and web)
+
+1. Open **Customize** in the left sidebar, then the **Plugins** tab.
+2. Click **Add**, **Add marketplace**, then **Add from a repository**.
+3. Enter `asticore/zeus`, click **Done**, then install **zeus**.
+4. Start a new session and type `/zeus`.
+
+In plain chat only the skills work. Agents and hooks need Claude Code.
+
+### Gemini CLI
 
 ```
-/zeus set up this project
+gemini extensions install https://github.com/asticore/zeus
 ```
+
+Restart Gemini CLI and type `/zeus`.
+
+### Codex
+
+```
+codex plugin marketplace add asticore/zeus
+codex plugin add zeus@asticore
+```
+
+Restart Codex and type `$zeus`. Codex starts skills with `$`, not `/`.
+
+### Cursor and other agents
+
+This adds the Zeus rules to your project's `AGENTS.md`, which Cursor and most agents read. There is no `/zeus` command here: ask for what you want as normal.
+
+```
+git clone https://github.com/asticore/zeus ~/zeus
+sh ~/zeus/scripts/zeus-init.sh /path/to/project
+```
+
+### What has been tested
+
+| Platform | Status |
+|----------|--------|
+| Claude Code on Linux | Installed and used |
+| Gemini CLI, Codex | Installs and lists the skills. Not yet used on a signed-in account. |
+| Mac, Windows, VS Code, Claude app | Steps are from the official docs. Not yet run by us. |
+
+Picking a cheaper model and running agents work in Claude Code only. Elsewhere Zeus uses the model you chose.
+
+Updating, removing and other options are in [INSTALL.md](INSTALL.md).
 
 ## Use
 
-You only need one command. Type `/zeus` and say what you want:
+Type `/zeus` and say what you want, in your own words. That is all there is to learn.
 
-```
-/zeus which file handles login
-/zeus add password reset by email
-/zeus remember we use pnpm
-/zeus for now: halfway through the login page
-/zeus add to ../shop: prices include GST
-/zeus add a memory database
-```
+| You want to | Type |
+|-------------|------|
+| Ask | `/zeus which file handles login` |
+| Build | `/zeus add password reset by email` |
+| Fix | `/zeus the checkout test fails` |
+| Check your work | `/zeus check this before I open the PR` |
+| Research | `/zeus compare Stripe and Paddle for Australia` |
+| Remember | `/zeus remember we use pnpm` |
+| Set up a project | `/zeus set up this project` |
+| See more examples | `/zeus` |
 
-`/zeus` starts on the cheapest model (Haiku). Simple work is done right there. Bigger work goes to a stronger model with the right skills, or to a crew of agents when that pays.
-`/zeus` alone prints more examples. Your session's own model comes back with your next prompt.
+What happens next in Claude Code:
 
-Shortcuts, if you want to name the skill yourself. These run on the session's model:
+1. Zeus starts on the cheapest model, Haiku. It does simple work right there.
+2. Bigger work goes to a stronger model with the right skills, or to a crew of agents when that pays.
+3. Zeus asks when something important is unclear, checks the result, and suggests what to do next.
+4. Your next prompt without `/zeus` runs on the model you picked for the session.
+
+## Features
+
+### Does the work
+
+- **Right skill for each task.** One table covers 13 kinds of task, with the agents, skills and checks each one gets ([models/crews.md](models/crews.md)).
+- **Agents when they pay.** An architect plans, a coder builds, a critic reviews and a scout searches. If none fits, Zeus writes a specialist for your project and reuses it.
+- **Loops.** Do, check, fix, repeat until your goal passes or the budget runs out.
+- **Tests.** Finds code with no tests and writes the ones that matter.
+
+### Asks and advises
+
+- **Good questions.** When a prompt is unclear, you get 1 to 3 questions with options and a recommendation.
+- **Check-ins.** Choose to approve the steps first, or let it run to the end.
+- **Second opinions.** Three independent views before a choice that is costly to undo.
+- **Next steps.** Finished tasks end with up to 3 prompts to run next, and a schedule when the work will recur.
+
+### Remembers
+
+- **Short-term memory** for the work in hand, and **long-term memory** for decisions, preferences and traps. All plain markdown files.
+- **Anywhere you like:** this project, another project, every project, or a file you name.
+- **Memory database.** In a new project with no database, Zeus asks if you want one and compares files, SQLite, Cloudflare D1, Supabase and Neon.
+- **Reusable skills.** Work you repeat can be saved as a skill or script.
+
+### Checks quality
+
+- **Before it says done:** build, lint, tests and a reread of its own changes against your prompt.
+- **Security:** secrets, dependencies, injection, login and unsafe settings.
+- **Web pages:** Core Web Vitals, search and accessibility, plus screenshots on phone and desktop.
+- **No AI slop:** rules and a scanner for code, UI and text.
+
+### Saves tokens
+
+- **Cheapest model first,** and scripts instead of a model where one will do.
+- **Short answers.** No filler, with code and errors kept exact.
+- **Shorter logs.** A 120-test run goes from 10,464 characters to 158. Failures stay.
+- **APIs without MCP.** Saved API calls cost no tokens until you use them.
+- **Lean mode.** Optional. Turns off unused Claude Code tools, about 7,000 tokens per request.
+
+### Looks things up
+
+- **Research** from the web, docs and YouTube, with sources and dates, saved for next time.
+
+## Speed and cost
+
+**In short: `/zeus` is much cheaper on small tasks, but a little slower. On bigger work, having Zeus installed was both cheaper and faster than plain Claude Code.** The tables show the mean of 3 runs in new sessions, against plain Claude Code on Sonnet.
+
+Small tasks, typed with `/zeus` (v0.13.0, 23 December 2026). All 30 runs passed their check.
+
+| Task | Plain | `/zeus` | Cost | Time |
+|------|-------|---------|------|------|
+| Fix a bug | $0.044, 7.3 s | $0.005, 11.7 s | -89% | +4.4 s |
+| Add a small function and test | $0.057, 10.8 s | $0.005, 12.3 s | -92% | +1.5 s |
+| Explain a file | $0.028, 2.8 s | $0.002, 4.4 s | -91% | +1.6 s |
+| Review a file | $0.037, 7.4 s | $0.003, 8.2 s | -92% | +0.8 s |
+| Write a commit message | $0.027, 2.7 s | $0.003, 6.3 s | -90% | +3.6 s |
+
+Bigger work, Zeus loaded and no `/zeus` typed (v0.9.0, 22 December 2026):
+
+| Task | Plain | Zeus | Cost | Time |
+|------|-------|------|------|------|
+| Find the cause in large logs | $0.163, 25.7 s | $0.119, 23.3 s | -27% | -9% |
+| Feature across several files | $0.182, 50.3 s | $0.162, 40.7 s | -11% | -19% |
+| Session of 22 prompts | $0.559, 174 s | $0.513, 149 s | -8% | -15% |
+
+Where it does not help:
+
+- **Typing `/zeus` for a feature across several files.** In one run it cost $0.18 and took 66 s: the same price as plain, and slower.
+- **Small tasks without `/zeus`.** They stay on your own model and Zeus adds about 1,100 tokens to each request. Five small tasks cost 15.8% more (v0.7.0).
+- **Long sessions.** The cheap model has to read the conversation first. After about 25,000 tokens, one question cost half as much as plain, not a tenth.
+- **Times vary between runs.** Treat small gaps as a tie.
+
+Method, older runs and limits: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Run it yourself: `node bench/run.mjs --model sonnet --runs 3 --slash`.
+
+## Shortcuts
+
+You never need these. They call one skill by name and run on your session's model.
 
 | Command | Does |
 |---------|------|
@@ -90,7 +216,7 @@ Shortcuts, if you want to name the skill yourself. These run on the session's mo
 ```
 core/                 ZEUS.md, CHECKIN.md, NEXT.md, BOLT.md: always-on rules, check-in, next tasks and voice (loaded once per session)
 skills/               zeus (orchestrator), ask, memory, verify, database, tests, panel, slop, web, research, next, api, learn, improve, security, visual, audit, mcp-offload, loop, init, bolt
-commands/             thin slash commands (plan, build, crew, check, checkin, lean, remember) that call skills
+commands/             thin slash commands that call skills, and `/zeus` for Gemini CLI
 models/router.md      routing table: task to tier, "think high, type low"
 models/crews.md       overview: kind of task to agents, skills and checks
 models/registry.yaml  current model names per tier and role
@@ -107,18 +233,10 @@ docs/                 ARCHITECTURE, BENCHMARKS, INVESTIGATE (open questions), TA
 
 Only `zeus`, `ask`, `memory` and `verify` are listed for the model to pick on its own. The other skills start from a slash command or a rule in `core/ZEUS.md`, so they cost no tokens until used.
 
-## Does it save tokens?
+## Credits
 
-The fixed cost is about 1,100 tokens per request (plugin only), down from about 2,100. On five small benchmark tasks v0.7.0 cost 15.8% more than plain Claude Code on Sonnet; the bugfix task cost the same. Savings should come on large tasks, where micro models take work off the main model. That is still being measured. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
-
-## Its own terse mode, no other plugin needed
-
-Zeus's voice, `bolt`, is on from the first reply of every session: answer first, no filler, code and errors exact. `/zeus:bolt lite|full|ultra|off` changes it and is remembered. Noisy commands run through `scripts/quiet.mjs`, which shows only failure lines and the tail and keeps the full log on disk. Zeus covers what caveman, Karpathy's guidelines and similar plugins do; [refs/integrations.md](refs/integrations.md) maps each one. Ideas taken from the best repos: [refs/repos.md](refs/repos.md).
-
-## Other agents
-
-`gemini-extension.json` (Gemini CLI) and `.codex-plugin/plugin.json` (Codex) load the same rules and skills. `scripts/zeus-init.sh` writes the rules into `AGENTS.md`, which Cursor, Codex, Gemini CLI and others read.
+Zeus borrows ideas from [caveman](https://github.com/JuliusBrussee/caveman), [superpowers](https://github.com/obra/superpowers), [ruflo](https://github.com/ruvnet/ruflo) and others, and needs none of them installed. See [refs/integrations.md](refs/integrations.md) and [refs/repos.md](refs/repos.md).
 
 ## Status
 
-v0.13.0. Open questions are in [docs/INVESTIGATE.md](docs/INVESTIGATE.md). Work still to do is in [docs/TASKS.md](docs/TASKS.md). Changes are in [CHANGELOG.md](CHANGELOG.md).
+v0.13.1, MIT licence. [Changes](CHANGELOG.md) · [To do](docs/TASKS.md) · [Open questions](docs/INVESTIGATE.md)

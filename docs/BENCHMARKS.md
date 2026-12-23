@@ -219,3 +219,24 @@ The multi-file feature typed as `/zeus ...` in a Sonnet session. Every run passe
 
 So a crew is now kept for work where it pays: many files, parallel parts, or costly mistakes. On a feature this size `/zeus` costs the same as
 plain Claude Code. It saves on simple prompts.
+
+## 2026-12-23, 0.13.0, typing `/zeus` on small tasks
+
+`node bench/run.mjs --model sonnet --runs 3 --slash`. The Zeus arm types `/zeus <prompt>`, so the turn runs on Haiku. The plain arm runs on Sonnet. Mean of 3 runs, new session each time.
+
+| task | plain pass | plain cost | plain s | `/zeus` pass | `/zeus` cost | `/zeus` s |
+|------|-----------|-----------|---------|-------------|-------------|----------|
+| bugfix | 3/3 | $0.0440 | 7.3 | 3/3 | $0.0047 | 11.7 |
+| feature | 3/3 | $0.0572 | 10.8 | 3/3 | $0.0045 | 12.3 |
+| explain | 3/3 | $0.0276 | 2.8 | 3/3 | $0.0024 | 4.4 |
+| review | 3/3 | $0.0372 | 7.4 | 3/3 | $0.0028 | 8.2 |
+| commit | 3/3 | $0.0270 | 2.7 | 3/3 | $0.0026 | 6.3 |
+| total | 15/15 | $0.1930 | 31.0 | 15/15 | $0.0170 (-91%) | 42.9 (+38%) |
+
+Limits:
+
+- The saving comes from the cheaper model, not from fewer tokens. Haiku wrote more output and took more turns, which is why it was slower.
+- The tasks are small and the checks are simple. They show the work passed, not that the prose is as good.
+- Each run is a new session. In a long session Haiku must first read the conversation, so the saving is smaller.
+
+Raw rows: `bench/results/2026-12-23-sonnet-slash-v0130.jsonl`.
