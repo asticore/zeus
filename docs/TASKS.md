@@ -103,6 +103,12 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Bring fixed overhead back under 1,000 tokens (+1,124 in v0.11.0)
 - [ ] Create a real schedule from a `Schedule:` line on a signed-in computer
 
+## v0.12 Crews (done)
+
+- [x] Overview of agents, skills and checks per kind of task (`models/crews.md`, `/zeus:crew`)
+- [x] Project specialists made on demand (`micro-models/SPECIALIST.md`)
+- [ ] Bench crews against the main model alone on a large feature
+
 ## 1.0
 
 - [ ] Fresh-user install test passes with no help

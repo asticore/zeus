@@ -18,6 +18,7 @@ Zeus - pick a command or type a prompt
 /zeus:init               set up Zeus in this project (new or existing)
 /zeus:plan <goal>        understand, ask, plan + route steps. No edits
 /zeus:build <goal>       plan, do, verify, remember
+/zeus:crew [task]        which agents and skills handle each kind of task
 /zeus:check              build, lint, tests, security, visual
 /zeus:loop <goal>        repeat do-verify-fix until done or budget spent
 /zeus:research <question> sourced answer from the web, docs and YouTube
@@ -51,7 +52,8 @@ No file changes until step 5 has passed.
    A fact is missing, or could have changed (versions, prices, APIs, best practice): follow `skills/research/SKILL.md`.
 2. **Ask.** If a choice would change the result, run `zeus:ask` first. Otherwise state the reading you chose and go.
 3. **Plan.** Break the task into steps. For each step write: what, who (tier or micro model), and how it is checked.
-4. **Route.** Use `models/router.md`. Default to the lowest tier that can do the step well.
+4. **Route.** Find the task's row in `models/crews.md`: agents, the skill files each one reads, checks.
+   A step no agent fits: make a specialist (`micro-models/SPECIALIST.md`). Tiers and escalation: `models/router.md`, only if in doubt.
 5. **Check in.** Follow the session's check-in rule (see "Check in" in `zeus:ask`), with the plan as the breakdown.
 6. **Do.** Run the steps. Independent steps run in parallel. Big change: `architect` writes the spec,
    `coder` builds it step by step with tests (see "Think high, type low" in `models/router.md`).

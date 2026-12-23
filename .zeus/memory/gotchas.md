@@ -7,3 +7,4 @@
 - 2026-12-20 Evals that only check "no file changed" pass when the run fails. The runner marks a run that returns no JSON as failed.
 - 2026-12-20 markdownlint --fix renumbers a list split by a code block. Indent the block under the item.
 - 2026-12-20 The slop scanner skips files with `zeus-slop-ignore-file` in the first 10 lines; rule files need it.
+- 2026-12-23 A command that inlines a plugin file with a `cat` shell line fails outside the plugin folder. Use `allowed-tools: Read` and tell the model to read it.
