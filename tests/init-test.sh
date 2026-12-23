@@ -42,6 +42,13 @@ printf 'on\n' > "$T/.zeus/checkin"
 hook | grep -q '^7\. .*show plain steps, wait' || fail "hook: project check-in mode"
 rm -f "$T/.zeus/checkin"
 
+# Next-task rule: on by default, nothing when off. The environment beats a project file.
+echo "$OUT" | grep -q '^8\. .*Next:.*Schedule:' || fail "hook: next-task default"
+printf 'off\n' > "$T/.zeus/next"
+[ "$(hook | grep -c '^8\. ')" -eq 0 ] || fail "hook: next-task off"
+ZEUS_NEXT=on hook | grep -q '^8\. ' || fail "hook: next-task environment"
+rm -f "$T/.zeus/next"
+
 # PowerShell hook (Windows without Git Bash) must print the same as the sh hook.
 if command -v pwsh >/dev/null 2>&1; then
   PS_OUT="$(cd "$T" && CLAUDE_PLUGIN_ROOT="$ZEUS" pwsh -NoProfile -ExecutionPolicy Bypass -File "$ZEUS/hooks/session-start.ps1")"

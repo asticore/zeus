@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 (2026-12-23)
+
+- **Next tasks.** Every finished task ends with `Next:` and 1 to 3 numbered prompts based on what Zeus saw. Reply with a number to run one. Plain questions get none.
+- **Schedules.** When the work will come round again, Zeus adds a `Schedule:` line with a ready `/schedule` command. It never creates one unasked.
+- **`/zeus:next`** lists what to do next from git, the task file and memory. `/zeus:next schedule` helps pick where a schedule runs. `/zeus:next off` turns the suggestions off.
+- Costs about 100 tokens per request (`bench/overhead.sh`: +1,124, or +1,021 with it off).
+
 ## 0.10.0 (2026-12-22)
 
 - **Test output:** passing tests are counted, not listed. Failures and summaries stay. A 120-test `node --test` run goes from 10,464 characters to 158.
