@@ -123,6 +123,7 @@ What happens next in Claude Code:
 - **Good questions.** When a prompt is unclear, you get 1 to 3 questions with options and a recommendation.
 - **Check-ins.** Choose to approve the steps first, or let it run to the end.
 - **Second opinions.** Three independent views before a choice that is costly to undo.
+- **You approve new work.** Zeus finishes the task you gave it, then stops. It never starts or schedules another until you approve that one.
 - **Next steps.** Finished tasks end with up to 3 prompts to run next, and a schedule when the work will recur.
 
 ### Remembers
@@ -235,4 +236,4 @@ Zeus borrows ideas from [caveman](https://github.com/JuliusBrussee/caveman), [su
 
 ## Status
 
-v0.14.0, MIT licence. [Changes](CHANGELOG.md) · [To do](docs/TASKS.md) · [Open questions](docs/INVESTIGATE.md)
+v0.14.1, MIT licence. [Changes](CHANGELOG.md) · [To do](docs/TASKS.md) · [Open questions](docs/INVESTIGATE.md)

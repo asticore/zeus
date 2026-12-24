@@ -10,6 +10,13 @@ disable-model-invocation: true
 The session's rules already end each finished task with `Next:` and, when it fits, `Schedule:`.
 This skill gives a fuller list on request, sets up a schedule, and changes the mode.
 
+## The user reviews each one
+
+A suggestion is not permission. Start a task or create a schedule only after the user approves that item: its number,
+or words that name it. "Thanks", "looks good" or no answer approve nothing. Do the approved item, then stop again.
+"Do all": do them in order, but show each one and wait for a go before it starts.
+This also holds when suggestions are off, and in "run to the end", which ends with the task it was asked for.
+
 ## No argument: what to do next
 
 1. Read only what is cheap: `git status -sb`, `git log --oneline -10`, open boxes in the project's task file,
@@ -51,7 +58,7 @@ Pick where it runs (checked 2026-12-23, code.claude.com/docs/en/scheduled-tasks 
 Before creating one, show the prompt, the time with its time zone, where it runs, and that every run uses tokens.
 Create it only after the user says yes. The prompt must stand alone: the goal, the check, a stop rule, and
 "nothing changed: say so in one line". A scheduled prompt never merges, deploys, deletes or sends messages
-unless the user asked for that.
+unless the user asked for that. New work it finds is reported for review, never started.
 
 ## `on` or `off`
 

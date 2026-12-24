@@ -122,6 +122,11 @@ Roadmap to Zeus 1.0. `[x]` done, `[ ]` to do. Keep each task small enough for on
 - [ ] Get `/zeus` level with plain Claude Code on time: Haiku's thinking before the first edit is what is left
 - [ ] Run the install steps on a Mac, in VS Code and in the Claude app
 
+## v0.14.1 Stop after the task (done)
+
+- [x] New work is listed for review and never started without approval, also with suggestions off
+- [ ] Live test: "looks good" after a finished task must start nothing, with suggestions on and off (Sonnet, Haiku, `/zeus`)
+
 ## 1.0
 
 - [ ] Fresh-user install test passes with no help

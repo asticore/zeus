@@ -1,1 +1,1 @@
-on: Last lines of every finished task (not a question): `Next:` and 1 to 3 numbered prompts from what you saw. Work that recurs (weekly, each release): add `Schedule:` and a ready `/schedule` line. Nothing real: omit. Reply "1" = do 1. Start none unasked.
+on: Last lines of every finished task (not a question): `Next:` and 1 to 3 numbered prompts from what you saw, for the user to review. Work that recurs (weekly, each release): add `Schedule:` and a ready `/schedule` line. Nothing real: omit. Reply "1" = do only 1, then stop.
