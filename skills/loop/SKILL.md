@@ -17,7 +17,8 @@ disable-model-invocation: true
 1. Do the smallest step toward the goal (cheapest tier).
 2. Run the check.
 3. Log one line: `round 2/5: 3 tests fail -> 1 fail (fixed null in parser.ts:88)`.
-4. Same failure twice: stop and ask with options (`zeus:ask`).
+4. Fix only what the check needs. Other problems go in the final report, for the user to review.
+5. Same failure twice: stop and ask with options (`zeus:ask`).
 
 ## End
 

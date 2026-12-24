@@ -6,7 +6,7 @@ No file changes until step 5 has passed.
    Ask the check-in question, then hand the whole task to **one** `general-purpose` agent on sonnet. Run it in the foreground
    (`run_in_background: false`): a background answer wakes the costlier session model. Tell it: the user's own words in full, the
    paths, the skill files from the crew row, "write the tests, run the checks, reread your diff, return at most 15 lines: result,
-   choices made, problems seen, questions". Do not redo or reread its work: run the tests once and report. Skip steps 1 to 6.
+   choices made, problems seen, questions. Do only this task; report other work, do not start it". Do not redo or reread its work: run the tests once and report. Skip steps 1 to 6.
    Use the crew (steps 1 to 9) only when `models/crews.md` says it pays. Then the first agent gets the user's own words, and its
    open questions go to the user. One agent failed twice: opus.
 1. **Understand.** Read the whole prompt and write the brief below. A prompt often holds several asks: list every one.
@@ -24,7 +24,8 @@ No file changes until step 5 has passed.
 7. **Verify.** Run `zeus:verify` against the brief. It includes the slop scan, and security, UI and web checks when touched.
 8. **Remember.** Save what a later session would otherwise have to ask (`zeus:memory`). Steps you did twice: save as a skill or script (`skills/learn`).
 9. **Report.** Result first, then evidence per "done when" line, then a `Next time:` tip if one is due.
-   Last, `Next:` and `Schedule:` as the session's rules say. Unfinished asks and findings left alone come first.
+   Last, `Next:` and `Schedule:` as the session's rules say. These are only for new work the user has not asked for.
+   An unfinished ask is not a `Next:` item: finish it, or report it as open with the reason. Then stop.
 
 ## Brief
 
@@ -60,4 +61,5 @@ Goal: <one sentence>
 - Never send a whole repo to a model. Send the files the step needs.
 - A micro model returns a compact result. The orchestrator never re-reads what the micro model already summarised.
 - Escalate one tier only after a real failure, and say why.
+- The brief's asks are the whole job. New work found on the way goes in the report, not in the plan. This holds for every agent too.
 - Stop and ask before anything that cannot be undone: deploys, deletes, force pushes, messages sent outside.

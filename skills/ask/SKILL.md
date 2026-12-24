@@ -52,7 +52,7 @@ Ask it in the same call as any other question, so the user is interrupted once. 
 2. Ask: go, change something, or stop. Edit nothing until the answer is go.
 3. Stop again only if the plan has to change.
 
-"Run to the end" still stops before anything that cannot be undone.
+"Run to the end" means the end of this task. It never covers a next task, and still stops before anything that cannot be undone.
 
 Change the mode (`/zeus:checkin <mode>`): write it to `~/.zeus/checkin`, or `.zeus/checkin` with `--project`
 (`mkdir -p` the folder first). The project file wins; `ZEUS_CHECKIN` in the environment wins over both.

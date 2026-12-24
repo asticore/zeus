@@ -47,6 +47,7 @@ echo "$OUT" | grep -q '^8\. .*Next:.*Schedule:' || fail "hook: next-task default
 printf 'off\n' > "$T/.zeus/next"
 [ "$(hook | grep -c '^8\. ')" -eq 0 ] || fail "hook: next-task off"
 ZEUS_NEXT=on hook | grep -q '^8\. ' || fail "hook: next-task environment"
+hook | grep -q "^6\. .*until the user approves" || fail "hook: approval rule missing with next off"
 rm -f "$T/.zeus/next"
 
 # PowerShell hook (Windows without Git Bash) must print the same as the sh hook.

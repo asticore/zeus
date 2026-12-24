@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.1 (2026-12-24)
+
+- **Finish the task, then stop.** Zeus completes every part of the task it was given. New work it finds is only listed. It never starts, fixes or schedules any of it until you approve that item.
+- The rule is now always on. Before, `/zeus:next off` removed it together with the suggestions.
+- "Run to the end", loops and agents stay inside the task. An unfinished part is finished or reported as open, not listed under `Next:`.
+
 ## 0.14.0 (2026-12-23)
 
 - **Cheaper bigger work.** `/zeus` now does clearly described work itself on Haiku, up to about 10 files, instead of handing it to a Sonnet agent. A 5-file feature went from $0.18 to $0.016 and passed the same 12 checks in all 4 runs.
